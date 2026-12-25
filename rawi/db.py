@@ -1,0 +1,93 @@
+import json
+import os
+import sqlite3
+import time
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+
+DATA = Path(os.environ.get("RAWI_DATA", Path(__file__).parent.parent / "data"))
+JSON_FIELDS = {"context", "catalogue", "peaks", "params", "progress", "result", "metrics"}
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS datasets(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, language TEXT NOT NULL,
+  catalogue TEXT NOT NULL DEFAULT '[]', created REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS clips(id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL REFERENCES datasets(id) ON DELETE CASCADE,
+  split TEXT NOT NULL, condition TEXT NOT NULL DEFAULT 'unknown', source TEXT NOT NULL, speaker TEXT,
+  seconds REAL NOT NULL, peaks TEXT NOT NULL, transcript TEXT, draft TEXT, confidence REAL,
+  context TEXT NOT NULL DEFAULT '[]', reviewed INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS clips_by_dataset ON clips(dataset_id, split, reviewed);
+CREATE TABLE IF NOT EXISTS models(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, kind TEXT NOT NULL,
+  params TEXT NOT NULL DEFAULT '{}', created REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, status TEXT NOT NULL,
+  params TEXT NOT NULL, progress TEXT NOT NULL DEFAULT '{}', result TEXT, error TEXT,
+  created REAL NOT NULL, started REAL, ended REAL);
+CREATE TABLE IF NOT EXISTS outputs(job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE, model_id TEXT NOT NULL,
+  with_context INTEGER NOT NULL, clip_id TEXT NOT NULL, text TEXT NOT NULL, metrics TEXT NOT NULL,
+  PRIMARY KEY(job_id, model_id, with_context, clip_id));
+CREATE TABLE IF NOT EXISTS deployments(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, model_id TEXT NOT NULL,
+  language TEXT NOT NULL, silence_ms INTEGER NOT NULL, max_terms INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1,
+  dataset_id TEXT, key_hash TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0, seconds REAL NOT NULL DEFAULT 0,
+  busy_seconds REAL NOT NULL DEFAULT 0, created REAL NOT NULL);
+"""
+
+
+def new_id(prefix):
+    return f"{prefix}_{uuid.uuid4().hex[:12]}"
+
+
+@contextmanager
+def connect():
+    con = sqlite3.connect(DATA / "rawi.db", timeout=15)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys=ON")
+    try:
+        with con:
+            yield con
+    finally:
+        con.close()
+
+
+def init():
+    (DATA / "audio").mkdir(parents=True, exist_ok=True)
+    (DATA / "adapters").mkdir(exist_ok=True)
+    with connect() as con:
+        con.execute("PRAGMA journal_mode=WAL")
+        con.executescript(SCHEMA)
+        con.execute("INSERT OR IGNORE INTO models VALUES('base','Qwen3-ASR 0.6B','base','{}',?)", (time.time(),))
+        con.execute("UPDATE jobs SET status='failed', error='The server stopped while this job was running. Start it again.',"
+                    " ended=? WHERE status='running'", (time.time(),))
+
+
+def _out(row):
+    return {k: json.loads(v) if k in JSON_FIELDS and v is not None else v for k, v in dict(row).items()}
+
+
+def rows(sql, *args):
+    with connect() as con:
+        return [_out(r) for r in con.execute(sql, args)]
+
+
+def one(sql, *args):
+    found = rows(sql, *args)
+    return found[0] if found else None
+
+
+def run(sql, *args):
+    with connect() as con:
+        return con.execute(sql, args).rowcount
+
+
+def insert(table, **values):
+    """`table` and the column names come from our code, never from a request."""
+    values = {k: json.dumps(v) if k in JSON_FIELDS and v is not None else v for k, v in values.items()}
+    run(f"INSERT INTO {table}({','.join(values)}) VALUES({','.join('?' * len(values))})", *values.values())
+
+
+def update(table, id, **values):
+    values = {k: json.dumps(v) if k in JSON_FIELDS and v is not None else v for k, v in values.items()}
+    return run(f"UPDATE {table} SET {','.join(k + '=?' for k in values)} WHERE id=?", *values.values(), id)
+
+
+def audio_path(clip_id):
+    return DATA / "audio" / f"{clip_id}.wav"
