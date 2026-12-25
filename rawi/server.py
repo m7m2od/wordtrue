@@ -57,7 +57,9 @@ async def guard(request: Request, call_next):
         return JSONResponse({"detail": "Requests from other websites are not allowed."}, 403)
     if int(request.headers.get("content-length") or 0) > MAX_UPLOAD:
         return JSONResponse({"detail": "Upload is larger than 25 MB. Send fewer files at a time."}, 413)
-    return await call_next(request)
+    response = await call_next(request)
+    response.headers.setdefault("Cache-Control", "no-cache")  # else browsers keep an old dashboard after an update
+    return response
 
 
 @app.exception_handler(sqlite3.IntegrityError)
