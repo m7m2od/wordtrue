@@ -52,11 +52,9 @@ def peaks(x, bars=120):
 
 
 class TurnDetector:
-    """Feed samples; get ("start", audio) and ("end", audio) events.
-
-    shortcut: loudness only, so a long pause mid-sentence ends the turn; use a learned turn-end model when that hurts.
-    """
+    """Find speech by loudness. A short pause gives "pause", so the caller can ask turns.finished(); long silence gives "end"."""
     FRAME = 320  # 20 ms
+    PAUSE = 12  # frames, 240 ms
 
     def __init__(self, silence_ms=700):
         self.silence_frames = max(1, silence_ms // 20)
@@ -65,7 +63,7 @@ class TurnDetector:
         self.rest = np.zeros(0, "float32")
 
     def feed(self, samples):
-        """Yield (event, frame): start, speech or end. A start frame includes the audio just before it."""
+        """Yield (event, frame): start, speech, pause or end. A start frame includes the audio just before it."""
         data = np.concatenate([self.rest, samples])
         cut = len(data) // self.FRAME * self.FRAME
         self.rest = data[cut:]
@@ -87,4 +85,4 @@ class TurnDetector:
                     self.talking, self.loud = False, 0
                     yield "end", frame
                 else:
-                    yield "speech", frame
+                    yield "pause" if self.quiet == self.PAUSE else "speech", frame

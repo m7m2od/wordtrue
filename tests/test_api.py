@@ -14,6 +14,7 @@ from rawi.audio import RATE
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "DATA", tmp_path)
     monkeypatch.setattr(jobs, "start", lambda: None)
+    monkeypatch.setattr(server, "finished", lambda x: 0.0)
     monkeypatch.setattr(server.engine, "transcribe", lambda a, c, *_: [(f"heard {' '.join(t)}".strip(), .9) for t in c])
     with TestClient(server.app) as c:
         yield c
@@ -77,7 +78,7 @@ def test_http_deployment(client):
 
 def test_live_turns_and_consent(client):
     ds = client.post("/api/datasets", json={"name": "live"}).json()["id"]
-    d = deploy(client, dataset_id=ds)
+    d = deploy(client, dataset_id=ds, silence_ms=700)
     tone, quiet = (.2 * np.sin(np.arange(RATE) * .2) * 32767).astype("<i2").tobytes(), bytes(RATE * 2)
     for keep in (False, True):
         with client.websocket_connect(f"/v1/{d['id']}/stream") as ws:

@@ -76,10 +76,11 @@ class Engine:
             tokens = out.sequences[:, inputs["input_ids"].shape[1]:]
             logp = self.model.compute_transition_scores(out.sequences, out.scores, normalize_logits=True)
             texts = self.processor.decode(tokens, return_format="transcription_only")
-            pad = self.processor.tokenizer.pad_token_id
+            # generate() fills short rows with the end marker, not with the tokenizer's padding token.
+            ends = torch.tensor(self.model.generation_config.eos_token_id, device=tokens.device)
             result = []
             for text, row, lp in zip(texts, tokens, logp):
-                keep = lp[(row != pad) & torch.isfinite(lp)]
+                keep = lp[~torch.isin(row, ends) & torch.isfinite(lp)]
                 result.append((text.strip(), math.exp(keep.mean().item()) if len(keep) else 1.0))
             return result
 

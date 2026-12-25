@@ -29,6 +29,7 @@ from .audio import MAX_SECONDS, RATE, BadAudio, TurnDetector, decode
 from .contexts import RECIPES, sample
 from .demo import save_clip
 from .engine import engine, prompt_for
+from .turns import finished
 
 MAX_UPLOAD = 25 * 1024 * 1024
 
@@ -133,7 +134,7 @@ class DeploymentIn(BaseModel):
     name: str = Name
     model_id: str
     language: str = "English"
-    silence_ms: int = Field(700, ge=200, le=5000)
+    silence_ms: int = Field(1500, ge=200, le=5000)
     max_terms: int = Field(50, ge=0, le=500)
     dataset_id: str | None = None
 
@@ -447,6 +448,9 @@ async def stream(ws: WebSocket, deployment_id: str):
                         chunks.append(frame)
                         if event == "end":
                             await finish("silence")
+                        elif event == "pause" and await asyncio.to_thread(finished, np.concatenate(chunks)) > .5:
+                            detector.talking = False
+                            await finish("complete")
                 elif talking:
                     chunks.append(x)
                 size = sum(map(len, chunks))

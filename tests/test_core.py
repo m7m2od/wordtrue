@@ -57,7 +57,7 @@ def test_turns():
     det, events = TurnDetector(500), []
     stream = np.concatenate([quiet, tone, quiet, tone, quiet])
     for i in range(0, len(stream), 777):
-        events += [e for e, _ in det.feed(stream[i:i + 777]) if e != "speech"]
+        events += [e for e, _ in det.feed(stream[i:i + 777]) if e in ("start", "end")]
     assert events == ["start", "end", "start", "end"]
 
 
