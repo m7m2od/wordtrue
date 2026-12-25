@@ -9,6 +9,7 @@ from pathlib import Path
 DATA = Path(os.environ.get("RAWI_DATA", Path(__file__).parent.parent / "data"))
 JSON_FIELDS = {"context", "catalogue", "peaks", "params", "progress", "result", "metrics"}
 
+VERSION = 1
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS datasets(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, language TEXT NOT NULL,
   catalogue TEXT NOT NULL DEFAULT '[]', created REAL NOT NULL);
@@ -53,7 +54,12 @@ def init():
     (DATA / "adapters").mkdir(exist_ok=True)
     with connect() as con:
         con.execute("PRAGMA journal_mode=WAL")
+        # When a table changes: raise VERSION and add the ALTER statements for older files here.
+        found = con.execute("PRAGMA user_version").fetchone()[0]
+        if found > VERSION:
+            raise SystemExit("This data was written by a newer Rawi. Update Rawi, then start it again.")
         con.executescript(SCHEMA)
+        con.execute(f"PRAGMA user_version={VERSION}")
         con.execute("INSERT OR IGNORE INTO models VALUES('base','Qwen3-ASR 0.6B','base','{}',?)", (time.time(),))
         con.execute("UPDATE jobs SET status='failed', error='The server stopped while this job was running. Start it again.',"
                     " ended=? WHERE status='running'", (time.time(),))

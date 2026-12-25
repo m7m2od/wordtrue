@@ -2,21 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rawi</title>
+<title>Rawi: speech recognition trained on your words</title>
+<meta name="description" content="Rawi trains an open speech model on your own calls, so it writes the names your business uses and does not invent them. Runs on your own computer.">
+<meta property="og:title" content="Rawi: speech recognition trained on your words">
+<meta property="og:description" content="Train an open speech model on your own calls. Keep the model and the audio.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b5c63'/><path d='M8 13v6M13 8v16M18 11v10M23 14v4' stroke='%23ffc145' stroke-width='3' stroke-linecap='round'/></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <a class="brand" href="#overview" aria-label="Rawi, overview">
-    <svg viewBox="0 0 32 32" width="30" aria-hidden="true"><path d="M5 13v6M11 7v18M17 11v10M23 4v24M29 13v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Rawi</a>
-  <nav aria-label="Main" id="nav"></nav>
-  <div id="running" role="status"></div>
+<header class="wrap">
+  <a class="brand" href="/">Rawi <span lang="ar" dir="rtl">راوي</span></a>
+  <nav aria-label="Main"><a href="#loop">The loop</a><a href="#results">Results</a><a href="#start">Set up</a><a class="button" href="/app/">Open dashboard</a></nav>
 </header>
-<main id="main" tabindex="-1"></main>
-<div id="toast" role="alert"></div>
-<div id="tip" hidden></div>
-<script type="module" src="app.js"></script>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>Your callers say names that speech models have never heard</h1>
+    <p class="lead">Rawi trains an open speech model on your own calls. It learns to use your list of names, and to leave the list alone when nobody said them.</p>
+  </div>
+  <div class="call" id="call" aria-label="One test call, three models">
+    <svg id="wave" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="wrap">
+      <p class="line" id="line" aria-live="polite">I think I took too much <mark class="bad">Lorvizol</mark> last night</p>
+      <p class="verdict" id="verdict">The caller said Fulnodine. Lorvizol was only on the list.</p>
+      <fieldset id="models"><legend>Who is listening?</legend>
+        <label><input type="radio" name="m" value="open" checked><span>Open model</span></label>
+        <label><input type="radio" name="m" value="standard"><span>Standard training</span></label>
+        <label><input type="radio" name="m" value="contextual"><span>Rawi's training</span></label>
+      </fieldset>
+      <p class="given">Names the model was told to expect: <span id="list">Lorvizol, Zellemab, Venbasone, Fulnodine, Dronomab, Haldosone, Fentocet, Fuldolin</span></p>
+      <p class="note"><button type="button" id="next">Show another call</button> These are real outputs from our test, picked because the open model got them wrong. The voices are computer-made and the medicines are invented.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap split" id="why">
+  <h2>A wrong name that looks right is the worst mistake</h2>
+  <div>
+    <p>Giving a model a list of expected names helps it a lot. But a model that trusts the list too much writes a listed name when it is unsure. Nobody notices, because the name is real.</p>
+    <p>So Rawi trains with three kinds of example. The right answer is always what the caller really said.</p>
+    <dl class="kinds">
+      <div><dt>No list</dt><dd>The model still has to listen.</dd></div>
+      <div><dt>A list with only wrong names</dt><dd>It learns to ignore a list that does not help. Some names sound very close to the right one.</dd></div>
+      <div><dt>A list with the right name in it</dt><dd>It learns to pick the name that matches the sound.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="loop" id="loop"><div class="wrap">
+  <h2>Four steps, then start again with better data</h2>
+  <ol>
+    <li><h3>Collect</h3><p>Import recordings, or keep live calls when the caller allows it. The model writes a draft, and you check the ones it was least sure about.</p></li>
+    <li><h3>Compare</h3><p>Every model hears the same test calls. You see each wrong word, each invented name, and if a change is more than luck.</p></li>
+    <li><h3>Train</h3><p>Start from Qwen3-ASR, an open model. Training makes a small file that you can download and keep.</p></li>
+    <li><h3>Deploy</h3><p>Send files over HTTP or live audio over a WebSocket. Rawi hears when the caller has finished, not only when they pause.</p></li>
+  </ol>
+</div></section>
+
+<section class="wrap" id="results">
+  <h2>What our own test shows, and what it does not</h2>
+  <div class="scroll"><table>
+    <caption>160 test calls with voices and sentences that were not used in training. All models got the same lists.</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Calls with an invented name</th><th scope="col">Listed names wrong</th><th scope="col">All words wrong</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Open model, Qwen3-ASR 0.6B</th><td>15.6%</td><td>23.2%</td><td>9.1%</td></tr>
+      <tr><th scope="row">Standard training</th><td>5.0%</td><td>24.8%</td><td>9.8%</td></tr>
+      <tr class="ours"><th scope="row">Rawi's training</th><td>4.4%</td><td>19.2%</td><td>8.0%</td></tr>
+    </tbody></table></div>
+  <div class="split facts">
+    <p><strong>Solid:</strong> both ways of training cut invented names by about two thirds. That drop is larger than chance.</p>
+    <p><strong>Not proven:</strong> the other differences are small enough to be luck. The speech is computer-made, so measure on your own calls before you decide.</p>
+  </div>
+</section>
+
+<section class="start" id="start"><div class="wrap split">
+  <div>
+    <h2>Run it on your own computer</h2>
+    <p>You need Python 3.12 or newer, <a href="https://docs.astral.sh/uv/">uv</a>, and about 4 GB of free space. We tested on a Mac with Apple silicon. Your audio, your transcripts and your models stay on your computer, unless you choose to compare with an outside service.</p>
+    <a class="button sun" href="/app/">Open dashboard</a>
+  </div>
+  <div><pre tabindex="0" aria-label="Setup commands"><code>uv sync
+uv run hf download Qwen/Qwen3-ASR-0.6B-hf \
+  --local-dir models/base
+uv run hf download pipecat-ai/smart-turn-v3 \
+  smart-turn-v3.2-cpu.onnx --local-dir models/turn
+uv run python -m rawi.server</code></pre>
+  <p class="small">Then use the Python client:</p>
+  <pre tabindex="0" aria-label="Python example"><code>from rawi.sdk import Rawi
+
+rawi = Rawi()
+job = rawi.train("clinic-v1", dataset_id)
+model = rawi.wait(job)["model_id"]
+line = rawi.deploy("front desk", model)
+rawi.transcribe(line["id"], line["key"],
+                "call.wav", terms=["Fulnodine"])</code></pre></div>
+</div></section>
+
+<section class="wrap split" id="questions">
+  <h2>Good to know</h2>
+  <div class="faq">
+    <details><summary>How much audio do I need?</summary><p>Our test used 480 short clips, about 20 minutes. Variety matters more than length: with only 28 different names, the model learned them by heart and used the list less well.</p></details>
+    <details><summary>Which languages work?</summary><p>The open model lists 30 languages, Arabic and English among them. We have tested training in English only.</p></details>
+    <details><summary>Who owns the trained model?</summary><p>You do. It is a file on your disk. The open model below it has the Apache 2.0 licence.</p></details>
+    <details><summary>Can other people on my network use it?</summary><p>Yes, after you set a password. Rawi refuses to answer other computers without one. Put it behind a server that gives HTTPS.</p></details>
+    <details><summary>Where does the training idea come from?</summary><p>From published research, mainly <a href="https://blynt.ai/research/contextual-post-training">Blynt's work on contextual post-training</a> and <a href="https://arxiv.org/abs/2104.02194">Le and others, 2021</a>. Rawi is a separate project and has no link with Blynt.</p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap"><p><span lang="ar" dir="rtl">راوي</span> is Arabic for a person who passes on stories word for word.</p><a href="/app/#method">How the training works</a></footer>
+<script type="module" src="landing.js"></script>
 </body>
 </html>

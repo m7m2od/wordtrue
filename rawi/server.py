@@ -1,6 +1,6 @@
 """Rawi's HTTP and WebSocket API, and the dashboard.
 
-The dashboard has no sign-in: it listens on this computer only. Deployments need their own key.
+The dashboard uses one password (see auth.py). Each deployment has its own key.
 """
 import asyncio
 import csv
@@ -8,12 +8,13 @@ import hashlib
 import hmac
 import io
 import json
+import os
 import random
 import secrets
 import shutil
 import sqlite3
 import time
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -24,7 +25,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import db, jobs
+from . import auth, db, jobs
 from .audio import MAX_SECONDS, RATE, BadAudio, TurnDetector, decode
 from .contexts import RECIPES, sample
 from .demo import save_clip
@@ -32,6 +33,15 @@ from .engine import engine, prompt_for
 from .turns import finished
 
 MAX_UPLOAD = 25 * 1024 * 1024
+MAX_LIVE = int(os.environ.get("RAWI_MAX_LIVE", 16))  # live sockets, and separately file requests, at one time
+STATIC = Path(__file__).parent / "static"
+HEADERS = {
+    "Cache-Control": "no-cache",  # else browsers keep an old dashboard after an update
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin",
+    "Permissions-Policy": "microphone=(self), camera=(), geolocation=()",
+}
+busy = {"files": 0, "sockets": 0}
 
 
 @asynccontextmanager
@@ -41,9 +51,9 @@ async def lifespan(_):
     yield
 
 
-app = FastAPI(title="Rawi", lifespan=lifespan)
+app = FastAPI(title="Rawi", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 # Together these stop other websites from driving the dashboard through the user's browser.
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", *auth.HOSTS])
 
 
 def same_origin(headers):
@@ -55,10 +65,15 @@ def same_origin(headers):
 async def guard(request: Request, call_next):
     if request.method not in ("GET", "HEAD") and not same_origin(request.headers):
         return JSONResponse({"detail": "Requests from other websites are not allowed."}, 403)
+    if request.url.path.startswith("/api/") and request.url.path != "/api/login" and not auth.signed_in(request.cookies.get(auth.COOKIE)):
+        return JSONResponse({"detail": "Sign in first."}, 401)
+    if "transfer-encoding" in request.headers:
+        return JSONResponse({"detail": "Send a Content-Length header with the upload."}, 411)
     if int(request.headers.get("content-length") or 0) > MAX_UPLOAD:
         return JSONResponse({"detail": "Upload is larger than 25 MB. Send fewer files at a time."}, 413)
     response = await call_next(request)
-    response.headers.setdefault("Cache-Control", "no-cache")  # else browsers keep an old dashboard after an update
+    for name, value in HEADERS.items():
+        response.headers.setdefault(name, value)
     return response
 
 
@@ -87,6 +102,10 @@ def clean_terms(terms):
 
 
 Name = Field(min_length=1, max_length=80)
+
+
+class LoginIn(BaseModel):
+    password: str = Field(max_length=500)
 
 
 class DatasetIn(BaseModel):
@@ -151,6 +170,32 @@ class SampleIn(BaseModel):
     count: int = Field(8, ge=1, le=50)
 
 
+@app.get("/healthz")
+def health():
+    db.one("SELECT 1")
+    return {"ok": True, "model_ready": engine.ready}
+
+
+@app.post("/api/login")
+def login(body: LoginIn, request: Request):
+    good = auth.try_password(body.password)
+    if good is None:
+        raise HTTPException(429, "Too many wrong passwords. Wait one minute.")
+    if not good:
+        raise HTTPException(401, "That password is wrong.")
+    response = JSONResponse({"ok": True})
+    response.set_cookie(auth.COOKIE, auth.new_session(), max_age=auth.LIFETIME, httponly=True, samesite="strict",
+                        secure=request.url.scheme == "https")
+    return response
+
+
+@app.post("/api/logout")
+def logout():
+    response = JSONResponse({"ok": True})
+    response.delete_cookie(auth.COOKIE)
+    return response
+
+
 @app.get("/api/overview")
 def overview():
     return {
@@ -162,7 +207,7 @@ def overview():
         "jobs": db.rows("SELECT * FROM jobs ORDER BY created DESC LIMIT 100"),
         "deployments": db.rows("""SELECT id,name,model_id,language,silence_ms,max_terms,active,dataset_id,calls,seconds,
             busy_seconds,created FROM deployments ORDER BY created DESC"""),
-        "recipes": RECIPES,
+        "recipes": RECIPES, "has_password": bool(auth.password()),
     }
 
 
@@ -186,6 +231,27 @@ def set_catalogue(id: str, body: CatalogueIn):
     need("datasets", id)
     db.update("datasets", id, catalogue=clean_terms(body.catalogue))
     return {"ok": True}
+
+
+def not_in_use(id):
+    """Jobs name datasets and models inside their settings, so look there before deleting one."""
+    if db.one("SELECT 1 FROM jobs WHERE status IN('queued','running') AND instr(params, ?)", json.dumps(id)):
+        raise HTTPException(409, "A job is using this. Wait for it, or cancel it first.")
+
+
+@app.delete("/api/datasets/{id}")
+def delete_dataset(id: str):
+    need("datasets", id)
+    not_in_use(id)
+    if db.one("SELECT 1 FROM deployments WHERE dataset_id=?", id):
+        raise HTTPException(409, "A deployment keeps live audio here. Delete that deployment first.")
+    gone = db.rows("SELECT id FROM clips WHERE dataset_id=?", id)
+    # Old benchmark results hold what callers said, so they go too.
+    db.run("DELETE FROM outputs WHERE clip_id IN (SELECT id FROM clips WHERE dataset_id=?)", id)
+    db.run("DELETE FROM datasets WHERE id=?", id)
+    for c in gone:
+        db.audio_path(c["id"]).unlink(missing_ok=True)
+    return {"deleted_clips": len(gone)}
 
 
 @app.get("/api/datasets/{id}/clips")
@@ -245,6 +311,7 @@ def review(id: str, body: ReviewIn):
 @app.delete("/api/clips/{id}")
 def delete_clip(id: str):
     need("clips", id)
+    db.run("DELETE FROM outputs WHERE clip_id=?", id)
     db.run("DELETE FROM clips WHERE id=?", id)
     db.audio_path(id).unlink(missing_ok=True)
     return {"ok": True}
@@ -307,6 +374,19 @@ def add_api_model(body: ApiModelIn):
     return {"id": id}
 
 
+@app.delete("/api/models/{id}")
+def delete_model(id: str):
+    if need("models", id)["kind"] == "base":
+        raise HTTPException(422, "The open model is the starting point for all others, so it stays.")
+    not_in_use(id)
+    if db.one("SELECT 1 FROM deployments WHERE model_id=?", id):
+        raise HTTPException(409, "A deployment uses this model. Delete that deployment first.")
+    db.run("DELETE FROM models WHERE id=?", id)
+    shutil.rmtree(db.DATA / "adapters" / id, ignore_errors=True)
+    (db.DATA / "adapters" / f"{id}.zip").unlink(missing_ok=True)
+    return {"ok": True}
+
+
 @app.get("/api/models/{id}/download")
 def download(id: str):
     model = need("models", id)
@@ -328,14 +408,19 @@ def context_sample(body: SampleIn):
     return out
 
 
+def new_key():
+    key = "rawi_" + secrets.token_urlsafe(24)
+    return key, hashlib.sha256(key.encode()).hexdigest()
+
+
 @app.post("/api/deployments")
 def deploy(body: DeploymentIn):
     if need("models", body.model_id)["kind"] == "api":
         raise HTTPException(422, "Outside services are for comparison only. Deploy the open model or one you trained.")
     if body.dataset_id:
         need("datasets", body.dataset_id)
-    id, key = db.new_id("dep"), "rawi_" + secrets.token_urlsafe(24)
-    db.insert("deployments", id=id, key_hash=hashlib.sha256(key.encode()).hexdigest(), created=time.time(), **body.model_dump())
+    (key, key_hash), id = new_key(), db.new_id("dep")
+    db.insert("deployments", id=id, key_hash=key_hash, created=time.time(), **body.model_dump())
     return {"id": id, "key": key}
 
 
@@ -346,7 +431,35 @@ def switch(id: str, body: DeploymentPatch):
     return {"ok": True}
 
 
+@app.post("/api/deployments/{id}/key")
+def replace_key(id: str):
+    """The old key stops working at once."""
+    need("deployments", id)
+    key, key_hash = new_key()
+    db.update("deployments", id, key_hash=key_hash)
+    return {"id": id, "key": key}
+
+
+@app.delete("/api/deployments/{id}")
+def delete_deployment(id: str):
+    need("deployments", id)
+    db.run("DELETE FROM deployments WHERE id=?", id)
+    return {"ok": True}
+
+
 # Public API of a deployment
+
+@contextmanager
+def slot(kind):
+    """Refuse work we cannot do soon, instead of letting callers wait in a long line."""
+    if busy[kind] >= MAX_LIVE:
+        raise HTTPException(503, "Rawi is busy. Try again in a moment.", {"Retry-After": "2"})
+    busy[kind] += 1
+    try:
+        yield
+    finally:
+        busy[kind] -= 1
+
 
 def authorise(deployment_id, header):
     dep = db.one("SELECT * FROM deployments WHERE id=?", deployment_id)
@@ -385,7 +498,8 @@ def transcribe(deployment_id: str, request: Request, audio: UploadFile = File(),
         parsed = json.loads(terms)
     except ValueError as e:
         raise HTTPException(422, "terms must be a JSON list of strings.") from e
-    return transcribe_live(dep, decode(audio.file.read()), check_terms(dep, parsed))
+    with slot("files"):
+        return transcribe_live(dep, decode(audio.file.read()), check_terms(dep, parsed))
 
 
 @app.websocket("/v1/{deployment_id}/stream")
@@ -394,6 +508,15 @@ async def stream(ws: WebSocket, deployment_id: str):
     if not same_origin(ws.headers):
         return await ws.close(1008)
     await ws.accept()
+    try:
+        with slot("sockets"):
+            await session(ws, deployment_id)
+    except HTTPException as e:
+        await ws.send_json({"type": "error", "message": e.detail})
+        await ws.close(1013)
+
+
+async def session(ws, deployment_id):
     detector = None
     chunks, talking, turn_terms, terms, partial, sent_at, turn = [], False, [], [], None, 0, 0
 
@@ -496,12 +619,16 @@ async def stream(ws: WebSocket, deployment_id: str):
             partial.cancel()
 
 
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))
+app.mount("/", StaticFiles(directory=STATIC, html=True))  # the landing page; the dashboard is in /app/
 
 
 def main():
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8420)
+    host = os.environ.get("RAWI_HOST", "127.0.0.1")
+    auth.check_settings(host)
+    # Trust "this was https" only from proxies named in FORWARDED_ALLOW_IPS (uvicorn reads it; default: this computer).
+    uvicorn.run(app, host=host, port=int(os.environ.get("RAWI_PORT", 8420)), timeout_graceful_shutdown=20,
+                ws_max_size=RATE * 2 * 10, limit_concurrency=200)
 
 
 if __name__ == "__main__":

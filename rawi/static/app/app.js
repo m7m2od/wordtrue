@@ -11,6 +11,7 @@ async function api(path, body, method) {
   const form = body instanceof FormData;
   const r = await fetch('/api' + path, { method: method || (body ? 'POST' : 'GET'), body: form ? body : body && JSON.stringify(body), headers: body && !form ? { 'Content-Type': 'application/json' } : {} });
   const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== '/login') throw Object.assign(Error(data.detail), { signIn: true });
   if (!r.ok) throw Error(Array.isArray(data.detail) ? data.detail.map(d => `${d.loc.at(-1)}: ${d.msg}`).join('. ') : data.detail || `The server answered with status ${r.status}.`);
   return data;
 }
@@ -65,7 +66,7 @@ async function data(id, status = '', condition = '', offset = 0) {
     h('p.soft', {}, `${ds.clips} clips, ${mins(ds.seconds)} of audio. ${ds.reviewed} have a checked transcript. ${ds.test} are kept for testing and never used in training.`),
     h('div.panel', {}, h('div.cols', {},
       h('form', { onsubmit: act(async e => { const x = await api(`/datasets/${ds.id}/clips`, new FormData(e.target)); toast(`Imported ${x.imported} clips, ${x.with_transcript} with a transcript.`); route(); }) }, h('h3', {}, 'Import audio'), h('p.small.soft', {}, 'WAV, FLAC, OGG or MP3, up to 60 seconds each. Add a CSV with the columns file and transcript if you have one.'), h('input', { type: 'file', name: 'files', multiple: true, required: true, accept: 'audio/*,.csv', 'aria-label': 'Audio files' }), h('div.row', { style: 'margin-top:8px' }, pick('split', [['train', 'Use for training'], ['test', 'Keep for testing']]), h('button', {}, 'Import'))),
-      h('form', { onsubmit: act(async e => { await api(`/datasets/${ds.id}/catalogue`, { catalogue: values(e.target).terms.split('\n') }, 'PUT'); toast('Term list saved.'); await refresh(); }) }, h('h3', {}, `Term list (${ds.catalogue.length})`), h('textarea', { name: 'terms', rows: 4, 'aria-label': 'Terms, one per line' }, ds.catalogue.join('\n')), h('button.quiet', { style: 'margin-top:8px' }, 'Save terms'))), h('hr', { style: 'border:0;border-top:1px solid var(--line);margin:18px 0' }), create),
+      h('form', { onsubmit: act(async e => { await api(`/datasets/${ds.id}/catalogue`, { catalogue: values(e.target).terms.split('\n') }, 'PUT'); toast('Term list saved.'); await refresh(); }) }, h('h3', {}, `Term list (${ds.catalogue.length})`), h('textarea', { name: 'terms', rows: 4, 'aria-label': 'Terms, one per line' }, ds.catalogue.join('\n')), h('button.quiet', { style: 'margin-top:8px' }, 'Save terms'))), h('hr', { style: 'border:0;border-top:1px solid var(--line);margin:18px 0' }), h('div.row.between', { style: 'align-items:start' }, create, h('button.quiet', { onclick: remove('/datasets/' + ds.id, `Delete ${ds.name}, its ${ds.clips} clips and their benchmark texts?`) }, 'Delete dataset'))),
     h('div.row.between', {}, h('h2', {}, status === 'review' ? 'To review, least certain first' : 'Clips'), h('div.row', {}, h('select', { 'aria-label': 'Review status', onchange: e => go(e.target.value, condition) }, [['', 'All clips'], ['review', 'To review'], ['done', 'Reviewed']].map(([v, t]) => h('option', { value: v, selected: v === status }, t))), h('select', { 'aria-label': 'Sound', onchange: e => go(status, e.target.value) }, [['', 'Any sound'], ['clean', 'Clean'], ['noisy', 'Noisy'], ['phone', 'Phone line'], ['unknown', 'Not set']].map(([v, t]) => h('option', { value: v, selected: v === condition }, t))), h('button', { disabled: !O.model_ready || !!jobRunning || ds.reviewed === ds.clips, onclick: act(async () => { await api('/label', { dataset_id: ds.id }); route(); }) }, 'Draft transcripts'))),
     jobRunning && h('div.panel', {}, progress(jobRunning)),
     h('div.panel', {}, r.clips.length ? r.clips.map(clipRow) : h('p', {}, 'No clips match. Change the filters or import audio.')),
@@ -117,7 +118,7 @@ async function training() {
     h('div.panel', {}, h('form.cols', { onsubmit: act(async e => { const v = values(e.target); await api('/trainings', { ...v, epochs: +v.epochs, lr: +v.lr }); route(); }) }, field('Model name', h('input', { name: 'name', required: true, maxlength: 80 })), field('Dataset', pick('dataset_id', O.datasets.map(d => [d.id, `${d.name} (${d.clips - d.test} training clips)`]))),
       field('Recipe', pick('recipe', [['contextual', 'Contextual: also learn when to ignore the list'], ['standard', 'Standard: transcripts only']])), h('div.row', { style: 'flex-wrap:nowrap' }, field('Passes over the data', h('input', { name: 'epochs', type: 'number', value: 3, min: 1, max: 20 })), field('Learning rate', h('input', { name: 'lr', type: 'number', value: .0001, step: 'any', min: 0, max: .01 }))), h('div', {}, h('button', { disabled: !O.model_ready || !O.datasets.length }, 'Start training')))),
     all.map(j => h('div.panel', {}, h('div.row.between', {}, h('h3', {}, j.name), h('span.small.soft', {}, `${j.params.recipe === 'contextual' ? 'Contextual' : 'Standard'} recipe, ${when(j.created)}`)), progress(j), j.progress.losses?.length > 1 && h('div.cols', { style: 'margin-top:14px;grid-template-columns:2fr 1fr' }, h('div', {}, h('b.small', {}, 'Training error at each step'), lossChart(j.progress)), h('div', {}, h('b.small', {}, 'Term lists shown so far'), mix(j.progress.kinds))),
-      j.result && h('div.row', { style: 'margin-top:12px' }, h('a.button.quiet', { href: `/api/models/${j.result.model_id}/download` }, 'Download adapter'), h('a.button.quiet', { href: '#benchmarks' }, 'Benchmark it'), h('a.button.quiet', { href: '#deployments' }, 'Deploy it'))))];
+      j.result && (O.models.some(m => m.id === j.result.model_id) ? h('div.row', { style: 'margin-top:12px' }, h('a.button.quiet', { href: `/api/models/${j.result.model_id}/download` }, 'Download adapter'), h('a.button.quiet', { href: '#benchmarks' }, 'Benchmark it'), h('a.button.quiet', { href: '#deployments' }, 'Deploy it'), h('button.quiet', { onclick: remove('/models/' + j.result.model_id, `Delete the model ${j.name}?`) }, 'Delete model')) : h('p.small.soft', {}, 'This model was deleted.'))))];
 }
 
 let fresh; // {id, key} of the deployment made last; the key exists only in this tab
@@ -125,7 +126,7 @@ async function deployments() {
   return [h('h1', {}, 'Deployments'), h('p.soft', {}, 'A deployment puts one model behind an HTTP address for files and a WebSocket for live audio. It finds the end of each turn.'), setup(O),
     fresh && h('div.panel', { style: 'outline:3px solid var(--sun)' }, h('h3', {}, 'Copy this key now'), h('p', {}, 'Rawi keeps only a fingerprint of it, so it cannot be shown again after you reload the page.'), h('pre', {}, fresh.key)),
     h('div.panel', {}, h('form.cols', { onsubmit: act(async e => { const v = values(e.target); fresh = await api('/deployments', { ...v, silence_ms: +v.silence_ms, dataset_id: v.dataset_id || null }); route(); }) }, field('Name', h('input', { name: 'name', required: true, maxlength: 80 })), field('Model', pick('model_id', O.models.filter(m => m.kind !== 'api').map(m => [m.id, m.name]), O.models.filter(m => m.kind === 'adapter').at(-1)?.id)), field('Longest silence inside a turn (ms)', h('input', { name: 'silence_ms', type: 'number', value: 1500, min: 200, max: 5000 })), field('Where to keep live audio, if the caller allows it', pick('dataset_id', [['', 'Do not keep'], ...O.datasets.map(d => [d.id, d.name])])), h('div', {}, h('button', {}, 'Deploy')))),
-    O.deployments.map(d => h('div.panel', {}, h('div.row.between', {}, h('h3', {}, d.name), h('div.row', {}, h('span.pill' + (d.active ? '.good' : ''), {}, d.active ? 'Live' : 'Paused'), h('button.quiet', { onclick: act(async () => { await api('/deployments/' + d.id, { active: !d.active }, 'PATCH'); route(); }) }, d.active ? 'Pause' : 'Resume'))),
+    O.deployments.map(d => h('div.panel', {}, h('div.row.between', {}, h('h3', {}, d.name), h('div.row', {}, h('span.pill' + (d.active ? '.good' : ''), {}, d.active ? 'Live' : 'Paused'), h('button.quiet', { onclick: act(async () => { await api('/deployments/' + d.id, { active: !d.active }, 'PATCH'); route(); }) }, d.active ? 'Pause' : 'Resume'), h('button.quiet', { onclick: act(async () => { if (!confirm('Make a new key? The old key stops working at once.')) return; fresh = await api(`/deployments/${d.id}/key`, {}); route(); }) }, 'Replace key'), h('button.quiet', { onclick: remove('/deployments/' + d.id, `Delete the deployment ${d.name}? Apps that use it stop working.`) }, 'Delete'))),
       h('p.soft', {}, `${modelName(d.model_id)}. ${d.calls} turns, ${mins(d.seconds)} of audio.` + (d.calls ? ` A turn takes ${(d.busy_seconds / d.calls * 1000).toFixed(0)} ms on average.` : '')), d.active === 1 && player(d),
       h('details', {}, h('summary', {}, 'Call it from code'), h('pre', {}, `curl ${location.origin}/v1/${d.id}/transcribe \\\n  -H "Authorization: Bearer $RAWI_KEY" \\\n  -F audio=@call.wav \\\n  -F 'terms=["Lorvex","Norvax"]'`), h('pre', {}, `ws://${location.host}/v1/${d.id}/stream\n\nsend  {"type":"session.start","turns":"auto","terms":["Lorvex"]}\nsend  binary frames, 16 kHz mono int16\nget   {"type":"turn.partial","turn":1,"text":"I need a"}\nget   {"type":"turn.final","turn":1,"text":"I need a refill of Lorvex","reason":"complete"}`))))];
 }
@@ -161,6 +162,12 @@ async function method() {
     h('h2', {}, 'References'), h('div.panel', {}, REFS.map(([t, u, d]) => h('p', {}, h('a', { href: u, target: '_blank', rel: 'noreferrer' }, t), h('br'), h('span.soft', {}, d))))];
 }
 
+function signIn() {
+  clearTimeout(timer); stopLive(); $('#nav').replaceChildren(); $('#running').textContent = '';
+  main.replaceChildren(h('form.panel', { style: 'max-width:420px;margin:12vh auto', onsubmit: act(async e => { await api('/login', values(e.target)); route(); }) }, h('h1', { style: 'margin-top:0' }, 'Sign in to Rawi'), field('Password', h('input', { type: 'password', name: 'password', required: true, autocomplete: 'current-password' })), h('button', { style: 'margin-top:14px' }, 'Sign in')));
+  main.querySelector('input').focus();
+}
+const remove = (path, question) => act(async () => { if (!confirm(question + ' This cannot be undone.')) return; await api(path, null, 'DELETE'); if (path.startsWith('/datasets')) history.replaceState(0, '', '#data'); route(); });
 const views = { overview, data, benchmarks, training, deployments, method };
 async function refresh() { O = await api('/overview'); const run = O.jobs.filter(j => ['queued', 'running'].includes(j.status)); $('#running').textContent = run.length ? `${run.length} job${run.length > 1 ? 's' : ''} in progress` : ''; return run; }
 let turn = 0;
@@ -170,10 +177,10 @@ async function route(quiet) {
     const run = await refresh();
     const body = await views[name](...args.map((a, i) => name === 'data' && i === 3 ? +a : a === '-' ? '' : a)); if (mine !== turn) return;
     if (!quiet) stopLive();
-    $('#nav').replaceChildren(...Object.entries(PAGES).map(([k, t]) => h('a', { href: '#' + k, 'aria-current': k === name && 'page' }, t)));
+    $('#nav').replaceChildren(...Object.entries(PAGES).map(([k, t]) => h('a', { href: '#' + k, 'aria-current': k === name && 'page' }, t)), O.has_password && h('button.quiet', { onclick: act(async () => { await api('/logout', {}); signIn(); }) }, 'Sign out'));
     main.replaceChildren(...body.flat(9).filter(Boolean)); document.title = `${PAGES[name]} | Rawi`;
     if (run.length) timer = setTimeout(watch, 2000);
-  } catch (e) { if (mine === turn) main.replaceChildren(h('div.panel', {}, h('h1', {}, 'This page could not load'), h('p', {}, e.message), h('button', { onclick: () => route() }, 'Try again'))); }
+  } catch (e) { if (mine === turn && e.signIn) signIn(); else if (mine === turn) main.replaceChildren(h('div.panel', {}, h('h1', {}, 'This page could not load'), h('p', {}, e.message), h('button', { onclick: () => route() }, 'Try again'))); }
 }
 // Redraw while a job runs, but never while someone is typing, listening or talking.
 async function watch() {

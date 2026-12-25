@@ -16,7 +16,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(jobs, "start", lambda: None)
     monkeypatch.setattr(server, "finished", lambda x: 0.0)
     monkeypatch.setattr(server.engine, "transcribe", lambda a, c, *_: [(f"heard {' '.join(t)}".strip(), .9) for t in c])
-    with TestClient(server.app) as c:
+    with TestClient(server.app, base_url="http://localhost") as c:
         yield c
 
 
@@ -81,7 +81,7 @@ def test_live_turns_and_consent(client):
     d = deploy(client, dataset_id=ds, silence_ms=700)
     tone, quiet = (.2 * np.sin(np.arange(RATE) * .2) * 32767).astype("<i2").tobytes(), bytes(RATE * 2)
     for keep in (False, True):
-        with client.websocket_connect(f"/v1/{d['id']}/stream") as ws:
+        with client.websocket_connect(f"ws://localhost/v1/{d['id']}/stream") as ws:
             ws.send_json({"type": "session.start", "key": d["key"], "terms": ["Lorvex"], "keep_audio": keep})
             assert ws.receive_json()["type"] == "session.ready"
             for part in (quiet, tone, quiet):
@@ -95,10 +95,10 @@ def test_live_turns_and_consent(client):
 
 def test_live_errors(client):
     d = deploy(client)
-    with client.websocket_connect(f"/v1/{d['id']}/stream") as ws:
+    with client.websocket_connect(f"ws://localhost/v1/{d['id']}/stream") as ws:
         ws.send_json({"type": "session.start", "key": "wrong"})
         assert ws.receive_json()["type"] == "error"
-    with client.websocket_connect(f"/v1/{d['id']}/stream") as ws:
+    with client.websocket_connect(f"ws://localhost/v1/{d['id']}/stream") as ws:
         ws.send_json({"type": "session.start", "key": d["key"], "turns": "manual"})
         ws.receive_json()
         ws.send_json({"type": "turn.start", "terms": ["Norvax"]})
@@ -110,3 +110,66 @@ def test_live_errors(client):
         assert m["text"] == "heard Norvax" and m["reason"] == "client"
         ws.send_text("not json")
         assert ws.receive_json()["type"] == "error"
+
+
+def test_sign_in(client, monkeypatch):
+    from rawi import auth
+    monkeypatch.setenv("RAWI_PASSWORD", "a long password")
+    auth.failures.clear()
+    assert client.get("/api/overview").status_code == 401 and client.delete("/api/clips/x").status_code == 401
+    assert client.get("/").status_code == 200 and client.get("/healthz").json()["ok"]
+    client.cookies.set("rawi_session", "9999999999.bad")
+    assert client.get("/api/overview").status_code == 401
+    client.cookies.clear()
+    assert client.post("/api/login", json={"password": "a long password"}).status_code == 200
+    assert client.get("/api/overview").status_code == 200
+    monkeypatch.setenv("RAWI_PASSWORD", "another password")  # a new password ends old sessions
+    assert client.get("/api/overview").status_code == 401
+    codes = [client.post("/api/login", json={"password": "guess"}).status_code for _ in range(11)]
+    assert codes == [401] * 10 + [429]
+    auth.failures.clear()
+
+
+def test_never_open_to_others_without_password(monkeypatch):
+    from rawi import auth
+    monkeypatch.delenv("RAWI_PASSWORD", raising=False)
+    auth.check_settings("127.0.0.1")
+    with pytest.raises(SystemExit):
+        auth.check_settings("0.0.0.0")
+
+
+def test_replace_key_and_delete(client):
+    ds = client.post("/api/datasets", json={"name": "gone"}).json()["id"]
+    client.post(f"/api/datasets/{ds}/clips", files=[("files", ("1.wav", wav()))])
+    clip = client.get(f"/api/datasets/{ds}/clips").json()["clips"][0]["id"]
+    d = deploy(client, dataset_id=ds)
+    call = lambda key: client.post(f"/v1/{d['id']}/transcribe", headers={"Authorization": f"Bearer {key}"}, files={"audio": wav()}).status_code
+    new = client.post(f"/api/deployments/{d['id']}/key").json()["key"]
+    assert call(d["key"]) == 401 and call(new) == 200
+    assert client.delete(f"/api/datasets/{ds}").status_code == 409  # the deployment still writes to it
+    assert client.delete("/api/models/base").status_code == 422
+    client.delete(f"/api/deployments/{d['id']}")
+    assert call(new) == 401
+    job = client.post("/api/label", json={"dataset_id": ds}).json()["job_id"]
+    assert client.delete(f"/api/datasets/{ds}").status_code == 409  # a job still reads it
+    client.post(f"/api/jobs/{job}/cancel")
+    assert client.delete(f"/api/datasets/{ds}").json() == {"deleted_clips": 1}
+    assert not db.audio_path(clip).exists()
+
+
+def test_busy(client, monkeypatch):
+    d = deploy(client)
+    monkeypatch.setattr(server, "MAX_LIVE", 0)
+    r = client.post(f"/v1/{d['id']}/transcribe", headers={"Authorization": f"Bearer {d['key']}"}, files={"audio": wav()})
+    assert r.status_code == 503
+    with client.websocket_connect(f"ws://localhost/v1/{d['id']}/stream") as ws:
+        assert ws.receive_json()["type"] == "error"
+
+
+def test_backup(client, tmp_path):
+    import zipfile
+    from rawi import backup
+    ds = client.post("/api/datasets", json={"name": "b"}).json()["id"]
+    client.post(f"/api/datasets/{ds}/clips", files=[("files", ("1.wav", wav()))])
+    names = zipfile.ZipFile(backup.save(tmp_path / "b.zip")).namelist()
+    assert "rawi.db" in names and sum(n.startswith("audio/") for n in names) == 1 and "session.key" not in names
