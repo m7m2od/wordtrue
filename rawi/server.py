@@ -104,7 +104,7 @@ async def guard(request: Request, call_next):
 
 @app.exception_handler(sqlite3.IntegrityError)
 async def duplicate(_, __):
-    return JSONResponse({"detail": "That name is already used. Choose another one."}, 409)
+    return JSONResponse({"detail": "That name or email is already used. Choose another one."}, 409)
 
 
 @app.exception_handler(BadAudio)
@@ -387,9 +387,10 @@ def overview():
         "jobs": db.rows("SELECT * FROM jobs ORDER BY created DESC LIMIT 100"),
         "deployments": db.rows("SELECT * FROM deployments ORDER BY created DESC"),
         "alerts": db.rows("SELECT * FROM alerts WHERE closed IS NULL ORDER BY opened DESC"),
-        # The last 24 hours of all deployments together, one number per hour, oldest first.
+        # All deployments together, one number per hour, oldest first.
+        "day_start": usage.first_start(3600, 24),
         "day": [n["n"] for n in db.rows("""WITH RECURSIVE h(i) AS (SELECT 0 UNION ALL SELECT i+1 FROM h WHERE i<23)
-            SELECT (SELECT COUNT(*) FROM events WHERE at>?+h.i*3600 AND at<=?+(h.i+1)*3600) n FROM h ORDER BY i""", *[time.time() - 86400] * 2)],
+            SELECT (SELECT COUNT(*) FROM events WHERE at>?+h.i*3600 AND at<=?+(h.i+1)*3600) n FROM h ORDER BY i""", *[usage.first_start(3600, 24)] * 2)],
         "recipes": RECIPES, "me": auth.person.get(), "sign_in": auth.required(), "alerts_go_out": bool(os.environ.get("RAWI_ALERT_URL")),
     }
 

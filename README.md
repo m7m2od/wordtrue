@@ -18,11 +18,15 @@ Tests: `uv run pytest`. All data is in `data/`.
 
 ## Let other people use it
 
-By default Rawi answers only on this computer and needs no password. To open it, set these and put it behind a server that gives HTTPS (Caddy, nginx). Rawi does not start open without a password.
+By default Rawi answers only on this computer and nobody signs in. Add the first admin on the Team page, or with the settings below, and sign-in starts. Then put Rawi behind a server that gives HTTPS (Caddy, nginx). Rawi does not start open to other computers while sign-in is off.
 
 | Setting | Meaning |
 |---|---|
-| `RAWI_PASSWORD` | One shared dashboard password, 12 characters or more. A change signs everybody out. |
+| `RAWI_EMAIL`, `RAWI_PASSWORD` | Makes the first admin at the first start. The password needs 12 characters or more. Later changes happen in the dashboard. Without `RAWI_EMAIL`, sign in as `admin`. |
+| `RAWI_ALERT_URL` | Where alerts go, as JSON `{"text": "..."}`. A Slack incoming webhook works. |
+| `RAWI_KEEP_DAYS` | Days to keep the usage history. Default 90. It holds no audio and no transcripts |
+| `RAWI_OIDC_ISSUER`, `RAWI_OIDC_CLIENT_ID`, `RAWI_OIDC_CLIENT_SECRET` | Company sign-in. Give your provider the return address `https://<your host>/api/sso/callback` |
+| `RAWI_OIDC_TRUST_EMAIL` | Set to `1` only if your company controls the provider and it does not send `email_verified` (Microsoft Entra often does not) |
 | `RAWI_HOSTS` | The names people use to reach it, with commas: `voice.example.com` |
 | `RAWI_HOST`, `RAWI_PORT` | Where to listen. Default `127.0.0.1` and `8420` |
 | `RAWI_MAX_LIVE` | Live connections at one time, and file requests at one time. Default 16 |
@@ -32,15 +36,22 @@ By default Rawi answers only on this computer and needs no password. To open it,
 Your HTTPS server must pass on the `Host` header and WebSockets. Check `/healthz` to see if Rawi is up.
 
     docker build -t rawi .
-    docker run -p 127.0.0.1:8420:8420 -e RAWI_PASSWORD -e RAWI_HOSTS=voice.example.com -v rawi-data:/app/data -v ./models:/app/models rawi
+    docker run -p 127.0.0.1:8420:8420 -e RAWI_EMAIL -e RAWI_PASSWORD -e RAWI_HOSTS=voice.example.com -v rawi-data:/app/data -v ./models:/app/models rawi
 
 Docker on a Mac cannot use the Apple GPU, so run Rawi directly there.
+
+Roles: a viewer reads, an editor changes data and trains, an admin also controls deployments, keys, people and deletion. An admin adds each person first, also with company sign-in, and gives them a link to choose a password.
+Locked out? On the server, run `uv run python -m rawi.auth you@example.com` to get a new link.
+
+Alerts: each minute Rawi looks at the last 10 minutes of each deployment, and needs at least 5 calls. You set the limits on the Settings tab.
+
+The first start after an update from an older version changes the database. Rawi first saves a copy as `data/rawi-before-v2.db`.
 
 Backup: `uv run python -m rawi.backup rawi-backup.zip`. To restore, stop Rawi and unzip the file into an empty `data/` folder.
 
 ## Limits
 
-- One computer, one shared password, one training or benchmark at a time. Run one Rawi process per data folder.
+- One computer, one training or benchmark at a time. Run one Rawi process per data folder.
 - Clips are at most 60 seconds, and one upload is at most 25 MB.
 - The demo uses the voices in macOS. Read Apple's terms before you use that audio, or a model trained on it, in a product.
 

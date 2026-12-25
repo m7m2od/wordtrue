@@ -8,6 +8,7 @@ import hmac
 import os
 import secrets
 import sys
+import threading
 import time
 from collections import deque
 from contextvars import ContextVar
@@ -20,7 +21,7 @@ ROLES = ["viewer", "editor", "admin"]
 LOCAL = {"id": None, "name": "This computer", "email": "", "role": "admin"}
 person = ContextVar("person", default=LOCAL)  # who sent the request we are answering
 address = ContextVar("address", default="")
-tries = {}
+tries, tries_lock = {}, threading.Lock()
 
 
 def digest(secret):
@@ -66,15 +67,16 @@ def setup(host):
 
 def too_many(key, limit):
     """Count one try. True when there were already `limit` tries in the last minute."""
-    if len(tries) > 10000:
-        tries.clear()
-    seen, now = tries.setdefault(key, deque()), time.time()
-    while seen and now - seen[0] > 60:
-        seen.popleft()
-    if len(seen) >= limit:
-        return True
-    seen.append(now)
-    return False
+    with tries_lock:  # file requests run in many threads
+        if len(tries) > 10000:
+            tries.clear()
+        seen, now = tries.setdefault(key, deque()), time.time()
+        while seen and now - seen[0] > 60:
+            seen.popleft()
+        if len(seen) >= limit:
+            return True
+        seen.append(now)
+        return False
 
 
 def check_login(email, password):

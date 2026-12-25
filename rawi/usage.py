@@ -22,11 +22,17 @@ def middle(values, share):
     return values[min(len(values) - 1, int(share * len(values)))] if values else None
 
 
+def first_start(size, count):
+    """Start of the first bar. Bars begin on a full hour, or at midnight on this server."""
+    t = time.localtime()
+    end = time.mktime((t.tm_year, t.tm_mon, t.tm_mday, t.tm_hour + 1 if size == 3600 else 24, 0, 0, 0, 0, -1))
+    return end - size * count
+
+
 def report(dep_id, days):
     # shortcut: reads every event in the period; keep hourly totals when one deployment passes about a million calls a month.
     size, count = (3600, 24) if days == 1 else (86400, days)
-    now = time.time()
-    start = now - size * count
+    start = first_start(size, count)
     events = db.rows("SELECT at,key_id,status,seconds,took_ms FROM events WHERE deployment_id=? AND at>?", dep_id, start)
     groups = [[] for _ in range(count)]
     for e in events:

@@ -1,24 +1,35 @@
-// The page shows the first call without this script. The script lines the words up and adds the other calls.
+// The page shows the first call without this script. The script replays what each model wrote while the call was going on.
 const $ = s => document.querySelector(s), key = w => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const ROWS = [['open', 'Open model'], ['standard', 'Standard training'], ['contextual', "Rawi's training"]];
-// Put each written word under the word that was said (smallest number of changes). Extra words join the word before them.
-function lineUp(said, wrote) {
-  const n = said.length, m = wrote.length, cost = (i, j) => key(said[i]) === key(wrote[j]) ? 0 : 1, d = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => i && j ? 0 : i + j));
-  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) d[i][j] = Math.min(d[i - 1][j - 1] + cost(i - 1, j - 1), d[i - 1][j] + 1, d[i][j - 1] + 1);
-  const out = said.map(() => []); let i = n, j = m;
-  while (i || j) { if (i && j && d[i][j] === d[i - 1][j - 1] + cost(i - 1, j - 1)) out[--i].unshift(wrote[--j]); else if (i && d[i][j] === d[i - 1][j] + 1) i--; else out[Math.max(0, i - 1)].push(wrote[--j]); }
-  return out.map(x => x.join(' '));
+const SLOW = 2, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Mark listed names that are right, and words that nobody said.
+function mark(text, said, names) {
+  const right = new Set(said.split(' ').map(key));
+  return text.split(' ').flatMap((w, i) => [i ? ' ' : '', !right.has(key(w)) ? el('mark', { className: 'bad', title: 'Nobody said this' }, w) : names.has(key(w)) ? el('mark', { title: 'A listed name, written correctly' }, w) : w]);
 }
-const calls = await (await fetch('examples.json')).json();
+const calls = await (await fetch('examples.json')).json(), lines = [...document.querySelectorAll('[data-model]')];
+let c, names, frame;
+function finish() {
+  cancelAnimationFrame(frame); $('#ahead').hidden = true;
+  for (const l of lines) { l.parentNode.classList.remove('now'); l.replaceChildren(...mark(c.out[l.dataset.model], c.said, names)); }
+}
+function play() {
+  cancelAnimationFrame(frame); if (still) return finish();
+  const begin = performance.now(), ahead = $('#ahead'); ahead.hidden = false;
+  for (const l of lines) l.parentNode.classList.add('now');
+  (function step(now) {
+    const t = Math.max(0, now - begin) / 1000 / SLOW; if (t >= c.seconds) return finish();
+    ahead.style.transform = `scaleX(${1 - t / c.seconds})`;
+    for (const l of lines) { const text = c.live[l.dataset.model].findLast(x => x[0] <= t)?.[1] ?? ''; if (l.textContent !== text) l.textContent = text; }
+    frame = requestAnimationFrame(step);
+  })(begin);
+}
 function show(at) {
-  const c = calls[at], said = c.said.split(' '), names = new Set(c.list.map(key));
-  const row = (title, cells) => el('tr', {}, Object.assign(el('th', {}, title), { scope: 'row' }), ...cells.map((w, i) => { const right = key(w) === key(said[i]); return el('td', {}, right && !names.has(key(w)) ? w : el('mark', { className: right ? 'good' : w ? 'bad' : 'gone', title: right ? 'A listed name, written correctly' : w ? 'Wrong word' : 'This word is missing' }, w || 'missing')); }));
-  $('#align tbody').replaceChildren(row('The caller said', said), ...ROWS.map(([k, t]) => row(t, lineUp(said, c.out[k].split(' ')))));
+  c = calls[at]; names = new Set(c.list.map(key));
+  $('#spec').src = `shots/call${at + 1}.jpg`; $('.said dd').replaceChildren(...mark(c.said, c.said, names));
   $('#list').textContent = c.list.join(', '); $('#meta').textContent = `${c.seconds} seconds, ${c.sound} sound`;
-  const step = 1200 / c.peaks.length, path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  for (const [k, v] of Object.entries({ d: c.peaks.map((p, i) => { const y = Math.max(1.5, p * 58), x = (i + .5) * step; return `M${x} ${60 - y}V${60 + y}`; }).join(''), stroke: 'currentColor', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' })) path.setAttribute(k, v);
-  $('#wave').replaceChildren(path); [...$('#calls').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
+  [...$('#calls').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === at))); play();
 }
-$('#calls').append(...calls.map((_, i) => el('button', { type: 'button', onclick: () => show(i) }, `Call ${i + 1}`))); show(0);
+$('#calls').append(...calls.map((_, i) => el('button', { type: 'button', onclick: () => show(i) }, `Call ${i + 1}`)));
+$('#again').hidden = still; $('#again').onclick = play; show(0);
 for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { for (const o of document.querySelectorAll('[data-show]')) { o.setAttribute('aria-pressed', String(o === b)); document.getElementById(o.dataset.show).hidden = o !== b; } });

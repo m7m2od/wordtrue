@@ -12,33 +12,33 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top">
+<div class="top first">
   <header class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.500v3M5 4v8M8 2v12M11 5v6M14 6.500v3"/></svg>Rawi</a>
-    <nav aria-label="Main"><a href="#product">Product</a><a href="#method">Method</a><a href="#results">Results</a><a href="#security">Security</a><a href="#start">Set up</a></nav>
+    <nav aria-label="Main"><a href="#product">Product</a><a href="#operate">Operations</a><a href="#method">Method</a><a href="#results">Results</a><a href="#security">Security</a><a href="#start">Set up</a></nav>
     <a class="button pale" href="/app/">Open dashboard</a>
   </header>
   <section class="hero wrap">
     <h1>Speech recognition trained on the names your callers say</h1>
-    <div><p>Rawi trains an open speech model on your own calls, measures it on calls it has never heard, and serves it from hardware you control.</p>
+    <div><p>Rawi trains an open speech model on your own calls, tests it on calls it has never heard, and serves it from hardware you control.</p>
     <p class="row"><a class="button sun" href="#start">Set up Rawi</a><a class="button line" href="#results">See the test results</a></p></div>
+  </section>
+  <section class="replay" aria-label="One test call, read live by three models">
+    <div class="sound"><img id="spec" src="shots/call1.jpg" width="1600" height="320" alt="The sound of the call as a picture: time goes to the right, higher sounds are higher up, louder sounds are brighter"><i id="ahead" hidden></i></div>
+    <div class="wrap">
+      <div class="bar"><div class="tabs" id="calls" role="group" aria-label="Test calls"></div><button type="button" class="again" id="again" hidden>Play again</button><span id="meta">2.6 seconds, clean sound</span></div>
+      <dl id="lines">
+        <div class="said"><dt>The caller said</dt><dd>I think I took too much <mark>Fulnodine</mark> last night</dd></div>
+        <div><dt>Open model</dt><dd data-model="open">I think I took too much <mark class="bad">Lorvizol</mark> last night</dd></div>
+        <div><dt>Standard training</dt><dd data-model="standard">I think I took too much <mark class="bad">Fulnatin</mark> last night</dd></div>
+        <div><dt>Rawi's training</dt><dd data-model="contextual">I think I took too much <mark>Fulnodine</mark> last night</dd></div>
+      </dl>
+      <p class="note"><b>All three got this list of names:</b> <span id="list">Lorvizol, Zellemab, Venbasone, Fulnodine, Dronomab, Haldosone, Fentocet, Fuldolin</span></p>
+      <p class="note">This is what each model really wrote while the call was still going on, shown at half speed. We chose these calls because the open model got them wrong. The voices are computer-made and the medicines are invented.</p>
+    </div>
   </section>
 </div>
 <main id="main">
-<section class="bench wrap" aria-label="One test call, read by three models">
-  <div class="sheet">
-    <div class="bar"><div class="tabs" id="calls" role="group" aria-label="Test calls"></div><span id="meta">2.6 seconds, clean sound</span></div>
-    <svg id="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <div class="scroll"><table id="align">
-      <tbody><tr><th scope="row">The caller said</th><td>I think I took too much <mark class="good">Fulnodine</mark> last night</td></tr>
-      <tr><th scope="row">Open model</th><td>I think I took too much <mark class="bad">Lorvizol</mark> last night</td></tr>
-      <tr><th scope="row">Standard training</th><td>I think I took too much <mark class="bad">Fulnatin</mark> last night</td></tr>
-      <tr><th scope="row">Rawi's training</th><td>I think I took too much <mark class="good">Fulnodine</mark> last night</td></tr></tbody></table></div>
-    <div class="list"><b>List given to every model</b><span id="list">Lorvizol, Zellemab, Venbasone, Fulnodine, Dronomab, Haldosone, Fentocet, Fuldolin</span></div>
-  </div>
-  <p class="note">Real outputs from our test, picked because the open model got them wrong. The voices are computer-made and the medicines are invented.</p>
-</section>
-
 <section class="wrap" id="product">
   <div class="intro"><h2>One place for the whole life of a speech model</h2><p>Each round starts with better data than the last one. Every screen below is the product as it runs today, with our test data in it.</p></div>
   <figure class="shot wide"><img src="shots/benchmark.jpg" width="2000" height="1250" alt="Benchmark screen: a table with three models and a chart that shows how certain each change is" loading="lazy"><figcaption><h3>Compare on your own calls</h3><p>Every model hears the same test clips. You see wrong words, invented names, and whether a change is more than luck.</p></figcaption></figure>
@@ -46,6 +46,19 @@
     <figure class="shot"><img src="shots/review.jpg" width="2000" height="1500" alt="Data screen: a list of clips with waveforms and a panel to correct one transcript" loading="lazy"><figcaption><h3>Review the hard ones first</h3><p>The model writes a draft and says how sure it is. The least certain clips come first, and one key saves and moves on.</p></figcaption></figure>
     <figure class="shot"><img src="shots/training.jpg" width="2000" height="1500" alt="Training screen: a list of runs and a line that shows the training error going down" loading="lazy"><figcaption><h3>Train a model you keep</h3><p>Training adds a small file on top of Qwen3-ASR, an open model. Download it, move it, or delete it.</p></figcaption></figure>
   </div>
+</section>
+
+<section class="wrap" id="operate">
+  <div class="intro"><h2>Run it like the rest of your systems</h2><p>A model that answers callers needs the same care as any other service. You see what it does, who may change it, and when something goes wrong.</p></div>
+  <figure class="shot"><img src="shots/usage.jpg" width="2000" height="1250" alt="Deployment screen: number of calls, share that failed, answer times, and a chart of calls in each hour" loading="lazy"><figcaption class="note">About 420 requests to a test copy of Rawi. For this picture we spread their times over one day. The answer times are real, on a Mac with Apple silicon.</figcaption></figure>
+  <dl class="spec">
+    <div><dt>Alerts</dt><dd>Set a limit for failed calls and for slow answers. Rawi tells you on screen and in Slack or another tool.</dd></div>
+    <div><dt>App keys</dt><dd>Each app gets its own key and its own limit. Stop one app and the others go on.</dd></div>
+    <div><dt>New models</dt><dd>Put a better model behind the same address. Your apps do not change.</dd></div>
+    <div><dt>Roles</dt><dd>Viewers look, editors prepare data and train, admins control deployments, keys and people.</dd></div>
+    <div><dt>Company sign-in</dt><dd>Rawi uses OpenID Connect, the standard behind Google, Microsoft Entra and Okta sign-in.</dd></div>
+    <div><dt>Activity log</dt><dd>Each change has a name, a time and an address. No screen in Rawi can edit it.</dd></div>
+  </dl>
   <div class="serve"><div><h3>Serve files and live calls</h3><p>One address takes recordings over HTTP. Another takes live audio over a WebSocket and sends words back while the caller speaks. Rawi listens for the end of the thought, so a pause after "um" does not cut the caller off.</p></div>
   <pre tabindex="0" aria-label="Messages in a live call"><code><i>0.6 s</i>  turn.started
 <i>2.6 s</i>  turn.partial  I need a refill of Um
@@ -74,15 +87,15 @@
 </section>
 
 <section class="wrap" id="security">
-  <div class="intro"><h2>Your calls stay where you put them</h2><p>Rawi runs on your computer or your server. Nothing leaves it, unless you choose to compare with an outside service.</p></div>
+  <div class="intro"><h2>Your calls stay where you put them</h2><p>Rawi runs on your computer or your server. No audio or text leaves it, unless you choose to compare with an outside service.</p></div>
   <dl class="spec">
     <div><dt>Consent</dt><dd>Live audio is kept only when your app says the caller agreed.</dd></div>
     <div><dt>Deletion</dt><dd>Deleting a dataset removes its audio, its transcripts and the benchmark texts made from it.</dd></div>
     <div><dt>Keys</dt><dd>Rawi stores a fingerprint of each key, never the key. Replace one and the old key stops at once.</dd></div>
-    <div><dt>Access</dt><dd>Rawi refuses to answer other computers until you set a password. Wrong tries are limited.</dd></div>
+    <div><dt>Access</dt><dd>Rawi refuses to answer other computers until somebody has to sign in. Wrong tries are limited.</dd></div>
     <div><dt>Ownership</dt><dd>The trained model is a file on your disk. The open model below it has the Apache 2.0 licence.</dd></div>
     <div><dt>Backup</dt><dd>One command saves all data and models to one file, while Rawi keeps running.</dd></div>
-    <div class="not"><dt>Not there yet</dt><dd>Single sign-on, separate user accounts and roles, an audit log, and running across several servers.</dd></div>
+    <div class="not"><dt>Not there yet</dt><dd>Running across several servers, and a check by an outside security firm. Rawi has no SOC 2 or ISO 27001 certificate.</dd></div>
   </dl>
 </section>
 
