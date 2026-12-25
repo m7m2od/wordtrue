@@ -8,7 +8,7 @@ import httpx
 
 from . import db
 
-KEEP_DAYS = int(os.environ.get("RAWI_KEEP_DAYS", 90))
+KEEP_DAYS = int(os.environ.get("WORDTRUE_KEEP_DAYS", 90))
 WINDOW, FEWEST = 600, 5  # alerts look at the last 10 minutes, and need at least 5 calls
 
 
@@ -50,12 +50,12 @@ def report(dep_id, days):
 
 
 def tell(text):
-    url = os.environ.get("RAWI_ALERT_URL")
+    url = os.environ.get("WORDTRUE_ALERT_URL")
     if url:
         try:
             httpx.post(url, json={"text": text}, timeout=10).raise_for_status()
         except httpx.HTTPError as e:
-            print("Rawi could not send an alert:", type(e).__name__)  # the address can hold a secret, so do not print it
+            print("Wordtrue could not send an alert:", type(e).__name__)  # the address can hold a secret, so do not print it
 
 
 def check():
@@ -70,10 +70,10 @@ def check():
             live = db.one("SELECT * FROM alerts WHERE deployment_id=? AND kind=? AND closed IS NULL", d["id"], kind)
             if bad and enough and not live:
                 db.insert("alerts", id=db.new_id("alert"), deployment_id=d["id"], kind=kind, detail=text, opened=time.time())
-                tell(f"Rawi alert, {d['name']}: {text}.")
+                tell(f"Wordtrue alert, {d['name']}: {text}.")
             elif live and not bad:
                 db.update("alerts", live["id"], closed=time.time())
-                tell(f"Rawi, {d['name']}: back to normal.")
+                tell(f"Wordtrue, {d['name']}: back to normal.")
 
 
 def loop():
@@ -90,4 +90,4 @@ def loop():
 
 
 def start():
-    threading.Thread(target=loop, daemon=True, name="rawi-alerts").start()
+    threading.Thread(target=loop, daemon=True, name="wordtrue-alerts").start()

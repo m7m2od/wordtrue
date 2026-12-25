@@ -6,9 +6,10 @@ import time
 import traceback
 
 import httpx
+import numpy as np
 
 from . import db, demo
-from .audio import decode
+from .audio import RATE, decode
 from .engine import engine
 from .metrics import paired_bootstrap, score, summary
 
@@ -31,6 +32,18 @@ def adapter_of(model):
     return str(db.DATA / "adapters" / model["id"]) if model["kind"] == "adapter" else None
 
 
+def warm(models):
+    """Load these models now, so that the first caller does not wait for it."""
+    def load():
+        for m in models:
+            try:
+                engine.transcribe([np.zeros(RATE, "float32")], [[]], "English", adapter_of(m))
+            except Exception:
+                traceback.print_exc()  # the first real call shows the problem to its caller
+    if engine.ready:
+        threading.Thread(target=load, daemon=True, name="wordtrue-warm").start()
+
+
 def transcribe_with(model, clips, contexts, language):
     if model["kind"] == "api":
         return [(call_api(model, c, t), None) for c, t in zip(clips, contexts)]
@@ -42,7 +55,7 @@ def call_api(model, clip, terms):
     p = model["params"]
     key = os.environ.get(p["key_env"])
     if not key:
-        raise RuntimeError(f"Set the environment variable {p['key_env']} and restart Rawi to use {model['name']}.")
+        raise RuntimeError(f"Set the environment variable {p['key_env']} and restart Wordtrue to use {model['name']}.")
     data = {"model": p["model"], "response_format": "json"}
     if terms:
         data["prompt"] = ", ".join(terms)
@@ -170,4 +183,5 @@ def loop():
 
 
 def start():
-    threading.Thread(target=loop, daemon=True, name="rawi-jobs").start()
+    warm(db.rows("SELECT * FROM models WHERE id IN (SELECT model_id FROM deployments WHERE active=1)"))
+    threading.Thread(target=loop, daemon=True, name="wordtrue-jobs").start()

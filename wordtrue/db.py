@@ -7,7 +7,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
-DATA = Path(os.environ.get("RAWI_DATA", Path(__file__).parent.parent / "data"))
+DATA = Path(os.environ.get("WORDTRUE_DATA", Path(__file__).parent.parent / "data"))
 JSON_FIELDS = {"context", "catalogue", "peaks", "params", "progress", "result", "metrics"}
 
 VERSION = 2
@@ -55,7 +55,7 @@ def new_id(prefix):
 
 @contextmanager
 def connect():
-    con = sqlite3.connect(DATA / "rawi.db", timeout=15)
+    con = sqlite3.connect(DATA / "wordtrue.db", timeout=15)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys=ON")
     try:
@@ -65,17 +65,28 @@ def connect():
         con.close()
 
 
+def take_over_old_name():
+    """The product was called Rawi until December 2026. Move its data file to the new name once."""
+    old, new = DATA / "rawi.db", DATA / "wordtrue.db"
+    if old.exists() and not new.exists():
+        with contextlib.closing(sqlite3.connect(old)) as con:
+            # Leaving WAL mode writes everything into the one file. It fails while another program has the file open.
+            con.execute("PRAGMA journal_mode=DELETE")
+        old.rename(new)
+
+
 def init():
     (DATA / "audio").mkdir(parents=True, exist_ok=True)
     (DATA / "adapters").mkdir(exist_ok=True)
+    take_over_old_name()
     with connect() as con:
         con.execute("PRAGMA journal_mode=WAL")
         # When a table changes: raise VERSION and add the ALTER statements for older files here.
         found = con.execute("PRAGMA user_version").fetchone()[0]
         if found > VERSION:
-            raise SystemExit("This data was written by a newer Rawi. Update Rawi, then start it again.")
+            raise SystemExit("This data was written by a newer Wordtrue. Update Wordtrue, then start it again.")
         if found == 1:
-            with contextlib.closing(sqlite3.connect(DATA / f"rawi-before-v{VERSION}.db")) as copy:
+            with contextlib.closing(sqlite3.connect(DATA / f"wordtrue-before-v{VERSION}.db")) as copy:
                 con.backup(copy)
         con.executescript(SCHEMA)
         if found == 1:  # keys got their own table, so that each app can have one

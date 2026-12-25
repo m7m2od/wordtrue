@@ -10,4 +10,4 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - run: uv run pytest -q
-      - run: node --check rawi/static/app/mic.js
+      - run: node --check wordtrue/static/app/mic.js

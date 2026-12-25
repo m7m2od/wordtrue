@@ -1,6 +1,6 @@
 """People, roles, sessions and the activity log.
 
-With no people set up, Rawi trusts this computer and answers only on this computer.
+With no people set up, Wordtrue trusts this computer and answers only on this computer.
 Roles: a viewer reads, an editor changes data and trains, an admin also controls deployments, keys and people.
 """
 import hashlib
@@ -15,8 +15,8 @@ from contextvars import ContextVar
 
 from . import db
 
-COOKIE, LIFETIME, INVITE = "rawi_session", 7 * 24 * 3600, 3 * 24 * 3600
-HOSTS = [h.strip() for h in os.environ.get("RAWI_HOSTS", "").split(",") if h.strip()]
+COOKIE, LIFETIME, INVITE = "wordtrue_session", 7 * 24 * 3600, 3 * 24 * 3600
+HOSTS = [h.strip() for h in os.environ.get("WORDTRUE_HOSTS", "").split(",") if h.strip()]
 ROLES = ["viewer", "editor", "admin"]
 LOCAL = {"id": None, "name": "This computer", "email": "", "role": "admin"}
 person = ContextVar("person", default=LOCAL)  # who sent the request we are answering
@@ -43,26 +43,26 @@ def good_password(text, stored):
 
 
 def sso_on():
-    return bool(os.environ.get("RAWI_OIDC_ISSUER"))
+    return bool(os.environ.get("WORDTRUE_OIDC_ISSUER"))
 
 
 def required():
-    """Sign-in starts when somebody can sign in. Before that only this computer can reach Rawi."""
+    """Sign-in starts when somebody can sign in. Before that only this computer can reach Wordtrue."""
     return sso_on() or bool(db.one("SELECT 1 FROM users WHERE active=1 AND password_hash IS NOT NULL"))
 
 
 def setup(host):
     """Make the first admin from the settings, then refuse to start open."""
-    email, password = os.environ.get("RAWI_EMAIL", "").strip().lower(), os.environ.get("RAWI_PASSWORD", "")
+    email, password = os.environ.get("WORDTRUE_EMAIL", "").strip().lower(), os.environ.get("WORDTRUE_PASSWORD", "")
     if (email or password) and not db.one("SELECT 1 FROM users"):
         if password and len(password) < 12:
-            raise SystemExit("RAWI_PASSWORD needs 12 characters or more.")
+            raise SystemExit("WORDTRUE_PASSWORD needs 12 characters or more.")
         db.insert("users", id=db.new_id("user"), name="Admin", email=email or "admin", role="admin",
                   password_hash=hash_password(password) if password else None, created=time.time())
     if "*" in HOSTS:
-        raise SystemExit("RAWI_HOSTS must list real host names, not *.")
+        raise SystemExit("WORDTRUE_HOSTS must list real host names, not *.")
     if (host not in ("127.0.0.1", "localhost", "::1") or HOSTS) and not required():
-        raise SystemExit("Set RAWI_EMAIL and RAWI_PASSWORD (12 characters or more) before you let other computers reach Rawi.")
+        raise SystemExit("Set WORDTRUE_EMAIL and WORDTRUE_PASSWORD (12 characters or more) before you let other computers reach Wordtrue.")
 
 
 def too_many(key, limit):
@@ -125,16 +125,16 @@ def may(role, needed):
 
 
 def record(action, target="", detail="", by=None):
-    """Write one line in the activity log. Nothing in Rawi edits or deletes these lines."""
+    """Write one line in the activity log. Nothing in Wordtrue edits or deletes these lines."""
     p = by or person.get()
     db.insert("activity", at=time.time(), user_id=p["id"], who=p["email"] or p["name"], action=action,
               target=target, detail=detail, address=address.get())
 
 
 if __name__ == "__main__":
-    # Locked out? Whoever can run commands on the server can make a new link: python -m rawi.auth you@example.com
+    # Locked out? Whoever can run commands on the server can make a new link: python -m wordtrue.auth you@example.com
     if len(sys.argv) != 2:
-        sys.exit("Usage: python -m rawi.auth EMAIL")
+        sys.exit("Usage: python -m wordtrue.auth EMAIL")
     db.init()
     found = db.one("SELECT * FROM users WHERE email=?", sys.argv[1].strip().lower())
     if not found:

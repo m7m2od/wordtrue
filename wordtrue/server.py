@@ -1,4 +1,4 @@
-"""Rawi's HTTP and WebSocket API, and the dashboard.
+"""Wordtrue's HTTP and WebSocket API, and the dashboard.
 
 People sign in to the dashboard (see auth.py). Apps call a deployment with a key.
 """
@@ -33,7 +33,7 @@ from .engine import engine, prompt_for
 from .turns import finished
 
 MAX_UPLOAD = 25 * 1024 * 1024
-MAX_LIVE = int(os.environ.get("RAWI_MAX_LIVE", 16))  # live sockets, and separately file requests, at one time
+MAX_LIVE = int(os.environ.get("WORDTRUE_MAX_LIVE", 16))  # live sockets, and separately file requests, at one time
 STATIC = Path(__file__).parent / "static"
 HEADERS = {
     "Cache-Control": "no-cache",  # else browsers keep an old dashboard after an update
@@ -52,7 +52,7 @@ async def lifespan(_):
     yield
 
 
-app = FastAPI(title="Rawi", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Wordtrue", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 # Together these stop other websites from driving the dashboard through the user's browser.
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", *auth.HOSTS])
 
@@ -74,6 +74,8 @@ def role_for(method, path):
         return "editor" if path.endswith("/download") else "viewer"
     if path in ("/api/logout", "/api/password", "/api/context-sample"):
         return "viewer"
+    if path.endswith("/compare"):
+        return "editor"
     if path.startswith(ADMIN) or (method == "DELETE" and path.startswith("/api/datasets")):
         return "admin"
     return "editor"
@@ -234,7 +236,7 @@ class SampleIn(BaseModel):
 @app.get("/healthz")
 def health():
     db.one("SELECT 1")
-    return {"ok": True, "model_ready": engine.ready}
+    return {"ok": True, "model_ready": engine.ready, "model_loaded": engine.model is not None}
 
 
 def sign_in(response, request, user):
@@ -303,7 +305,7 @@ def sso_start(request: Request):
         return RedirectResponse("/app/#denied/unavailable", 303)
     response = RedirectResponse(url, 303)
     # "lax", because the browser comes back from another website.
-    response.set_cookie("rawi_sso", state, max_age=600, httponly=True, samesite="lax", secure=request.url.scheme == "https", path="/api/sso")
+    response.set_cookie("wordtrue_sso", state, max_age=600, httponly=True, samesite="lax", secure=request.url.scheme == "https", path="/api/sso")
     return response
 
 
@@ -312,7 +314,7 @@ def sso_callback(request: Request, state: str = "", code: str = ""):
     if not auth.sso_on():
         raise HTTPException(404, "Company sign-in is not set up.")
     try:
-        email = sso.finish(state, request.cookies.get("rawi_sso"), code, str(request.url_for("sso_callback")))
+        email = sso.finish(state, request.cookies.get("wordtrue_sso"), code, str(request.url_for("sso_callback")))
     except (sso.Refused, httpx.HTTPError):
         return RedirectResponse("/app/#denied/failed", 303)
     user = db.one("SELECT * FROM users WHERE email=? AND active=1", email)
@@ -320,7 +322,7 @@ def sso_callback(request: Request, state: str = "", code: str = ""):
         return RedirectResponse("/app/#denied/unknown", 303)
     record("Signed in with the company account", by=user)
     response = sign_in(RedirectResponse("/app/", 303), request, user)
-    response.delete_cookie("rawi_sso", path="/api/sso")
+    response.delete_cookie("wordtrue_sso", path="/api/sso")
     return response
 
 
@@ -331,7 +333,7 @@ def people():
 
 
 def keep_an_admin(id):
-    """Never leave Rawi without an admin who can sign in."""
+    """Never leave Wordtrue without an admin who can sign in."""
     if not db.one("SELECT 1 FROM users WHERE role='admin' AND active=1 AND id<>? AND (password_hash IS NOT NULL OR ?)", id, auth.sso_on()):
         raise HTTPException(409, "This is the only admin who can sign in. Make another admin first.")
 
@@ -391,7 +393,7 @@ def overview():
         "day_start": usage.first_start(3600, 24),
         "day": [n["n"] for n in db.rows("""WITH RECURSIVE h(i) AS (SELECT 0 UNION ALL SELECT i+1 FROM h WHERE i<23)
             SELECT (SELECT COUNT(*) FROM events WHERE at>?+h.i*3600 AND at<=?+(h.i+1)*3600) n FROM h ORDER BY i""", *[usage.first_start(3600, 24)] * 2)],
-        "recipes": RECIPES, "me": auth.person.get(), "sign_in": auth.required(), "alerts_go_out": bool(os.environ.get("RAWI_ALERT_URL")),
+        "recipes": RECIPES, "me": auth.person.get(), "sign_in": auth.required(), "alerts_go_out": bool(os.environ.get("WORDTRUE_ALERT_URL")),
     }
 
 
@@ -608,7 +610,7 @@ def context_sample(body: SampleIn):
 
 
 def new_key(deployment_id, name, per_minute=120):
-    key, id = "rawi_" + secrets.token_urlsafe(24), db.new_id("key")
+    key, id = "wordtrue_" + secrets.token_urlsafe(24), db.new_id("key")
     db.insert("keys", id=id, deployment_id=deployment_id, name=name.strip(), key_hash=auth.digest(key), ending=key[-4:],
               per_minute=per_minute, created=time.time())
     return {"key_id": id, "key": key}
@@ -629,6 +631,7 @@ def deploy(body: DeploymentIn):
     id = db.new_id("dep")
     db.insert("deployments", id=id, created=time.time(), **body.model_dump())
     record("Deployed a model", body.name, model["name"])
+    jobs.warm([model])
     return {"id": id, **new_key(id, "First key")}
 
 
@@ -646,6 +649,8 @@ def change_deployment(id: str, body: DeploymentPatch):
         changes["active"] = int(changes["active"])
         detail.insert(0, "resumed" if changes["active"] else "paused")
     db.update("deployments", id, **changes)
+    if "model_id" in changes:
+        jobs.warm([new])
     record("Changed a deployment", dep["name"], ", ".join(detail))
     return {"ok": True}
 
@@ -656,6 +661,19 @@ def delete_deployment(id: str):
     db.run("DELETE FROM deployments WHERE id=?", id)
     record("Deleted a deployment", dep["name"])
     return {"ok": True}
+
+
+@app.post("/api/deployments/{id}/compare")
+def compare(id: str, audio: UploadFile = File(), terms: str = Form("", max_length=20000)):
+    """Read one recording with this deployment's model and with the open model. Nothing is kept, and usage does not count it."""
+    dep = need("deployments", id)
+    x, words, out = decode(audio.file.read()), check_terms(dep, terms.split(",")), []
+    with slot("files"):
+        for m in dict.fromkeys(["base", dep["model_id"]]):
+            model, t = need("models", m), time.perf_counter()
+            text, sure = engine.transcribe_live(x, words, dep["language"], jobs.adapter_of(model))
+            out.append({"model": model["name"], "text": text, "confidence": round(sure, 3), "took_ms": round((time.perf_counter() - t) * 1000)})
+    return {"seconds": round(len(x) / RATE, 2), "terms": words, "results": out}
 
 
 @app.get("/api/deployments/{id}/keys")
@@ -699,7 +717,7 @@ def deployment_usage(id: str, days: int = 7):
 def slot(kind):
     """Refuse work we cannot do soon, instead of letting callers wait in a long line."""
     if busy[kind] >= MAX_LIVE:
-        raise HTTPException(503, "Rawi is busy. Try again in a moment.", {"Retry-After": "2"})
+        raise HTTPException(503, "Wordtrue is busy. Try again in a moment.", {"Retry-After": "2"})
     busy[kind] += 1
     try:
         yield
@@ -744,7 +762,7 @@ def check_terms(dep, terms):
 def transcribe_live(dep, x, terms, kind=None):
     """kind is "file" or "live" for a call that counts, None for a partial."""
     t = time.perf_counter()
-    text, sure = engine.transcribe([x], [terms], dep["language"], jobs.adapter_of(need("models", dep["model_id"])))[0]
+    text, sure = engine.transcribe_live(x, terms, dep["language"], jobs.adapter_of(need("models", dep["model_id"])))
     took = time.perf_counter() - t
     if kind:
         usage.note(dep["id"], dep["key"]["id"], kind, 200, len(x) / RATE, round(took * 1000))
@@ -895,11 +913,11 @@ app.mount("/", StaticFiles(directory=STATIC, html=True))  # the landing page; th
 
 def main():
     import uvicorn
-    host = os.environ.get("RAWI_HOST", "127.0.0.1")
+    host = os.environ.get("WORDTRUE_HOST", "127.0.0.1")
     db.init()
     auth.setup(host)
     # Trust "this was https" only from proxies named in FORWARDED_ALLOW_IPS (uvicorn reads it; default: this computer).
-    uvicorn.run(app, host=host, port=int(os.environ.get("RAWI_PORT", 8420)), timeout_graceful_shutdown=20,
+    uvicorn.run(app, host=host, port=int(os.environ.get("WORDTRUE_PORT", 8420)), timeout_graceful_shutdown=20,
                 ws_max_size=RATE * 2 * 10, limit_concurrency=200)
 
 

@@ -1,7 +1,9 @@
 """The speech model: transcribe with a term list, and train a LoRA adapter on top."""
 import math
+import os
 import random
 import threading
+from concurrent.futures import Future
 from pathlib import Path
 
 import torch
@@ -10,6 +12,7 @@ from .audio import RATE
 from .contexts import sample
 
 BASE = Path(__file__).parent.parent / "models" / "base"
+TOGETHER, PADDED = int(os.environ.get("WORDTRUE_TOGETHER", 8)), 120  # most live clips read at once, and most seconds of audio with padding
 LORA_TARGETS = r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj)"
 
 
@@ -22,6 +25,7 @@ class Engine:
 
     def __init__(self):
         self.lock = threading.Lock()
+        self.turn, self.gate, self.waiting = threading.Lock(), threading.Lock(), []
         self.model = self.processor = None
         self.adapters = set()
         self.device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
@@ -83,6 +87,40 @@ class Engine:
                 keep = lp[~torch.isin(row, ends) & torch.isfinite(lp)]
                 result.append((text.strip(), math.exp(keep.mean().item()) if len(keep) else 1.0))
             return result
+
+    def transcribe_live(self, audio, terms, language, adapter):
+        """One clip. Calls that arrive while the model is busy are read together in the next round."""
+        mine = Future()
+        with self.gate:
+            self.waiting.append((mine, audio, terms, language, adapter))
+        with self.turn:
+            if not mine.done():
+                self._round(mine)
+        return mine.result()
+
+    def _round(self, mine):
+        with self.gate:
+            first = next(w for w in self.waiting if w[0] is mine)
+            group, longest = [first], len(first[1])
+            for w in self.waiting:
+                size = max(longest, len(w[1]))
+                if w is not first and w[3:] == first[3:] and len(group) < TOGETHER and size * (len(group) + 1) <= PADDED * RATE:
+                    group.append(w)
+                    longest = size
+        answers = None
+        if len(group) > 1:
+            try:
+                answers = self.transcribe([w[1] for w in group], [w[2] for w in group], *first[3:])
+            except Exception:
+                group = [first]  # one bad clip must not fail the calls beside it, so each goes alone
+        try:
+            answers = answers or self.transcribe([first[1]], [first[2]], *first[3:])
+            for w, answer in zip(group, answers, strict=True):
+                w[0].set_result(answer)
+        except Exception as e:
+            mine.set_exception(e)
+        with self.gate:
+            self.waiting = [w for w in self.waiting if not w[0].done()]
 
     def _batch(self, clips, contexts, language):
         chats = [self._chat(c["audio"], t, f"language {language}<asr_text>{c['transcript']}")

@@ -3,9 +3,9 @@ import random
 import numpy as np
 import pytest
 
-from rawi.audio import RATE, BadAudio, TurnDetector, decode
-from rawi.contexts import RECIPES, sample, sound_alikes
-from rawi.metrics import paired_bootstrap, score, summary
+from wordtrue.audio import RATE, BadAudio, TurnDetector, decode
+from wordtrue.contexts import RECIPES, sample, sound_alikes
+from wordtrue.metrics import paired_bootstrap, score, summary
 
 REF, CTX = "Please refill the Lorvex today", ["Lorvex", "Norvax", "Tamidol"]
 

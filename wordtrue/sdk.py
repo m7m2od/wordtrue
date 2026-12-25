@@ -1,7 +1,7 @@
 """Python client.
 
-    from rawi.sdk import Rawi
-    r = Rawi()
+    from wordtrue.sdk import Wordtrue
+    r = Wordtrue()
     job = r.train("clinic-v1", dataset_id="ds_...")
     r.wait(job)
 """
@@ -13,13 +13,13 @@ from pathlib import Path
 import httpx
 
 
-class Rawi:
+class Wordtrue:
     def __init__(self, url=None, email=None, password=None):
-        """These can also come from the environment variables RAWI_URL, RAWI_EMAIL and RAWI_PASSWORD."""
-        self.http = httpx.Client(base_url=url or os.environ.get("RAWI_URL", "http://127.0.0.1:8420"), timeout=120)
-        password = password or os.environ.get("RAWI_PASSWORD")
+        """These can also come from the environment variables WORDTRUE_URL, WORDTRUE_EMAIL and WORDTRUE_PASSWORD."""
+        self.http = httpx.Client(base_url=url or os.environ.get("WORDTRUE_URL", "http://127.0.0.1:8420"), timeout=120)
+        password = password or os.environ.get("WORDTRUE_PASSWORD")
         if password:
-            self._call("POST", "/api/login", json={"email": email or os.environ.get("RAWI_EMAIL", "admin"), "password": password})
+            self._call("POST", "/api/login", json={"email": email or os.environ.get("WORDTRUE_EMAIL", "admin"), "password": password})
 
     def _call(self, method, path, **kw):
         r = self.http.request(method, path, **kw)

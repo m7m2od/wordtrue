@@ -1,16 +1,16 @@
-"""Lets a coding agent run the whole loop. Start it with: uv run python -m rawi.mcp_server"""
+"""Lets a coding agent run the whole loop. Start it with: uv run python -m wordtrue.mcp_server"""
 from functools import cache
 
 from mcp.server import MCPServer
 
-from .sdk import Rawi
+from .sdk import Wordtrue
 
-server = MCPServer("rawi")
+server = MCPServer("wordtrue")
 
 
 @cache
 def client():
-    return Rawi()  # signs in on the first call, so the agent can start before Rawi does
+    return Wordtrue()  # signs in on the first call, so the agent can start before Wordtrue does
 
 
 @server.tool()

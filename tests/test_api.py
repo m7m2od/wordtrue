@@ -6,8 +6,8 @@ import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 
-from rawi import db, jobs, server
-from rawi.audio import RATE
+from wordtrue import db, jobs, server
+from wordtrue.audio import RATE
 
 
 @pytest.fixture
@@ -118,7 +118,7 @@ PW = "a long password"
 @pytest.fixture
 def fast(monkeypatch):
     """Cheap password hashing, and no memory of earlier tries."""
-    from rawi import auth
+    from wordtrue import auth
     real = auth.hashlib.scrypt
     monkeypatch.setattr(auth.hashlib, "scrypt", lambda *a, **k: real(*a, **{**k, "n": 2, "p": 1}))
     auth.tries.clear()
@@ -160,7 +160,7 @@ def test_people_and_roles(client, fast):
     ds = client.post("/api/datasets", json={"name": "yes"}).json()["id"]
     assert client.delete(f"/api/datasets/{ds}").status_code == 403 and client.get("/api/activity").status_code == 403
     assert client.post("/api/deployments", json={"name": "d", "model_id": "base"}).status_code == 403
-    old = client.cookies.get("rawi_session")
+    old = client.cookies.get("wordtrue_session")
 
     assert login(client, "boss@x.co") == 200
     assert client.patch(f"/api/people/{boss['id']}", json={"role": "viewer"}).status_code == 409  # the only admin
@@ -169,19 +169,19 @@ def test_people_and_roles(client, fast):
     assert log[0]["action"] == "Changed a person" and log[0]["who"] == "boss@x.co"
     assert any(x["action"] == "Created a dataset" and x["who"] == "edit@x.co" for x in log)
     client.cookies.clear()
-    client.cookies.set("rawi_session", old)
+    client.cookies.set("wordtrue_session", old)
     assert client.get("/api/overview").status_code == 401  # access ended at once
     assert login(client, "edit@x.co") == 401
 
 
 def test_password_change_and_limits(client, fast):
     client.post("/api/join", json={"token": add(client, "boss@x.co", "admin")["token"], "password": PW})
-    old = client.cookies.get("rawi_session")
+    old = client.cookies.get("wordtrue_session")
     assert client.post("/api/password", json={"old": "wrong", "new": "another password"}).status_code == 422
     assert client.post("/api/password", json={"old": PW, "new": "another password"}).status_code == 200
     assert client.get("/api/overview").status_code == 200
     client.cookies.clear()
-    client.cookies.set("rawi_session", old)
+    client.cookies.set("wordtrue_session", old)
     assert client.get("/api/overview").status_code == 401  # other sessions end
     fast.tries.clear()
     codes = [login(client, "boss@x.co", "guess") for _ in range(11)]
@@ -189,15 +189,15 @@ def test_password_change_and_limits(client, fast):
 
 
 def test_never_open_to_others_without_sign_in(client, fast, monkeypatch):
-    for name in ("RAWI_PASSWORD", "RAWI_EMAIL"):
+    for name in ("WORDTRUE_PASSWORD", "WORDTRUE_EMAIL"):
         monkeypatch.delenv(name, raising=False)
     fast.setup("127.0.0.1")
     with pytest.raises(SystemExit):
         fast.setup("0.0.0.0")
-    monkeypatch.setenv("RAWI_PASSWORD", "short")
+    monkeypatch.setenv("WORDTRUE_PASSWORD", "short")
     with pytest.raises(SystemExit):
         fast.setup("0.0.0.0")
-    monkeypatch.setenv("RAWI_PASSWORD", PW)
+    monkeypatch.setenv("WORDTRUE_PASSWORD", PW)
     fast.setup("0.0.0.0")
     assert login(client, "admin") == 200
 
@@ -207,10 +207,10 @@ def test_company_sign_in(client, fast, monkeypatch):
     from urllib.parse import parse_qs, urlsplit
     import jwt
     from cryptography.hazmat.primitives.asymmetric import ec
-    from rawi import sso
+    from wordtrue import sso
     ours, theirs = ec.generate_private_key(ec.SECP256R1()), ec.generate_private_key(ec.SECP256R1())
-    monkeypatch.setenv("RAWI_OIDC_ISSUER", "https://id.test")
-    monkeypatch.setenv("RAWI_OIDC_CLIENT_ID", "rawi")
+    monkeypatch.setenv("WORDTRUE_OIDC_ISSUER", "https://id.test")
+    monkeypatch.setenv("WORDTRUE_OIDC_CLIENT_ID", "wordtrue")
     monkeypatch.setattr(sso, "provider", lambda: {"issuer": "https://id.test", "authorization_endpoint": "https://id.test/a", "token_endpoint": "t", "jwks_uri": "k"})
     monkeypatch.setattr(sso, "keys", lambda url: types.SimpleNamespace(get_signing_key_from_jwt=lambda t: types.SimpleNamespace(key=ours.public_key())))
     db.insert("users", id="user_1", name="Boss", email="boss@x.co", role="admin", created=1)
@@ -218,7 +218,7 @@ def test_company_sign_in(client, fast, monkeypatch):
     def go(signer=ours, keep_cookie=True, **change):
         client.cookies.clear()
         asked = parse_qs(urlsplit(client.get("/api/sso/start", follow_redirects=False).headers["location"]).query)
-        claims = {"iss": "https://id.test", "aud": "rawi", "sub": "1", "iat": time.time(), "exp": time.time() + 60,
+        claims = {"iss": "https://id.test", "aud": "wordtrue", "sub": "1", "iat": time.time(), "exp": time.time() + 60,
                   "nonce": asked["nonce"][0], "email": "Boss@x.co", "email_verified": True, **change}
         monkeypatch.setattr(sso.httpx, "post", lambda *a, **k: types.SimpleNamespace(status_code=200, json=lambda: {"id_token": jwt.encode(claims, signer, "ES256")}))
         if not keep_cookie:
@@ -274,7 +274,7 @@ def test_change_model_keeps_the_key(client, monkeypatch):
 
 
 def test_usage_and_alerts(client, monkeypatch):
-    from rawi import usage
+    from wordtrue import usage
     said, d = [], deploy(client)
     monkeypatch.setattr(usage, "tell", said.append)
     for _ in range(5):
@@ -300,20 +300,21 @@ def test_old_data_is_upgraded(tmp_path, monkeypatch):
     import sqlite3
     monkeypatch.setattr(db, "DATA", tmp_path)
     con = sqlite3.connect(tmp_path / "rawi.db")
+    con.execute("PRAGMA journal_mode=WAL")
     con.execute("""CREATE TABLE deployments(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, model_id TEXT NOT NULL,
       language TEXT NOT NULL, silence_ms INTEGER NOT NULL, max_terms INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1,
       dataset_id TEXT, key_hash TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0, seconds REAL NOT NULL DEFAULT 0,
       busy_seconds REAL NOT NULL DEFAULT 0, created REAL NOT NULL)""")
-    from rawi.auth import digest
-    con.execute("INSERT INTO deployments VALUES('dep_1','old','base','English',700,50,1,NULL,?,7,1,1,1)", (digest("rawi_old"),))
+    from wordtrue.auth import digest
+    con.execute("INSERT INTO deployments VALUES('dep_1','old','base','English',700,50,1,NULL,?,7,1,1,1)", (digest("wordtrue_old"),))
     con.execute("PRAGMA user_version=1")
     con.commit()
     con.close()
     db.init()
     db.init()  # a second start changes nothing
-    dep = server.authorise("dep_1", "Bearer rawi_old")
+    dep = server.authorise("dep_1", "Bearer wordtrue_old")
     assert dep["calls"] == 7 and dep["alert_ms"] == 2000 and dep["key"]["name"] == "First key"
-    assert (tmp_path / "rawi-before-v2.db").exists()
+    assert (tmp_path / "wordtrue-before-v2.db").exists() and not (tmp_path / "rawi.db").exists()
 
 
 def test_busy(client, monkeypatch):
@@ -325,10 +326,50 @@ def test_busy(client, monkeypatch):
         assert ws.receive_json()["type"] == "error"
 
 
-def test_backup(client, tmp_path):
+def test_compare(client):
+    d = deploy(client)
+    r = client.post(f"/api/deployments/{d['id']}/compare", files={"audio": wav()}, data={"terms": "Lorvex, Norvax"}).json()
+    assert r["terms"] == ["Lorvex", "Norvax"] and [x["text"] for x in r["results"]] == ["heard Lorvex Norvax"]
+    assert client.get("/api/overview").json()["deployments"][0]["calls"] == 0
+
+
+def test_calls_that_wait_are_read_together(monkeypatch):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    from wordtrue.engine import Engine
+    e, sizes, go = Engine(), [], threading.Event()
+
+    def fake(audios, contexts, language, adapter):
+        go.wait(5)
+        sizes.append((len(audios), adapter))
+        if any(len(a) == 13 for a in audios):
+            raise ValueError("bad clip")
+        return [(c[0], .9) for c in contexts]
+    monkeypatch.setattr(e, "transcribe", fake)
+    ask = lambda i: e.transcribe_live(np.zeros(13 if i == 7 else 100), [str(i)], "English", "b" if i == 5 else "a")
+    with ThreadPoolExecutor(12) as pool:
+        calls = [pool.submit(ask, i) for i in range(12)]
+        while len(e.waiting) < 12:
+            time.sleep(.01)
+        go.set()
+        for i, c in enumerate(calls):  # everybody gets their own answer, and only the bad clip fails
+            if i == 7:
+                with pytest.raises(ValueError):
+                    c.result(5)
+            else:
+                assert c.result(5) == (str(i), .9)
+    assert not e.waiting and max(n for n, _ in sizes) > 1 and (1, "b") in sizes
+
+
+def test_backup(client, tmp_path, monkeypatch):
     import zipfile
-    from rawi import backup
+    from wordtrue import backup
     ds = client.post("/api/datasets", json={"name": "b"}).json()["id"]
     client.post(f"/api/datasets/{ds}/clips", files=[("files", ("1.wav", wav()))])
-    names = zipfile.ZipFile(backup.save(tmp_path / "b.zip")).namelist()
-    assert "rawi.db" in names and sum(n.startswith("audio/") for n in names) == 1 and "session.key" not in names
+    saved = backup.save(tmp_path / "b.zip")
+    names = zipfile.ZipFile(saved).namelist()
+    assert "wordtrue.db" in names and sum(n.startswith("audio/") for n in names) == 1 and "session.key" not in names
+    with pytest.raises(SystemExit):
+        backup.restore(saved)  # there is data here
+    monkeypatch.setattr(db, "DATA", tmp_path / "new")
+    assert backup.restore(saved) == "1 clips and 1 models"
