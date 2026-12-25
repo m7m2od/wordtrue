@@ -16,10 +16,21 @@ from . import db
 from .audio import RATE, decode, degrade, peaks
 from .contexts import said_terms, sound_alikes
 
-TRAIN_TERMS = """Lorvex Norvax Tamidol Tamizol Zelphin Selfrin Corvane Corbane Brixal Prixol Ostrel Astrel Miravon
-Mirabon Dextora Vextora Calipren Kaliprin Fenoril Venoril Rubistat Rubexal Halvimar Alvimar Quenzia Kensia Pulmora
-Fulmora""".split()
+def make_names(count, avoid, seed=11):
+    """Invented names. Training needs many: with only 28, the model learned them by heart and stopped reading the list."""
+    rng, names = random.Random(seed), set()
+    while len(names) < count:
+        name = "".join(rng.choice(p.split()) for p in (
+            "Lor Nor Tam Zel Sel Cor Bri Pri Os As Mir Dex Vex Cal Fen Ven Rub Hal Al Quen Pul Ful Gar Jan Pel Dro Sty Mel Tor Bex",
+            "va mi phi fra ba xa tre ra to li no ri bi vi zi mo do le ga su",
+            "vex vax dol zol lin ril stat mar pra xin tide mab nol cet dine pam sone trix"))
+        if name not in avoid:
+            names.add(name)
+    return sorted(names)
+
+
 UNSEEN_TERMS = "Zorvane Sorbane Teviral Deviral Glycoren Lycorin Ambrelo Umbrello Nexamil Mexanil Orvexa Corvexa".split()
+TRAIN_TERMS = make_names(240, UNSEEN_TERMS)
 TRAIN_LINES = """I need a refill of {a} please|Can you tell me if {a} is in stock|My doctor changed me from {a} to {b}
 I ran out of {a} yesterday|Is it safe to take {a} with {b}|The label on my {a} is wrong
 Please cancel my order for {a}|How much does {a} cost without insurance|I would like to pick up {a} this evening

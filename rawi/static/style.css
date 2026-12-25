@@ -1,8 +1,8 @@
 :root{color-scheme:light dark;
 --page:#e9f0f1;--card:#fff;--ink:#10293a;--soft:#526a78;--line:#cfdcdf;--brand:#0b5c63;--on-brand:#fff;--tint:#d5e8e8;--sun:#ffc145;
---bad:#b3263a;--bad-bg:#fbe0e2;--good:#0a6b3d;--good-bg:#d8f0e2;--term:#fff0c9;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+--bad:#b3263a;--bad-bg:#fbe0e2;--good:#0a6b3d;--good-bg:#d8f0e2;--term:#fff0c9;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
 @media(prefers-color-scheme:dark){:root{--page:#0c1c26;--card:#142a37;--ink:#e6f0f2;--soft:#9db4bf;--line:#2a4452;--brand:#5cc3c4;--on-brand:#08222a;--tint:#1c4048;
---bad:#ff9aa5;--bad-bg:#4c2029;--good:#7fdba6;--good-bg:#17402d;--term:#4a3c12;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+--bad:#ff9aa5;--bad-bg:#4c2029;--good:#7fdba6;--good-bg:#17402d;--term:#4a3c12;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
 [hidden]{display:none!important}
@@ -22,7 +22,8 @@ p{max-width:70ch;margin:0 0 12px}.soft{color:var(--soft)}.small{font-size:13px}
 .panel{background:var(--card);border-radius:14px;padding:20px 22px;margin:14px 0}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 28px}
-button,.button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;background:var(--brand);color:var(--on-brand);cursor:pointer;text-decoration:none;display:inline-block}
+@media(min-width:760px){.cols.two{grid-template-columns:1fr 1fr}}
+button,.button{white-space:nowrap;font:inherit;font-weight:600;border:0;border-radius:9px;padding:8px 16px;background:var(--brand);color:var(--on-brand);cursor:pointer;text-decoration:none;display:inline-block}
 button.quiet,.button.quiet{background:var(--tint);color:var(--ink)}button:disabled{opacity:.5;cursor:default}button:not(:disabled):hover{filter:brightness(1.08)}
 input,select,textarea{font:inherit;color:inherit;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
 input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--brand)}
