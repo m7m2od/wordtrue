@@ -1,3 +1,4 @@
+import contextlib
 import json
 import os
 import sqlite3
@@ -9,7 +10,7 @@ from pathlib import Path
 DATA = Path(os.environ.get("RAWI_DATA", Path(__file__).parent.parent / "data"))
 JSON_FIELDS = {"context", "catalogue", "peaks", "params", "progress", "result", "metrics"}
 
-VERSION = 1
+VERSION = 2
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS datasets(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, language TEXT NOT NULL,
   catalogue TEXT NOT NULL DEFAULT '[]', created REAL NOT NULL);
@@ -28,8 +29,23 @@ CREATE TABLE IF NOT EXISTS outputs(job_id TEXT NOT NULL REFERENCES jobs(id) ON D
   PRIMARY KEY(job_id, model_id, with_context, clip_id));
 CREATE TABLE IF NOT EXISTS deployments(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, model_id TEXT NOT NULL,
   language TEXT NOT NULL, silence_ms INTEGER NOT NULL, max_terms INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1,
-  dataset_id TEXT, key_hash TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0, seconds REAL NOT NULL DEFAULT 0,
-  busy_seconds REAL NOT NULL DEFAULT 0, created REAL NOT NULL);
+  dataset_id TEXT, calls INTEGER NOT NULL DEFAULT 0, seconds REAL NOT NULL DEFAULT 0,
+  busy_seconds REAL NOT NULL DEFAULT 0, created REAL NOT NULL, alert_fail_pct INTEGER NOT NULL DEFAULT 5,
+  alert_ms INTEGER NOT NULL DEFAULT 2000);
+CREATE TABLE IF NOT EXISTS keys(id TEXT PRIMARY KEY, deployment_id TEXT NOT NULL REFERENCES deployments(id) ON DELETE CASCADE,
+  name TEXT NOT NULL, key_hash TEXT UNIQUE NOT NULL, ending TEXT NOT NULL, per_minute INTEGER NOT NULL DEFAULT 120,
+  last_used REAL, created REAL NOT NULL, UNIQUE(deployment_id, name));
+CREATE TABLE IF NOT EXISTS events(at REAL NOT NULL, deployment_id TEXT NOT NULL REFERENCES deployments(id) ON DELETE CASCADE,
+  key_id TEXT, kind TEXT NOT NULL, status INTEGER NOT NULL, seconds REAL NOT NULL, took_ms INTEGER NOT NULL, error TEXT);
+CREATE INDEX IF NOT EXISTS events_by_deployment ON events(deployment_id, at);
+CREATE TABLE IF NOT EXISTS alerts(id TEXT PRIMARY KEY, deployment_id TEXT NOT NULL REFERENCES deployments(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL, detail TEXT NOT NULL, opened REAL NOT NULL, closed REAL);
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL, role TEXT NOT NULL,
+  password_hash TEXT, invite_hash TEXT, invite_expires REAL, active INTEGER NOT NULL DEFAULT 1, last_seen REAL, created REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS activity(id INTEGER PRIMARY KEY AUTOINCREMENT, at REAL NOT NULL, user_id TEXT, who TEXT NOT NULL,
+  action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL, address TEXT NOT NULL);
 """
 
 
@@ -58,7 +74,16 @@ def init():
         found = con.execute("PRAGMA user_version").fetchone()[0]
         if found > VERSION:
             raise SystemExit("This data was written by a newer Rawi. Update Rawi, then start it again.")
+        if found == 1:
+            with contextlib.closing(sqlite3.connect(DATA / f"rawi-before-v{VERSION}.db")) as copy:
+                con.backup(copy)
         con.executescript(SCHEMA)
+        if found == 1:  # keys got their own table, so that each app can have one
+            con.execute("""INSERT INTO keys(id, deployment_id, name, key_hash, ending, created)
+                           SELECT 'key_' || substr(id, 5), id, 'First key', key_hash, '', created FROM deployments""")
+            con.execute("ALTER TABLE deployments DROP COLUMN key_hash")
+            con.execute("ALTER TABLE deployments ADD COLUMN alert_fail_pct INTEGER NOT NULL DEFAULT 5")
+            con.execute("ALTER TABLE deployments ADD COLUMN alert_ms INTEGER NOT NULL DEFAULT 2000")
         con.execute(f"PRAGMA user_version={VERSION}")
         con.execute("INSERT OR IGNORE INTO models VALUES('base','Qwen3-ASR 0.6B','base','{}',?)", (time.time(),))
         con.execute("UPDATE jobs SET status='failed', error='The server stopped while this job was running. Start it again.',"

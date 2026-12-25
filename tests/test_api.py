@@ -112,49 +112,208 @@ def test_live_errors(client):
         assert ws.receive_json()["type"] == "error"
 
 
-def test_sign_in(client, monkeypatch):
+PW = "a long password"
+
+
+@pytest.fixture
+def fast(monkeypatch):
+    """Cheap password hashing, and no memory of earlier tries."""
     from rawi import auth
-    monkeypatch.setenv("RAWI_PASSWORD", "a long password")
-    auth.failures.clear()
-    assert client.get("/api/overview").status_code == 401 and client.delete("/api/clips/x").status_code == 401
-    assert client.get("/").status_code == 200 and client.get("/healthz").json()["ok"]
-    client.cookies.set("rawi_session", "9999999999.bad")
-    assert client.get("/api/overview").status_code == 401
+    real = auth.hashlib.scrypt
+    monkeypatch.setattr(auth.hashlib, "scrypt", lambda *a, **k: real(*a, **{**k, "n": 2, "p": 1}))
+    auth.tries.clear()
+    yield auth
+    auth.tries.clear()
+
+
+def add(client, email, role):
+    r = client.post("/api/people", json={"name": email, "email": email, "role": role})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def login(client, email, password=PW):
     client.cookies.clear()
-    assert client.post("/api/login", json={"password": "a long password"}).status_code == 200
+    return client.post("/api/login", json={"email": email, "password": password}).status_code
+
+
+def test_people_and_roles(client, fast):
+    assert client.post("/api/people", json={"name": "x", "email": "x@x.co", "role": "viewer"}).status_code == 422  # first must be admin
+    boss = add(client, "boss@x.co", "admin")
+    assert client.get("/api/overview").status_code == 200  # nobody can sign in yet, so this computer is still trusted
+    assert client.post("/api/join", json={"token": boss["token"], "password": "short"}).status_code == 422
+    assert client.post("/api/join", json={"token": boss["token"], "password": PW}).status_code == 200
+    assert client.get("/api/session").json()["me"]["role"] == "admin"
+    seen, edit = add(client, "seen@x.co", "viewer"), add(client, "edit@x.co", "editor")
+    for p in (seen, edit):
+        client.post("/api/join", json={"token": p["token"], "password": PW})
+    client.cookies.clear()
+    assert client.post("/api/join", json={"token": seen["token"], "password": PW}).status_code == 404  # a link works once
+    assert client.get("/api/overview").status_code == 401 and client.get("/healthz").status_code == 200
+    assert client.get("/").status_code == 200
+
+    assert login(client, "seen@x.co") == 200
+    assert client.get("/api/overview").status_code == 200 and client.get("/api/people").status_code == 403
+    assert client.post("/api/datasets", json={"name": "no"}).status_code == 403
+    assert client.get("/api/models/base/download").status_code == 403
+    assert login(client, "EDIT@x.co") == 200
+    ds = client.post("/api/datasets", json={"name": "yes"}).json()["id"]
+    assert client.delete(f"/api/datasets/{ds}").status_code == 403 and client.get("/api/activity").status_code == 403
+    assert client.post("/api/deployments", json={"name": "d", "model_id": "base"}).status_code == 403
+    old = client.cookies.get("rawi_session")
+
+    assert login(client, "boss@x.co") == 200
+    assert client.patch(f"/api/people/{boss['id']}", json={"role": "viewer"}).status_code == 409  # the only admin
+    assert client.patch(f"/api/people/{edit['id']}", json={"active": False}).status_code == 200
+    log = client.get("/api/activity").json()
+    assert log[0]["action"] == "Changed a person" and log[0]["who"] == "boss@x.co"
+    assert any(x["action"] == "Created a dataset" and x["who"] == "edit@x.co" for x in log)
+    client.cookies.clear()
+    client.cookies.set("rawi_session", old)
+    assert client.get("/api/overview").status_code == 401  # access ended at once
+    assert login(client, "edit@x.co") == 401
+
+
+def test_password_change_and_limits(client, fast):
+    client.post("/api/join", json={"token": add(client, "boss@x.co", "admin")["token"], "password": PW})
+    old = client.cookies.get("rawi_session")
+    assert client.post("/api/password", json={"old": "wrong", "new": "another password"}).status_code == 422
+    assert client.post("/api/password", json={"old": PW, "new": "another password"}).status_code == 200
     assert client.get("/api/overview").status_code == 200
-    monkeypatch.setenv("RAWI_PASSWORD", "another password")  # a new password ends old sessions
-    assert client.get("/api/overview").status_code == 401
-    codes = [client.post("/api/login", json={"password": "guess"}).status_code for _ in range(11)]
+    client.cookies.clear()
+    client.cookies.set("rawi_session", old)
+    assert client.get("/api/overview").status_code == 401  # other sessions end
+    fast.tries.clear()
+    codes = [login(client, "boss@x.co", "guess") for _ in range(11)]
     assert codes == [401] * 10 + [429]
-    auth.failures.clear()
 
 
-def test_never_open_to_others_without_password(monkeypatch):
-    from rawi import auth
-    monkeypatch.delenv("RAWI_PASSWORD", raising=False)
-    auth.check_settings("127.0.0.1")
+def test_never_open_to_others_without_sign_in(client, fast, monkeypatch):
+    for name in ("RAWI_PASSWORD", "RAWI_EMAIL"):
+        monkeypatch.delenv(name, raising=False)
+    fast.setup("127.0.0.1")
     with pytest.raises(SystemExit):
-        auth.check_settings("0.0.0.0")
+        fast.setup("0.0.0.0")
+    monkeypatch.setenv("RAWI_PASSWORD", "short")
+    with pytest.raises(SystemExit):
+        fast.setup("0.0.0.0")
+    monkeypatch.setenv("RAWI_PASSWORD", PW)
+    fast.setup("0.0.0.0")
+    assert login(client, "admin") == 200
 
 
-def test_replace_key_and_delete(client):
+def test_company_sign_in(client, fast, monkeypatch):
+    import types
+    from urllib.parse import parse_qs, urlsplit
+    import jwt
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from rawi import sso
+    ours, theirs = ec.generate_private_key(ec.SECP256R1()), ec.generate_private_key(ec.SECP256R1())
+    monkeypatch.setenv("RAWI_OIDC_ISSUER", "https://id.test")
+    monkeypatch.setenv("RAWI_OIDC_CLIENT_ID", "rawi")
+    monkeypatch.setattr(sso, "provider", lambda: {"issuer": "https://id.test", "authorization_endpoint": "https://id.test/a", "token_endpoint": "t", "jwks_uri": "k"})
+    monkeypatch.setattr(sso, "keys", lambda url: types.SimpleNamespace(get_signing_key_from_jwt=lambda t: types.SimpleNamespace(key=ours.public_key())))
+    db.insert("users", id="user_1", name="Boss", email="boss@x.co", role="admin", created=1)
+
+    def go(signer=ours, keep_cookie=True, **change):
+        client.cookies.clear()
+        asked = parse_qs(urlsplit(client.get("/api/sso/start", follow_redirects=False).headers["location"]).query)
+        claims = {"iss": "https://id.test", "aud": "rawi", "sub": "1", "iat": time.time(), "exp": time.time() + 60,
+                  "nonce": asked["nonce"][0], "email": "Boss@x.co", "email_verified": True, **change}
+        monkeypatch.setattr(sso.httpx, "post", lambda *a, **k: types.SimpleNamespace(status_code=200, json=lambda: {"id_token": jwt.encode(claims, signer, "ES256")}))
+        if not keep_cookie:
+            client.cookies.clear()
+        r = client.get("/api/sso/callback", params={"state": asked["state"][0], "code": "c"}, follow_redirects=False)
+        return r.headers["location"], client.get("/api/overview").status_code
+
+    assert go() == ("/app/", 200)
+    assert go(email="other@x.co") == ("/app/#denied/unknown", 401)
+    for bad in ({"signer": theirs}, {"aud": "another app"}, {"iss": "https://evil.test"}, {"nonce": "x"}, {"exp": 1},
+                {"email_verified": False}, {"keep_cookie": False}):
+        assert go(**bad) == ("/app/#denied/failed", 401), bad
+
+
+def send(client, d, key=None):
+    return client.post(f"/v1/{d['id']}/transcribe", headers={"Authorization": f"Bearer {key or d['key']}"}, files={"audio": wav()})
+
+
+def test_keys_and_delete(client):
     ds = client.post("/api/datasets", json={"name": "gone"}).json()["id"]
     client.post(f"/api/datasets/{ds}/clips", files=[("files", ("1.wav", wav()))])
     clip = client.get(f"/api/datasets/{ds}/clips").json()["clips"][0]["id"]
-    d = deploy(client, dataset_id=ds)
-    call = lambda key: client.post(f"/v1/{d['id']}/transcribe", headers={"Authorization": f"Bearer {key}"}, files={"audio": wav()}).status_code
-    new = client.post(f"/api/deployments/{d['id']}/key").json()["key"]
-    assert call(d["key"]) == 401 and call(new) == 200
+    d, other = deploy(client, dataset_id=ds), client.post("/api/deployments", json={"name": "other", "model_id": "base"}).json()
+    app = client.post(f"/api/deployments/{d['id']}/keys", json={"name": "phone app", "per_minute": 2}).json()
+    assert [send(client, d, app["key"]).status_code for _ in range(3)] == [200, 200, 429]
+    assert send(client, d).status_code == 200  # another key has its own limit
+    assert send(client, d, other["key"]).status_code == 401  # a key opens one deployment only
+    listed = client.get(f"/api/deployments/{d['id']}/keys").json()
+    assert [k["name"] for k in listed] == ["First key", "phone app"] and app["key"] not in str(listed)
+    client.delete(f"/api/deployments/{d['id']}/keys/{app['key_id']}")
+    assert send(client, d, app["key"]).status_code == 401
+
     assert client.delete(f"/api/datasets/{ds}").status_code == 409  # the deployment still writes to it
     assert client.delete("/api/models/base").status_code == 422
     client.delete(f"/api/deployments/{d['id']}")
-    assert call(new) == 401
+    assert send(client, d).status_code == 401
     job = client.post("/api/label", json={"dataset_id": ds}).json()["job_id"]
     assert client.delete(f"/api/datasets/{ds}").status_code == 409  # a job still reads it
     client.post(f"/api/jobs/{job}/cancel")
     assert client.delete(f"/api/datasets/{ds}").json() == {"deleted_clips": 1}
     assert not db.audio_path(clip).exists()
+
+
+def test_change_model_keeps_the_key(client, monkeypatch):
+    db.insert("models", id="model_2", name="new", kind="adapter", created=1)
+    d, used = deploy(client), []
+    monkeypatch.setattr(server.engine, "transcribe", lambda a, c, lang, adapter: used.append(adapter) or [("x", .9)])
+    send(client, d)
+    assert client.patch(f"/api/deployments/{d['id']}", json={"model_id": "model_2"}).status_code == 200
+    assert send(client, d).status_code == 200 and used[0] is None and used[1].endswith("model_2")
+    assert client.get("/api/activity").json()[0]["detail"] == "model: Qwen3-ASR 0.6B to new"
+    assert client.delete("/api/models/model_2").status_code == 409
+
+
+def test_usage_and_alerts(client, monkeypatch):
+    from rawi import usage
+    said, d = [], deploy(client)
+    monkeypatch.setattr(usage, "tell", said.append)
+    for _ in range(5):
+        send(client, d)
+    client.post(f"/v1/{d['id']}/transcribe", headers={"Authorization": f"Bearer {d['key']}"}, files={"audio": b"no"})
+    usage.check()
+    assert not said  # a caller's own mistake is not an alert
+    monkeypatch.setattr(server.engine, "transcribe", lambda *a: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        send(client, d)
+    r = client.get(f"/api/deployments/{d['id']}/usage?days=1").json()
+    assert (r["total"]["ok"], r["total"]["refused"], r["total"]["failed"]) == (5, 1, 1)
+    assert sum(b["ok"] for b in r["buckets"]) == 5 and len(r["errors"]) == 2
+    usage.check()
+    usage.check()
+    assert len(said) == 1 and len(client.get("/api/overview").json()["alerts"]) == 1  # one message, not one a minute
+    db.run("UPDATE events SET at=at-3600")
+    usage.check()
+    assert len(said) == 2 and not client.get("/api/overview").json()["alerts"]
+
+
+def test_old_data_is_upgraded(tmp_path, monkeypatch):
+    import sqlite3
+    monkeypatch.setattr(db, "DATA", tmp_path)
+    con = sqlite3.connect(tmp_path / "rawi.db")
+    con.execute("""CREATE TABLE deployments(id TEXT PRIMARY KEY, name TEXT UNIQUE NOT NULL, model_id TEXT NOT NULL,
+      language TEXT NOT NULL, silence_ms INTEGER NOT NULL, max_terms INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1,
+      dataset_id TEXT, key_hash TEXT NOT NULL, calls INTEGER NOT NULL DEFAULT 0, seconds REAL NOT NULL DEFAULT 0,
+      busy_seconds REAL NOT NULL DEFAULT 0, created REAL NOT NULL)""")
+    from rawi.auth import digest
+    con.execute("INSERT INTO deployments VALUES('dep_1','old','base','English',700,50,1,NULL,?,7,1,1,1)", (digest("rawi_old"),))
+    con.execute("PRAGMA user_version=1")
+    con.commit()
+    con.close()
+    db.init()
+    db.init()  # a second start changes nothing
+    dep = server.authorise("dep_1", "Bearer rawi_old")
+    assert dep["calls"] == 7 and dep["alert_ms"] == 2000 and dep["key"]["name"] == "First key"
+    assert (tmp_path / "rawi-before-v2.db").exists()
 
 
 def test_busy(client, monkeypatch):
