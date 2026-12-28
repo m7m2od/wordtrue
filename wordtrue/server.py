@@ -790,7 +790,7 @@ def transcribe(deployment_id: str, request: Request, audio: UploadFile = File(),
 
 @app.websocket("/v1/{deployment_id}/stream")
 async def stream(ws: WebSocket, deployment_id: str):
-    """JSON in text frames, 16 kHz mono int16 audio in binary frames. See README for the messages."""
+    """JSON in text frames, 16 kHz mono int16 audio in binary frames. See docs/API.md for the messages."""
     if not same_origin(ws.headers):
         return await ws.close(1008)
     await ws.accept()

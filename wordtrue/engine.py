@@ -37,7 +37,7 @@ class Engine:
     def _load(self):
         if self.model is None:
             if not self.ready:
-                raise RuntimeError("The base model is not downloaded yet. See README, step 1.")
+                raise RuntimeError("The base model is not downloaded yet. See Quick start in the README.")
             from transformers import AutoProcessor, Qwen3ASRForConditionalGeneration
             self.processor = AutoProcessor.from_pretrained(BASE)
             self.model = Qwen3ASRForConditionalGeneration.from_pretrained(BASE, dtype=torch.float32).to(self.device).eval()

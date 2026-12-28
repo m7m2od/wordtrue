@@ -316,7 +316,7 @@ async function route(quiet) {
   try {
     const run = await refresh(), view = await views[at](...args.map((a, i) => at === 'data' && i === 3 ? +a : a === '-' ? '' : a)); if (mine !== turn) return;
     if (!quiet) stopLive();
-    frame(at, view, run); main.replaceChildren(...[!O.model_ready && box('The speech model is missing', h('div.body', {}, 'You can import and review now. Drafts, benchmarks, training and deployments need the model. See "Start" in the README.')), view.body].flat(9).filter(Boolean)); document.title = `${PAGES[at]} | Wordtrue`;
+    frame(at, view, run); main.replaceChildren(...[!O.model_ready && box('The speech model is missing', h('div.body', {}, 'You can import and review now. Drafts, benchmarks, training and deployments need the model. See "Quick start" in the README.')), view.body].flat(9).filter(Boolean)); document.title = `${PAGES[at]} | Wordtrue`;
     if (run.length) timer = setTimeout(watch, 2000); else if (at === 'overview' || at === 'deployments' && (args[1] || 'usage') === 'usage') timer = setTimeout(watch, 30000);
   } catch (e) { if (mine !== turn) return; if (e.signIn) signIn(); else main.replaceChildren(h('div.box', {}, empty('This page could not load', e.message, h('button', { onclick: () => route() }, 'Try again')))); }
 }
