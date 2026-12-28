@@ -1,0 +1,4161 @@
+{
+ "runs": [
+  {
+   "model_id": "base",
+   "model": "Qwen3-ASR 0.6B",
+   "with_context": 1,
+   "wer": 0.09060118543607112,
+   "b_wer": 0.232,
+   "u_wer": 0.07386363636363637,
+   "invented_rate": 0.15625,
+   "intact": 0.59375,
+   "dumps": 1,
+   "clips": 160,
+   "speed": 50.730538838999905
+  },
+  {
+   "model_id": "base",
+   "model": "Qwen3-ASR 0.6B",
+   "with_context": 0,
+   "wer": 0.21253175275190517,
+   "b_wer": 0.952,
+   "u_wer": 0.125,
+   "invented_rate": null,
+   "intact": 0.2375,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 56.83104762699949
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "model": "Pharmacy standard, 240 names",
+   "with_context": 1,
+   "wer": 0.09822184589331075,
+   "b_wer": 0.248,
+   "u_wer": 0.08049242424242424,
+   "invented_rate": 0.05,
+   "intact": 0.6125,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 43.27297262707752
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "model": "Pharmacy standard, 240 names",
+   "with_context": 0,
+   "wer": 0.15749364944961897,
+   "b_wer": 0.68,
+   "u_wer": 0.09564393939393939,
+   "invented_rate": null,
+   "intact": 0.375,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 48.30666468393018
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "model": "Pharmacy contextual, 240 names",
+   "with_context": 1,
+   "wer": 0.08044030482641829,
+   "b_wer": 0.192,
+   "u_wer": 0.06723484848484848,
+   "invented_rate": 0.04375,
+   "intact": 0.6625,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 42.50899201489473
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "model": "Pharmacy contextual, 240 names",
+   "with_context": 0,
+   "wer": 0.15918712955122777,
+   "b_wer": 0.736,
+   "u_wer": 0.09090909090909091,
+   "invented_rate": null,
+   "intact": 0.31875,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 47.58609876446037
+  }
+ ],
+ "versus": [
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 1,
+   "metric": "wer",
+   "low": -0.011794439764111209,
+   "high": 0.028132992327365727,
+   "significant": false
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 1,
+   "metric": "b_wer",
+   "low": -0.06779661016949151,
+   "high": 0.10687022900763357,
+   "significant": false
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 1,
+   "metric": "invented_rate",
+   "low": -0.16249999999999998,
+   "high": -0.056249999999999994,
+   "significant": true
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 1,
+   "metric": "intact",
+   "low": -0.04375000000000007,
+   "high": 0.08750000000000002,
+   "significant": false
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 0,
+   "metric": "wer",
+   "low": -0.08333333333333334,
+   "high": -0.02627118644067797,
+   "significant": true
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 0,
+   "metric": "b_wer",
+   "low": -0.36296296296296293,
+   "high": -0.17741935483870963,
+   "significant": true
+  },
+  {
+   "model_id": "model_6f7f25608df2",
+   "with_context": 0,
+   "metric": "intact",
+   "low": 0.08124999999999999,
+   "high": 0.19999999999999998,
+   "significant": true
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 1,
+   "metric": "wer",
+   "low": -0.026116259477674805,
+   "high": 0.006029285099052539,
+   "significant": false
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 1,
+   "metric": "b_wer",
+   "low": -0.11538461538461536,
+   "high": 0.042016806722689065,
+   "significant": false
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 1,
+   "metric": "invented_rate",
+   "low": -0.16875,
+   "high": -0.05625000000000001,
+   "significant": true
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 1,
+   "metric": "intact",
+   "low": 0.0,
+   "high": 0.13749999999999996,
+   "significant": false
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 0,
+   "metric": "wer",
+   "low": -0.08144416456759027,
+   "high": -0.025684931506849307,
+   "significant": true
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 0,
+   "metric": "b_wer",
+   "low": -0.29824561403508776,
+   "high": -0.1339285714285714,
+   "significant": true
+  },
+  {
+   "model_id": "model_7860400accdb",
+   "with_context": 0,
+   "metric": "intact",
+   "low": 0.03749999999999998,
+   "high": 0.13125,
+   "significant": true
+  }
+ ],
+ "clips": 160,
+ "outputs": [
+  {
+   "said": "I was told to stop Orvexa and start Sorbane",
+   "list": [
+    "Pelzitide",
+    "Tammivax",
+    "Nordopra",
+    "Zorvane",
+    "Rubphivax",
+    "Lormidine",
+    "Corvexa",
+    "Zellinol"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Vexa and start Zorvane.",
+    "Pharmacy standard, 240 names": "I was told to stop Ovexan and start Zorvane",
+    "Pharmacy contextual, 240 names": "I was told to stop Vovexa and start Zorvane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop of X and start solving.",
+    "Pharmacy standard, 240 names": "I was told to stop Vavexone\nstart Sorvain",
+    "Pharmacy contextual, 240 names": "I was told to stop Ovexan and start Solvane"
+   }
+  },
+  {
+   "said": "My order had Primopam but I asked for Bribalin",
+   "list": [
+    "Pulbaxin",
+    "Osvamab",
+    "Bribalin",
+    "Primopam",
+    "Quenmozol",
+    "Cordopam",
+    "Corvidine",
+    "Lorlitide",
+    "Bexphilin",
+    "Janphipra"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Primopam, but I asked for Bribalin.",
+    "Pharmacy standard, 240 names": "My order had Primopam but I asked for Bribalin",
+    "Pharmacy contextual, 240 names": "My order had Primopam but I asked for Bribalin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had prepped him, but I asked for Bríbelin.",
+    "Pharmacy standard, 240 names": "My order had Primopam but I asked for Bribalin",
+    "Pharmacy contextual, 240 names": "My order had Primopam but I asked for Bribolin"
+   }
+  },
+  {
+   "said": "I think I took too much Glycoren last night",
+   "list": [
+    "Rubxatide",
+    "Lycorin",
+    "Glycoren",
+    "Alfranol",
+    "Pelxanol",
+    "Fengastat",
+    "Vexfracet",
+    "Calphistat"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Lycorin last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lycorin last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lycorin last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much like orange last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lycorin last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lycorin last night"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Bexfraril",
+    "Deviral",
+    "Rubtredol",
+    "Pelbivex",
+    "Norbastat",
+    "Drogazol"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Corvidine",
+    "Calphistat",
+    "Stybilin",
+    "Lortoxin",
+    "Ambrelo",
+    "Pelzitide"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "Does Fendostat make people sleepy",
+   "list": [
+    "Fenzistat",
+    "Fendostat",
+    "Rubtredol",
+    "Cordopam",
+    "Fengastat",
+    "Fulnodine",
+    "Torzitide",
+    "Sorbane"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Fenzistat make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Fenzistat make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Fenzistat make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does fantasy make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Fendostat make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Fendostat make people sleepy"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Asbastat",
+    "Zorvane",
+    "Tamzitrix",
+    "Venphiril",
+    "Mirtrenol",
+    "Quenphicet"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you often on the weekend?",
+    "Pharmacy standard, 240 names": "Are you often on the weekend",
+    "Pharmacy contextual, 240 names": "Are you often on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you often on the weekend?",
+    "Pharmacy standard, 240 names": "Are you often on the weekends",
+    "Pharmacy contextual, 240 names": "Are you often on the weekends"
+   }
+  },
+  {
+   "said": "My order had Melsustat but I asked for Garricet",
+   "list": [
+    "Drophicet",
+    "Ossuvax",
+    "Pribipra",
+    "Alsustat",
+    "Mirsutide",
+    "Seltreril",
+    "Garvavax",
+    "Styxaxin"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Milsustat, but I asked for Carisat.",
+    "Pharmacy standard, 240 names": "My order had Melzostat but I asked for Scarxat",
+    "Pharmacy contextual, 240 names": "My order has Melzustat but I asked for Carrezat"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had milk sauce, but I asked for carrots.",
+    "Pharmacy standard, 240 names": "My order has Melzostat but I asked for Scarxat",
+    "Pharmacy contextual, 240 names": "My order has Melzostat but I asked for Scarrezat"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Tambisone",
+    "Halphipra",
+    "Tormodol",
+    "Janvadol",
+    "Janrimar",
+    "Jantreril"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Nortrenol",
+    "Rubtretrix",
+    "Lorfrapra",
+    "Lortoxin",
+    "Ventrezol",
+    "Styxazol"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "Does Venbinol make people sleepy",
+   "list": [
+    "Fuldolin",
+    "Venbinol",
+    "Zellinol",
+    "Quenbinol",
+    "Peltomar",
+    "Vextostat",
+    "Pulvistat",
+    "Tambisone"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Venbinol make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Venbinol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Venbinol make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does benbinol make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Venbinol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Venbinol make people sleepy"
+   }
+  },
+  {
+   "said": "I think I took too much Deviral last night",
+   "list": [
+    "Nordopra",
+    "Brisumab",
+    "Pulsudol",
+    "Selgapam",
+    "Lorfrapra",
+    "Tornotrix",
+    "Teviral",
+    "Deviral"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Deviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Deviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Deviral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much viral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Diviro last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Diviril last night"
+   }
+  },
+  {
+   "said": "I was told to stop Vexfracet and start Venfravex",
+   "list": [
+    "Vexzicet",
+    "Corbizol",
+    "Corvidine",
+    "Janbacet",
+    "Pelsupam",
+    "Bexfraril",
+    "Dexsudine",
+    "Fentrevex"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to star Vexzicet and star Vexrovex.",
+    "Pharmacy standard, 240 names": "I was told to start Vexrazet for Storavenvax",
+    "Pharmacy contextual, 240 names": "I was told to start Vexrazet and start Venvrevex"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to start X reset and start X rolex.",
+    "Pharmacy standard, 240 names": "I was told to start Vexraset for Storavenvax",
+    "Pharmacy contextual, 240 names": "I was told to stop Vexrezetone Storavrevex"
+   }
+  },
+  {
+   "said": "I was told to stop Selralin and start Vexdopam",
+   "list": [
+    "Cordopam",
+    "Rubxatide",
+    "Vexdopam",
+    "Oslinol",
+    "Selralin",
+    "Selrazol",
+    "Pelsupam",
+    "Bribalin",
+    "Melradol",
+    "Lorsumab"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Selralin and start Vexdopam.",
+    "Pharmacy standard, 240 names": "I was told to stop Selralin and start Vexdopam",
+    "Pharmacy contextual, 240 names": "I was told to stop Selralin and start Vexdopam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop salrolin and start vextopam.",
+    "Pharmacy standard, 240 names": "I was told to stop Selerlin and start Vexdopam",
+    "Pharmacy contextual, 240 names": "I was told to stop Celsolin and start Vextopam"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Lycorin",
+   "list": [
+    "Halgasone",
+    "Peltomar",
+    "Janlestat",
+    "Deviral",
+    "Lycorin",
+    "Glycoren",
+    "Lormidine",
+    "Caltopam"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for liquorin.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Lycorin",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Lycorin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for liquorine.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Lycorin",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Lycerin"
+   }
+  },
+  {
+   "said": "Does Mexanil make people sleepy",
+   "list": [
+    "Fenmopra",
+    "Cordopam",
+    "Mexanil",
+    "Corlimab",
+    "Nexamil",
+    "Melsustat",
+    "Caltopam",
+    "Pulsuril"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Mexanil make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Mefenal make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Mehenil make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does methanol make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Mihenal make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Mihenil make people sleepy"
+   }
+  },
+  {
+   "said": "My order had Nexamil but I asked for Teviral",
+   "list": [
+    "Teviral",
+    "Mexanil",
+    "Stylinol",
+    "Asbatrix",
+    "Nexamil",
+    "Tamphidol",
+    "Fentovex",
+    "Torgapam",
+    "Deviral",
+    "Dexmilin"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Nexamil, but I asked for Teviral.",
+    "Pharmacy standard, 240 names": "My order had Nexamil but I asked for Teviral",
+    "Pharmacy contextual, 240 names": "My order had Nexamil but I asked for Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had next meal, but I asked for tequila.",
+    "Pharmacy standard, 240 names": "My order had Nexamel but I asked for Tavril",
+    "Pharmacy contextual, 240 names": "My order had Nexamille but I asked for Tavril"
+   }
+  },
+  {
+   "said": "I think I took too much Lycorin last night",
+   "list": [
+    "Gardotide",
+    "Pulbizol",
+    "Dronoxin",
+    "Pulvanol",
+    "Calphistat",
+    "Lycorin",
+    "Drominol",
+    "Glycoren"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much liquor last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lycorin last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lycorin last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much liquor last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lycorin last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lycorin last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Umbrello is ready",
+   "list": [
+    "Halmisone",
+    "Stymopra",
+    "Umbrello",
+    "Primotrix",
+    "Ostrestat",
+    "Corvexa",
+    "Ambrelo",
+    "Bextrecet"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Umbrello is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Umbrelo is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Umbrelo is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Umbrelo is ready"
+   }
+  },
+  {
+   "said": "I was told to stop Zorvane and start Lycorin",
+   "list": [
+    "Prigatide",
+    "Melmovex",
+    "Nordopra",
+    "Lycorin",
+    "Sorbane",
+    "Glycoren",
+    "Zorvane",
+    "Tamtrestat",
+    "Pulvistat"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Zorvane and start Lycorin.",
+    "Pharmacy standard, 240 names": "I was told to stop Zorvane and start Lycorin",
+    "Pharmacy contextual, 240 names": "I was told to stop Zorvane and start Lycorin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Zorain and start like Orion.",
+    "Pharmacy standard, 240 names": "I was told to stop Zorven and start Lycoram",
+    "Pharmacy contextual, 240 names": "I was told to stop Zovine and start Lychron"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Pulsuril",
+    "Fenzitrix",
+    "Gartresone",
+    "Torgapam",
+    "Fulnodine",
+    "Selzidol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Nexamil",
+   "list": [
+    "Mexanil",
+    "Janrimar",
+    "Lorlidol",
+    "Nexamil",
+    "Norvadol",
+    "Halmisone",
+    "Rubdotrix",
+    "Vexgadine"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "It's a hospital center for prescriptions for Nexamil.",
+    "Pharmacy standard, 240 names": "The hospital sent me this prescription for Nexamil",
+    "Pharmacy contextual, 240 names": "It's a hospital center for this medication for Nexamil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for an examill.",
+    "Pharmacy standard, 240 names": "The hospital sent me this prescription for Nexamel",
+    "Pharmacy contextual, 240 names": "It's a hospital center for this region for Nexamel"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mirtrezol",
+   "list": [
+    "Rubphivax",
+    "Venbinol",
+    "Calsuvex",
+    "Gartresone",
+    "Mirtrezol",
+    "Bexphilin",
+    "Mirtrenol",
+    "Quenmozol"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Mirtrenol.",
+    "Pharmacy standard, 240 names": "The hospital sent me Frscrrixine for Mirtrezol",
+    "Pharmacy contextual, 240 names": "The hospital sent me a prescription for Mirtrezol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for root result.",
+    "Pharmacy standard, 240 names": "The hospital sent me Frscrupra for Mirphrezol",
+    "Pharmacy contextual, 240 names": "The hospital sent me a prescription for Mirtrezol"
+   }
+  },
+  {
+   "said": "I think I took too much Deviral last night",
+   "list": [
+    "Fentocet",
+    "Tamvavex",
+    "Dexrinol",
+    "Teviral",
+    "Primivax",
+    "Corvapam",
+    "Venphixin"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Teviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Duviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Evivar last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much viral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Diviril last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Diviril last night"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Orvexa",
+   "list": [
+    "Quengalin",
+    "Orvexa",
+    "Zellemab",
+    "Janphipra",
+    "Corvexa",
+    "Ostrestat",
+    "Halmisone",
+    "Venphixin"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Orvexa.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Orvexa",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Orvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Avexa.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Alvexar",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Alvexra"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Calsuvex",
+    "Pulbaxin",
+    "Drophicet",
+    "Corvexa",
+    "Lorlitide",
+    "Selralin"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Umbrello",
+   "list": [
+    "Umbrello",
+    "Stybilin",
+    "Ambrelo",
+    "Oslinol",
+    "Brivitrix",
+    "Tortrenol",
+    "Rubtredol",
+    "Tormosone"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Umbrello.",
+    "Pharmacy standard, 240 names": "The hospital sent me this prescription for Umbrellol",
+    "Pharmacy contextual, 240 names": "The hospital sent me this prescription for Umbrelo"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Ondrelo.",
+    "Pharmacy standard, 240 names": "The hospital sent me this Driphosin for Ondralo",
+    "Pharmacy contextual, 240 names": "The hospital sent me this prescription for Ondralol"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Quenbivex",
+    "Dronodine",
+    "Stygalin",
+    "Garphipra",
+    "Drominol",
+    "Bexramar"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "My order had Glycoren but I asked for Deviral",
+   "list": [
+    "Pulbanol",
+    "Dronodine",
+    "Tamrilin",
+    "Deviral",
+    "Lycorin",
+    "Cordopam",
+    "Glycoren",
+    "Bexvastat",
+    "Asbastat",
+    "Teviral"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had my car, but I asked for Deviral.",
+    "Pharmacy standard, 240 names": "My order had my Corin but I asked for Deviral",
+    "Pharmacy contextual, 240 names": "My order had my Corin but I asked for Deviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had my car in, but I asked for the viral.",
+    "Pharmacy standard, 240 names": "My order had my Corin but I asked for Dviral",
+    "Pharmacy contextual, 240 names": "My order had mycorin but I asked for Dviril"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Melbiril",
+    "Garphipra",
+    "Gardotide",
+    "Quengalin",
+    "Vexzicet",
+    "Janrapra"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "I think I took too much Pririril last night",
+   "list": [
+    "Pribidol",
+    "Dromiril",
+    "Tamphizol",
+    "Styvitrix",
+    "Tornotrix",
+    "Fennotrix",
+    "Nordopra"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Pribidol last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Pribidol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Prieriril last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much cereal last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Pririril last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Pririril last night"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Janrimar",
+    "Bexphilin",
+    "Quengalin",
+    "Venphiril",
+    "Fulbipam",
+    "Stylinol"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "I think I took too much Orvexa last night",
+   "list": [
+    "Zelsuzol",
+    "Orvexa",
+    "Corvexa",
+    "Pribidol",
+    "Garphipra",
+    "Fennotrix",
+    "Asletide",
+    "Lorlidol"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Orvexa last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Zelsuzol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Orvexa last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much over the last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Orevexol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Orevexa last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Venvadol is ready",
+   "list": [
+    "Janvadol",
+    "Styvitrix",
+    "Venvadol",
+    "Prigatide",
+    "Tamphizol",
+    "Selrazol",
+    "Britrevax",
+    "Alxatrix"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Venvadol is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Bandbatol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Bambadol is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my band with all is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Bannbatol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Bambatol is ready"
+   }
+  },
+  {
+   "said": "I was told to stop Lycorin and start Teviral",
+   "list": [
+    "Tambisone",
+    "Brisumab",
+    "Glycoren",
+    "Halmisone",
+    "Pritomab",
+    "Deviral",
+    "Dexsudine",
+    "Mirtrenol"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Lycorin and start Deviral.",
+    "Pharmacy standard, 240 names": "I was told to stop Lycorin and start Tamviril",
+    "Pharmacy contextual, 240 names": "I was told to stop Lykorin and start Tamviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop liquor and start a viral.",
+    "Pharmacy standard, 240 names": "I was told to stop Lycorin and start Tamviril",
+    "Pharmacy contextual, 240 names": "I was told to stop Lycorin and start Tamivir"
+   }
+  },
+  {
+   "said": "My order had Corvexa but I asked for Deviral",
+   "list": [
+    "Vextostat",
+    "Tammodol",
+    "Corvexa",
+    "Deviral",
+    "Quenmozol",
+    "Orvexa",
+    "Teviral",
+    "Mirphinol",
+    "Quengalin",
+    "Ventrezol"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Corvexa, but I asked for Deviral.",
+    "Pharmacy standard, 240 names": "My order had Corvexa but I asked for Deviral",
+    "Pharmacy contextual, 240 names": "My order had Corvexa but I asked for Deviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had Kovexa, but I asked for Devrol.",
+    "Pharmacy standard, 240 names": "My order had Corvexra but I asked for Deviril",
+    "Pharmacy contextual, 240 names": "My order had Corvexa but I asked for Diveril"
+   }
+  },
+  {
+   "said": "I was told to stop Asdoril and start Fenbisone",
+   "list": [
+    "Dexrinol",
+    "Venbasone",
+    "Fenbisone",
+    "Tamvavex",
+    "Torrivax",
+    "Asdoril",
+    "Halgasone",
+    "Ossuvax",
+    "Corvexa",
+    "Asvadol"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Dexrinol and start Fenbisone.",
+    "Pharmacy standard, 240 names": "I was told to stop Asdoril and start Fendazone",
+    "Pharmacy contextual, 240 names": "I was told to stop Asdoril and start Fensazone"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop as Daryl and Cyrus fantasize on.",
+    "Pharmacy standard, 240 names": "I was told to stop Asdaril and start Fendazone",
+    "Pharmacy contextual, 240 names": "I was told to stop Asdoril and start Fendazone"
+   }
+  },
+  {
+   "said": "My order had Nexamil but I asked for Orvexa",
+   "list": [
+    "Janfrastat",
+    "Nexamil",
+    "Venrivax",
+    "Gardotide",
+    "Orvexa",
+    "Corvexa",
+    "Corbizol",
+    "Quenmozol",
+    "Mexanil",
+    "Tormosone"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Nexamil, but I asked for Orvexa.",
+    "Pharmacy standard, 240 names": "My order had Nexamil but I asked for Orvexa",
+    "Pharmacy contextual, 240 names": "My order had Nexamil but I asked for Orvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had Nexium, but I asked for Orvexa.",
+    "Pharmacy standard, 240 names": "My order had Nexsmil but I asked for Orvexa",
+    "Pharmacy contextual, 240 names": "My order had Nexxamol but I asked for Orvexa"
+   }
+  },
+  {
+   "said": "I think I took too much Deviral last night",
+   "list": [
+    "Melmovex",
+    "Rublexin",
+    "Teviral",
+    "Ostrestat",
+    "Pulvistat",
+    "Bextrecet",
+    "Deviral",
+    "Fulnodine"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Deviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Deviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Deviral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much devil last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Diviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Diviril last night"
+   }
+  },
+  {
+   "said": "Does Pritoxin make people sleepy",
+   "list": [
+    "Torvivex",
+    "Pritoxin",
+    "Pelradine",
+    "Tormodol",
+    "Rubdotrix",
+    "Bribamar",
+    "Lortoxin",
+    "Zelzixin"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Just graphics made people sleepy.",
+    "Pharmacy standard, 240 names": "Does Brixaxamet people's lymphine",
+    "Pharmacy contextual, 240 names": "Does Brijamax make people sleepier"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Just graphics made people sleepy.",
+    "Pharmacy standard, 240 names": "Does Grizzaxamet people's lipine",
+    "Pharmacy contextual, 240 names": "Does Grizzexamet people'sleepine"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Umbrello",
+    "Alfranol",
+    "Teviral",
+    "Rubtopam",
+    "Osvidine",
+    "Fensuril"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there a park near the shop?",
+    "Pharmacy standard, 240 names": "Is there a part Qivir in the shop",
+    "Pharmacy contextual, 240 names": "Is there a pack of Qivir in the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there a park nearby or the shop?",
+    "Pharmacy standard, 240 names": "Is there a particular fever that is sharp",
+    "Pharmacy contextual, 240 names": "Is there a part Q V in your\nshop"
+   }
+  },
+  {
+   "said": "Does Deviral make people sleepy",
+   "list": [
+    "Deviral",
+    "Brisumab",
+    "Teviral",
+    "Bexphilin",
+    "Zellinol",
+    "Vextostat",
+    "Selrazol",
+    "Quenmozol"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Deviral make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Deviral make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Deviral make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Deveril make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Diveril make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Diveril make people sleepy"
+   }
+  },
+  {
+   "said": "I was told to stop Nexamil and start Deviral",
+   "list": [
+    "Quenphicet",
+    "Mexanil",
+    "Nexamil",
+    "Teviral",
+    "Deviral",
+    "Zorvane",
+    "Styxazol",
+    "Corvidine",
+    "Norbastat",
+    "Venrivax"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Nexamil and start Deviral.",
+    "Pharmacy standard, 240 names": "I was told to stop Nexamil and start Deviral",
+    "Pharmacy contextual, 240 names": "I was told to stop Nexamil and start Deviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop maximal and start minimal.",
+    "Pharmacy standard, 240 names": "I was told to stop Nexmalin and start Dervral",
+    "Pharmacy contextual, 240 names": "I was told to stop Nexxamol and start Diveril"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Selgapam",
+    "Primopam",
+    "Selrazol",
+    "Drophicet",
+    "Tormodol",
+    "Rubphivax"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "Does Lorfrapra make people sleepy",
+   "list": [
+    "Teviral",
+    "Lorfrapra",
+    "Halnolin",
+    "Fendostat",
+    "Corvapam",
+    "Torzitide",
+    "Pulbizol",
+    "Haldosone"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Lorfrapra make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Lorfrapra make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Lorfrapra make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does lawfully make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Lorfram make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Lorfricam make people sleepy"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Melbiril",
+    "Zorvane",
+    "Lorsumab",
+    "Mirtrezol",
+    "Janvadol",
+    "Gartresone"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Could you check whether my Lycorin is ready",
+   "list": [
+    "Prigatide",
+    "Lorvizol",
+    "Rubdotrix",
+    "Tamvavex",
+    "Bextolin",
+    "Venfravex",
+    "Lycorin",
+    "Glycoren"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Lycorin is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Lutcorin is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Lycorin is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my little car is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Liqueorin is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Lucorin is ready"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Ossuvax",
+    "Primopam",
+    "Pulsuril",
+    "Vexvazol",
+    "Tamphizol",
+    "Peltrezol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "Does Fenbisone make people sleepy",
+   "list": [
+    "Bexphilin",
+    "Venbasone",
+    "Norlesone",
+    "Almivex",
+    "Zeltreril",
+    "Dronomab",
+    "Fenbisone",
+    "Nexamil"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Fenbisone make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Fenbisone make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Fenbisone make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Fenbisong make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Fenvasone make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Fensom make people sleepy"
+   }
+  },
+  {
+   "said": "Could you check whether my Mexanil is ready",
+   "list": [
+    "Tortrenol",
+    "Fulzipam",
+    "Rubraxin",
+    "Vengazol",
+    "Ossuvax",
+    "Fenzistat",
+    "Nexamil"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my medicinal is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Mexenal is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Mexxamil is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my maximal is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Mexxol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Mexxol is ready"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Calbipra",
+    "Quenphicet",
+    "Pribidol",
+    "Mirphinol",
+    "Alfranol",
+    "Rubphivax"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Does Nexamil make people sleepy",
+   "list": [
+    "Bextolin",
+    "Garfrapam",
+    "Bexrizol",
+    "Nexamil",
+    "Mexanil",
+    "Mirsutide",
+    "Rublexin",
+    "Glycoren"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Nexamil make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Nexamil make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Nexamil make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Nexium make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Nixamol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Nixamol make people sleepy"
+   }
+  },
+  {
+   "said": "I was told to stop Teviral and start Sorbane",
+   "list": [
+    "Deviral",
+    "Alvadol",
+    "Ostotide",
+    "Mirbadol",
+    "Melbiril",
+    "Jantreril",
+    "Brisumab",
+    "Zorvane"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Deviral and start Ostotide.",
+    "Pharmacy standard, 240 names": "I was told to stop Teveril and start Sorvane",
+    "Pharmacy contextual, 240 names": "I was told to stop Teveril and start Sorvane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Teveril and start Sorbain.",
+    "Pharmacy standard, 240 names": "I was told to stop Teverolone\nstart Sorban",
+    "Pharmacy contextual, 240 names": "I was told to stop Teverolone\nstart Solvane"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Asdoril",
+    "Melvivex",
+    "Pelzitide",
+    "Bexphilin",
+    "Bextrecet",
+    "Rubtredol"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on, let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "I think I took too much Teviral last night",
+   "list": [
+    "Pribidol",
+    "Lycorin",
+    "Zelsuzol",
+    "Gartresone",
+    "Venrixin",
+    "Styvitrix",
+    "Deviral"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Deviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Deviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Deviral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much deviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Deviril last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Deviril last night"
+   }
+  },
+  {
+   "said": "My order had Ambrelo but I asked for Teviral",
+   "list": [
+    "Lormistat",
+    "Pulsudol",
+    "Halphipra",
+    "Venphiril",
+    "Umbrello",
+    "Deviral",
+    "Dexmilin",
+    "Ambrelo",
+    "Teviral",
+    "Vexzicet"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Ambrelo, but I asked for Teviral.",
+    "Pharmacy standard, 240 names": "My order has Ambralabat I asked for Teviral",
+    "Pharmacy contextual, 240 names": "My order has Ambralol but I asked for Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had Ambra, but I asked for Tevyr.",
+    "Pharmacy standard, 240 names": "My order has been Grailabat I ask for Taviril",
+    "Pharmacy contextual, 240 names": "My order has been brought up but I asked for Taviril"
+   }
+  },
+  {
+   "said": "I was told to stop Corvexa and start Sorbane",
+   "list": [
+    "Janrapra",
+    "Selgapam",
+    "Zorvane",
+    "Corvexa",
+    "Sorbane",
+    "Styxaxin",
+    "Asbastat",
+    "Fuldolin",
+    "Vengazol",
+    "Orvexa"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Corvex of the Star Sorbane.",
+    "Pharmacy standard, 240 names": "I was told to stop Corvexam instead of Sorbane",
+    "Pharmacy contextual, 240 names": "I was told to stop Corvexamostar Sorbane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Corvex of the Star Survey.",
+    "Pharmacy standard, 240 names": "I was told to stop Corvexam instead of Sorban",
+    "Pharmacy contextual, 240 names": "I was told to stop Corvexamostar Sorban"
+   }
+  },
+  {
+   "said": "Does Orvexa make people sleepy",
+   "list": [
+    "Orvexa",
+    "Pribipra",
+    "Stygalin",
+    "Styxazol",
+    "Asdoril",
+    "Corvexa",
+    "Bexvastat",
+    "Quenphicet"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Orvexa make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Orvexa make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Orvexa make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does orvexa make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Vexam make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Ovexam make people sleepy"
+   }
+  },
+  {
+   "said": "I was told to stop Hallesone and start Janrapra",
+   "list": [
+    "Torgapam",
+    "Zellinol",
+    "Fenmopra",
+    "Hallesone",
+    "Janphipra",
+    "Primotrix",
+    "Janrapra",
+    "Pelzitide",
+    "Pelradine",
+    "Haldosone"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Hallesone and start Janrapra.",
+    "Pharmacy standard, 240 names": "I was told to stop Hallesone and start Janrapra",
+    "Pharmacy contextual, 240 names": "I was told to stop Hallesone and start Janrapra"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Hallison and start Jan Rukra.",
+    "Pharmacy standard, 240 names": "I was told to stop Hallesone and start Janrapra",
+    "Pharmacy contextual, 240 names": "I was told to stop Hallesone and start Janrapra"
+   }
+  },
+  {
+   "said": "Could you check whether my Ventrezol is ready",
+   "list": [
+    "Calbipra",
+    "Ventrezol",
+    "Styleril",
+    "Fentrevex",
+    "Halphipra",
+    "Zelsuzol",
+    "Tormodol",
+    "Tambisone"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Ventrezol is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Ventrezol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Ventrezol is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my ventrilo is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Ventrezol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Ventrezol is ready"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Teviral",
+   "list": [
+    "Teviral",
+    "Deviral",
+    "Rubraxin",
+    "Pelzitide",
+    "Fenzistat",
+    "Tormodol",
+    "Dromoril",
+    "Ostrestat"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent the prescriptions for Teviral.",
+    "Pharmacy standard, 240 names": "The hospital sent me a prescription for Teviral",
+    "Pharmacy contextual, 240 names": "The hospital sent me a prescription for Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent the prescriptions for Tyviral.",
+    "Pharmacy standard, 240 names": "The hospital sent me this prescription for Taviril",
+    "Pharmacy contextual, 240 names": "The hospital sent me a prescription for Taviril"
+   }
+  },
+  {
+   "said": "I was told to stop Vexvisone and start Dexsudine",
+   "list": [
+    "Dromoril",
+    "Dexsudine",
+    "Janrapra",
+    "Rubraxin",
+    "Rubdotrix",
+    "Vexvisone",
+    "Zellinol",
+    "Venbinol",
+    "Fenbisone",
+    "Vexgadine"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Vexvisone and start Dexsudine.",
+    "Pharmacy standard, 240 names": "I was told to stop Vexvisone and start Dexsudine",
+    "Pharmacy contextual, 240 names": "I was told to stop Vexvisone and start Dexsudine"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop vexvoxone and start dexudine.",
+    "Pharmacy standard, 240 names": "I was told to stop Vexvisone and start Dexudine",
+    "Pharmacy contextual, 240 names": "I was told to stop Vexvexone and start Dexudine"
+   }
+  },
+  {
+   "said": "I was told to stop Quenbinol and start Fennotrix",
+   "list": [
+    "Fennotrix",
+    "Venbinol",
+    "Fenzitrix",
+    "Quenbinol",
+    "Corvidine",
+    "Primivax",
+    "Pelfratide",
+    "Bextreril",
+    "Osvitide",
+    "Gartresone"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Quenbinol and start Fenotrix.",
+    "Pharmacy standard, 240 names": "I was told to stop Quenbinol and start Fenotrix",
+    "Pharmacy contextual, 240 names": "I was told to stop Quenbinol and start Fennotrix"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Quinvenel and start Fenatrix.",
+    "Pharmacy standard, 240 names": "I was told to stop Quenbinol and start Fenatrix",
+    "Pharmacy contextual, 240 names": "I was told to stop Quenbinol and start Fenitrix"
+   }
+  },
+  {
+   "said": "I think I took too much Umbrello last night",
+   "list": [
+    "Ventrezol",
+    "Lorlitide",
+    "Mirphinol",
+    "Tamvavex",
+    "Umbrello",
+    "Ambrelo",
+    "Torratide",
+    "Jantreril"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Ambrelo last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Umbrello last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Umbrello last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much in Rello last night.",
+    "Pharmacy standard, 240 names": "I think I took too much of Brevlo last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Ambrello last night"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Nexamil",
+   "list": [
+    "Fulzipam",
+    "Briravex",
+    "Mexanil",
+    "Vexdopam",
+    "Stygalin",
+    "Pribipra",
+    "Dronoxin"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Neximil.",
+    "Pharmacy standard, 240 names": "The hospital sent Purbrixra to me for Nexamil",
+    "Pharmacy contextual, 240 names": "The hospital sent Pricscrutine for Nexamil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Nexium.",
+    "Pharmacy standard, 240 names": "The hospital sent me Frisfrax for next month",
+    "Pharmacy contextual, 240 names": "The hospital sent me Frisfrax two point sixamil"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Fenzitrix",
+    "Lormistat",
+    "Jantreril",
+    "Lorlidol",
+    "Gardotide",
+    "Teviral"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "I was told to stop Brivitrix and start Asgavex",
+   "list": [
+    "Asgavex",
+    "Pririril",
+    "Jantreril",
+    "Primotrix",
+    "Brivitrix",
+    "Calsuvex",
+    "Styvitrix",
+    "Pulvistat",
+    "Alxatrix",
+    "Selzidol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Brivitrix and start Asgavex.",
+    "Pharmacy standard, 240 names": "I was told to stop Brivitrix and start Asgavex",
+    "Pharmacy contextual, 240 names": "I was told to stop Brivitrix and start Asgavex"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop brevatrix and start a scavex.",
+    "Pharmacy standard, 240 names": "I was told to stop Brivitrix and start Ascovax",
+    "Pharmacy contextual, 240 names": "I was told to stop Brivitrix and start Ascavex"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Drotopra",
+    "Lorvizol",
+    "Calsuvex",
+    "Bexramar",
+    "Brisumab",
+    "Bexrizol"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there a product here? Is a shop.",
+    "Pharmacy standard, 240 names": "Is there a part of Quimvir at the shop",
+    "Pharmacy contextual, 240 names": "Is there a part cream near where the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there a part of you or the job?",
+    "Pharmacy standard, 240 names": "Is there a part of Quimvir at the shop",
+    "Pharmacy contextual, 240 names": "Is there a part of your business"
+   }
+  },
+  {
+   "said": "My order had Venphixin but I asked for Bribalin",
+   "list": [
+    "Mirrasone",
+    "Dronomab",
+    "Fenmopra",
+    "Tamdosone",
+    "Venrixin",
+    "Bexphilin",
+    "Vexvisone",
+    "Drotopra"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Venfixin, but I asked for Bribelin.",
+    "Pharmacy standard, 240 names": "My order had Venphixin but I asked for Bribalin",
+    "Pharmacy contextual, 240 names": "My order had Venfixin but I asked for Bribolin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had Venfikon, but I asked for Brivolin.",
+    "Pharmacy standard, 240 names": "My order had Venphixin but I asked for Bribalin",
+    "Pharmacy contextual, 240 names": "My order had Venfixin but I asked for Bribalin"
+   }
+  },
+  {
+   "said": "I think I took too much Deviral last night",
+   "list": [
+    "Caltopam",
+    "Drogazol",
+    "Pulfradine",
+    "Mirbadol",
+    "Deviral",
+    "Teviral",
+    "Lormidine",
+    "Tammodol"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Droviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Derviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Derviral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much viral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Duviril last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Diviril last night"
+   }
+  },
+  {
+   "said": "I was told to stop Drogazol and start Corvapam",
+   "list": [
+    "Drogazol",
+    "Cordopam",
+    "Nortrenol",
+    "Tamlitide",
+    "Prigatide",
+    "Corvapam",
+    "Drominol",
+    "Asgavex",
+    "Brigamab",
+    "Bribamar"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Drogazol and start Corvapam.",
+    "Pharmacy standard, 240 names": "I was told to stop Drogazol and start Cordopam",
+    "Pharmacy contextual, 240 names": "I was told to stop Drogazol and start Corvapam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop drug as all and start cover palm.",
+    "Pharmacy standard, 240 names": "I was told to stop Drogazol and start Corvapam",
+    "Pharmacy contextual, 240 names": "I was told to stop Drogazol and start Covepam"
+   }
+  },
+  {
+   "said": "I think I took too much Dronodine last night",
+   "list": [
+    "Dronoxin",
+    "Melradol",
+    "Tamvavex",
+    "Fultomab",
+    "Styxaxin",
+    "Quenphicet",
+    "Torvivex"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Dronoxin last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Dronoxin last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Dronogin last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much raw milk in last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Rongudine last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Rongolgin last night"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Pelsupam",
+    "Tamrilin",
+    "Bextreril",
+    "Bexfraril",
+    "Rubgalin",
+    "Dromoril"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "I think I took too much Lorlitide last night",
+   "list": [
+    "Melmovex",
+    "Lorlitide",
+    "Torzitide",
+    "Garvavax",
+    "Venvamar",
+    "Vexvazol",
+    "Styxazol",
+    "Tamtrestat"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Lorlitide last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lorlitide last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lorlitide last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much lorlatin last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lorlitide last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lortitide last night"
+   }
+  },
+  {
+   "said": "Does Zorvane make people sleepy",
+   "list": [
+    "Halnolin",
+    "Tamdosone",
+    "Pelsutide",
+    "Calphistat",
+    "Zorvane",
+    "Almivex",
+    "Sorbane",
+    "Pritomab"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Zorvane make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Zorvane make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Zovane make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Zovirin make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Zovin make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Zovine make people sleepy"
+   }
+  },
+  {
+   "said": "Does Rubxatide make people sleepy",
+   "list": [
+    "Rubgatide",
+    "Brixadol",
+    "Melvivex",
+    "Pritomab",
+    "Quenxanol",
+    "Janfrastat",
+    "Rubxatide",
+    "Caltopam"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Rubxatide make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Rubxatide make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Rubxatide make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does ruxite make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Rubxotide make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Ruxotide make people sleepy"
+   }
+  },
+  {
+   "said": "My order had Orvexa but I asked for Lycorin",
+   "list": [
+    "Asbastat",
+    "Britrevax",
+    "Corvexa",
+    "Calbipra",
+    "Lycorin",
+    "Glycoren",
+    "Quenbinol",
+    "Orvexa",
+    "Rubphivax",
+    "Bextolin"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Orvexa, but I asked for Lycorin.",
+    "Pharmacy standard, 240 names": "My order had Orvexab but I asked for Lycorin",
+    "Pharmacy contextual, 240 names": "My order had Orvexa but I asked for Lycorin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had orvexa, but I asked for licorin.",
+    "Pharmacy standard, 240 names": "My order had Orvexab but I asked for Lycorin",
+    "Pharmacy contextual, 240 names": "My order had Dormexopat I asked for Lyxoren"
+   }
+  },
+  {
+   "said": "Does Drotopra make people sleepy",
+   "list": [
+    "Tamledine",
+    "Tamphidol",
+    "Fuldolin",
+    "Rublexin",
+    "Brilestat",
+    "Tamphizol",
+    "Drotopra",
+    "Dromoril"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Drotopra make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Drotopra make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Drotopra make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Drato Pro make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Drotopam make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Drotopam make people sleepy"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Oslinol",
+    "Melsustat",
+    "Rubphivax",
+    "Bextolin",
+    "Deviral",
+    "Pelbavax"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "I think I took too much Lorlidol last night",
+   "list": [
+    "Zellemab",
+    "Lorlidol",
+    "Rubgatide",
+    "Lorvizol",
+    "Rubraxin",
+    "Stygalin",
+    "Lormistat",
+    "Fenledine"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Lorlidol last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lorlidol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lorlidol last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much lor liddle last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Lorlidol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Lorlidol last night"
+   }
+  },
+  {
+   "said": "Does Tamphizol make people sleepy",
+   "list": [
+    "Janbacet",
+    "Rubraxin",
+    "Selralin",
+    "Tamphidol",
+    "Tamphizol",
+    "Rubphivax",
+    "Fensuril",
+    "Pritoxin"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Tamphizol make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Tamphizol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Tamphizol make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does tampons all make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Tamphazol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Tamphazol make people sleepy"
+   }
+  },
+  {
+   "said": "Could you check whether my Quenbivex is ready",
+   "list": [
+    "Asgavex",
+    "Fulbipam",
+    "Quenbivex",
+    "Caltopam",
+    "Brisumab",
+    "Mirtrenol",
+    "Janbacet",
+    "Pelbivex"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether like Viviex is ready.",
+    "Pharmacy standard, 240 names": "Could you check whether my Quenvirax is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Quenbivex is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my webby rex is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Quenbivrex is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Quenvirex is ready"
+   }
+  },
+  {
+   "said": "My order had Calsuvex but I asked for Zeltreril",
+   "list": [
+    "Rubdotrix",
+    "Rubgalin",
+    "Asletide",
+    "Almivex",
+    "Lortoxin",
+    "Lormistat",
+    "Ostrestat",
+    "Seltreril"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had called Subexpert. I asked for Seltril.",
+    "Pharmacy standard, 240 names": "My order had Corsuvex but I asked for Zeltreril",
+    "Pharmacy contextual, 240 names": "My order had Colsuvex but I asked for Zeltrele"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had called sub expert. I asked for Zeltrul.",
+    "Pharmacy standard, 240 names": "My order had Corsuvex but I asked for Zeltreril",
+    "Pharmacy contextual, 240 names": "My order had Colsuvex but I asked for Zeltral"
+   }
+  },
+  {
+   "said": "I was told to stop Meldopra and start Bexfravax",
+   "list": [
+    "Janbacet",
+    "Meldopra",
+    "Drotopra",
+    "Bexfravax",
+    "Torvastat",
+    "Tamrilin",
+    "Vexdopam",
+    "Melbiril",
+    "Styxazol",
+    "Bexramar"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Meldegra and start Bexfravax.",
+    "Pharmacy standard, 240 names": "I was told to stop Meldopra and start Bexfravax",
+    "Pharmacy contextual, 240 names": "I was told to stop Meldopra and start Bexfravax"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Meldegr and start Bex Frivex.",
+    "Pharmacy standard, 240 names": "I was told to stop Meldopra and start Bexfravax",
+    "Pharmacy contextual, 240 names": "I was told to stop Meldopra and start Bexfravax"
+   }
+  },
+  {
+   "said": "I think I took too much Nexamil last night",
+   "list": [
+    "Mexanil",
+    "Styxazol",
+    "Rubgatide",
+    "Vextostat",
+    "Pelradine",
+    "Nexamil",
+    "Drobastat",
+    "Halnolin"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Nexamil last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Nexamil last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Nexamil last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much nixtamal last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Nexanol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Nixanol last night"
+   }
+  },
+  {
+   "said": "I think I took too much Nexamil last night",
+   "list": [
+    "Mexanil",
+    "Venvadol",
+    "Dromoril",
+    "Bribalin",
+    "Styxaxin",
+    "Tamledine",
+    "Lorlitide"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Nexiumil last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Nexsamil last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Nexamil last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much nixtamal last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Nixamol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Nixamol last night"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Asvadol",
+    "Lormistat",
+    "Pritoxin",
+    "Drogazol",
+    "Fultomab",
+    "Gardotide"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Fenledine",
+    "Dromoril",
+    "Ambrelo",
+    "Fenbisone",
+    "Rubphivax",
+    "Calsuvex"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "Could you check whether my Rubtretrix is ready",
+   "list": [
+    "Corvexa",
+    "Rubdotrix",
+    "Melradol",
+    "Rubtretrix",
+    "Umbrello",
+    "Vexzicet",
+    "Tammodol",
+    "Pritomab"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Rubtretrix is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Rubtretrix is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Rubtretrix is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Rob Tro tricks is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Rubtretrix is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Rubtrex is ready"
+   }
+  },
+  {
+   "said": "Could you check whether my Zorvane is ready",
+   "list": [
+    "Ostrestat",
+    "Pulbanol",
+    "Styvitrix",
+    "Sorbane",
+    "Fentocet",
+    "Zelsuzol",
+    "Corlimab"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Zovirax is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Zorven is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Zorbane is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my zovine is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Zorven is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether Mizovine is ready"
+   }
+  },
+  {
+   "said": "My order had Meldopra but I asked for Tormosone",
+   "list": [
+    "Meldopra",
+    "Tormosone",
+    "Tambisone",
+    "Tammivax",
+    "Janphipra",
+    "Drotopra",
+    "Tamdosone",
+    "Tamphidol",
+    "Asbatrix",
+    "Venphiril"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Meldopra, but I asked for Tormosone.",
+    "Pharmacy standard, 240 names": "My order had Meldopra but I asked for Tormosone",
+    "Pharmacy contextual, 240 names": "My order had Meldopra but I asked for Tormosone"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had melded over, but I asked for a tour of the zone.",
+    "Pharmacy standard, 240 names": "My order had Meldopra but I asked for Tormazone",
+    "Pharmacy contextual, 240 names": "My order had Meldopra but I asked for Tormazone"
+   }
+  },
+  {
+   "said": "I was told to stop Fentovex and start Haldosone",
+   "list": [
+    "Fentovex",
+    "Quenmozol",
+    "Garricet",
+    "Hallesone",
+    "Vextostat",
+    "Fentrevex",
+    "Rubraxin",
+    "Venphiril",
+    "Haldosone",
+    "Glycoren"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Fentovex and start Haldosone.",
+    "Pharmacy standard, 240 names": "I was told to stop Fentovex and start Haldosone",
+    "Pharmacy contextual, 240 names": "I was told to stop Fentovex and start Haldosone"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Pentowex and start Haloderm.",
+    "Pharmacy standard, 240 names": "I was told to stop Pentox and start Haldosone",
+    "Pharmacy contextual, 240 names": "I was told to stop Pentox and start Haldosan"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Fendostat",
+    "Mirfrastat",
+    "Tamphizol",
+    "Gardotide",
+    "Dexrinol",
+    "Quengalin"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on Louisian?",
+    "Pharmacy standard, 240 names": "Are you open on Lumidetan",
+    "Pharmacy contextual, 240 names": "Are you open on Lewitren"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on Louisian?",
+    "Pharmacy standard, 240 names": "Are you all done with your trans",
+    "Pharmacy contextual, 240 names": "Are you open on Lewitren"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Halmiril",
+   "list": [
+    "Dromiril",
+    "Halgasone",
+    "Halmiril",
+    "Halphipra",
+    "Caltopam",
+    "Brigamar",
+    "Rubtredol",
+    "Prigatide"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Halmiril.",
+    "Pharmacy standard, 240 names": "The hospital sent me Frisfrisum for Halmiril",
+    "Pharmacy contextual, 240 names": "The hospital sent a Friskrizine for Halmiril"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for halmeril.",
+    "Pharmacy standard, 240 names": "The hospital sent me Frisfris for Halmiril",
+    "Pharmacy contextual, 240 names": "The hospital sent a Frisgrif to me for Halmiril"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Corvexa",
+   "list": [
+    "Ostotide",
+    "Melbiril",
+    "Orvexa",
+    "Styleril",
+    "Calbilin",
+    "Pelsupam",
+    "Pulsudol",
+    "Corvexa"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Corvexa.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Corvexa",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Corvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for coxas.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Corvexa",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Corvexa"
+   }
+  },
+  {
+   "said": "Could you check whether my Orvexa is ready",
+   "list": [
+    "Selzidol",
+    "Selrazol",
+    "Corvexa",
+    "Corvapam",
+    "Janrimar",
+    "Tamphidol",
+    "Dromiril",
+    "Orvexa"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Orvexa is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Orvexa is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Orvexa is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my orvexa is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Orvexa is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Orvexa is ready"
+   }
+  },
+  {
+   "said": "I think I took too much Mirrasone last night",
+   "list": [
+    "Styvitrix",
+    "Halmisone",
+    "Venphixin",
+    "Torrivax",
+    "Zellinol",
+    "Venphiril",
+    "Bexbitrix"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much mirasone last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Mirrasone last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Mirrasone last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much mirror one last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Mirrasone last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Mirrasone last night"
+   }
+  },
+  {
+   "said": "My order had Ambrelo but I asked for Deviral",
+   "list": [
+    "Oslinol",
+    "Zelzixin",
+    "Fendostat",
+    "Teviral",
+    "Deviral",
+    "Venphiril",
+    "Ambrelo",
+    "Tordodine",
+    "Umbrello",
+    "Hallesone"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Umbrello, but I asked for Deviral.",
+    "Pharmacy standard, 240 names": "My order had Ambrelo but I asked for Deviral",
+    "Pharmacy contextual, 240 names": "My order had Ambrelo but I asked for Deviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had umbrella, but I asked for devil.",
+    "Pharmacy standard, 240 names": "My order had Ambrelo but I asked for Deviril",
+    "Pharmacy contextual, 240 names": "My order had Ambrelo but I asked for Deviril"
+   }
+  },
+  {
+   "said": "My order had Sorbane but I asked for Teviral",
+   "list": [
+    "Pulvanol",
+    "Stygalin",
+    "Teviral",
+    "Halmiril",
+    "Pulfradine",
+    "Zorvane",
+    "Sorbane",
+    "Deviral",
+    "Vextostat",
+    "Venvamar"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Sorbane, but I asked for Teviral.",
+    "Pharmacy standard, 240 names": "My order had Sorbane but I asked for Teviral",
+    "Pharmacy contextual, 240 names": "My order had Sorbane but I asked for Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had sorbain, but I asked for taverel.",
+    "Pharmacy standard, 240 names": "My order had Sorban but I asked for Tiviril",
+    "Pharmacy contextual, 240 names": "My order had Sorbane but I asked for Teverol"
+   }
+  },
+  {
+   "said": "Does Zeltreril make people sleepy",
+   "list": [
+    "Bextolin",
+    "Seltreril",
+    "Tamvavex",
+    "Tamdosone",
+    "Garvavax",
+    "Quenbivex",
+    "Pelfratide"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Zeltoril make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Zeltril make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Zeltreil make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does zeltrol make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Zeltreril make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Zeltral make people sleepy"
+   }
+  },
+  {
+   "said": "Does Deviral make people sleepy",
+   "list": [
+    "Tamrilin",
+    "Nortrenol",
+    "Deviral",
+    "Primopam",
+    "Teviral",
+    "Venfravex",
+    "Fentocet",
+    "Tamdosone"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Deviral make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Devral make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Devral make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Devil make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Devral make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Devral make people sleepy"
+   }
+  },
+  {
+   "said": "I think I took too much Rubtopam last night",
+   "list": [
+    "Fennotrix",
+    "Osvitide",
+    "Stygalin",
+    "Norfrazol",
+    "Norvadol",
+    "Mexanil",
+    "Rubtopam",
+    "Caltopam"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much rubtopam last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Rubtopam last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Rubtopam last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much rugby from last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Rubtopam last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Rubtocom last night"
+   }
+  },
+  {
+   "said": "My order had Venrivax but I asked for Nortrenol",
+   "list": [
+    "Quenbinol",
+    "Fenbisone",
+    "Nortrenol",
+    "Rubtretrix",
+    "Tortrenol",
+    "Venrivax",
+    "Rubricet",
+    "Pririril",
+    "Fennotrix",
+    "Brivitrix"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Venrivax, but I asked for Nortrenol.",
+    "Pharmacy standard, 240 names": "My order had Venrivax but I asked for Nortrenol",
+    "Pharmacy contextual, 240 names": "My order had Venrivax but I asked for Nordrenol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had been revaxed, but I asked for notrinal.",
+    "Pharmacy standard, 240 names": "My order had Venrivax but I asked for Nordrenol",
+    "Pharmacy contextual, 240 names": "My order had Venrivax but I asked for Nordrenol"
+   }
+  },
+  {
+   "said": "I was told to stop Corvexa and start Orvexa",
+   "list": [
+    "Selrazol",
+    "Orvexa",
+    "Corvapam",
+    "Rubtredol",
+    "Corvexa",
+    "Fennotrix",
+    "Tordodine",
+    "Pelsupam",
+    "Torvivex",
+    "Vengazol"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Corvexa and start Orvexa.",
+    "Pharmacy standard, 240 names": "I was told to stop Corvexa and start Orvexa",
+    "Pharmacy contextual, 240 names": "I was told to stop Corvexa and start Ovexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Covexa and start Ovexa.",
+    "Pharmacy standard, 240 names": "I was told to stop Corvexa and start Ovexa",
+    "Pharmacy contextual, 240 names": "I was told to stop Corvexa and start Ovexa"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Dronoxin",
+    "Garfrapam",
+    "Bexvastat",
+    "Seltreril",
+    "Quengalin",
+    "Nexamil"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on, let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Pulbizol",
+    "Teviral",
+    "Janrimar",
+    "Corvidine",
+    "Rubgalin",
+    "Tamphidol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "Does Teviral make people sleepy",
+   "list": [
+    "Oslinol",
+    "Pulsuril",
+    "Teviral",
+    "Vexdopam",
+    "Vexvistat",
+    "Dronodine",
+    "Deviral",
+    "Garphipra"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does a viral make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Teviral make people sleepier",
+    "Pharmacy contextual, 240 names": "Does Piviral make Pulsuril pain"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does a viral mate people's leop.",
+    "Pharmacy standard, 240 names": "Does Pavirumet help me with my pain",
+    "Pharmacy contextual, 240 names": "Does Pivirumet Popsleapine"
+   }
+  },
+  {
+   "said": "My order had Pulvistat but I asked for Bexbitrix",
+   "list": [
+    "Bextrecet",
+    "Fenmopra",
+    "Brisumab",
+    "Bexrizol",
+    "Fenzitrix",
+    "Brilestat",
+    "Bexbitrix",
+    "Pulvistat",
+    "Garfrapam",
+    "Calphistat"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Pulvistat, but I asked for Bexbitrix.",
+    "Pharmacy standard, 240 names": "My order had Pulvistat but I asked for Bexbitrix",
+    "Pharmacy contextual, 240 names": "My order had Pulvistat but I asked for Bexbitrix"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had polystyptus, but I asked for Bexpatrix.",
+    "Pharmacy standard, 240 names": "My order had Pulvistat but I asked for Bexbitrix",
+    "Pharmacy contextual, 240 names": "My order had Pulvistat but I asked for Bexbitrix"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Rubdotrix",
+   "list": [
+    "Zeldovex",
+    "Halnolin",
+    "Rubdotrix",
+    "Pelzitide",
+    "Brigamab",
+    "Rubtretrix",
+    "Calbilin",
+    "Fendostat"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Rubtretrix.",
+    "Pharmacy standard, 240 names": "The hospital sent Pfristrix to me for Rubdotrix",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Rubtretrix"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Rottirix.",
+    "Pharmacy standard, 240 names": "The hospital sent Pfristrix to me for Rubdoprix",
+    "Pharmacy contextual, 240 names": "The hospital sent me Frscriftz for Rubtoprix"
+   }
+  },
+  {
+   "said": "Does Jantreril make people sleepy",
+   "list": [
+    "Bextreril",
+    "Alvadol",
+    "Quenvasone",
+    "Zellinol",
+    "Corvapam",
+    "Fulbipam",
+    "Vextostat"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does general make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Gentralamet help his sleep he",
+    "Pharmacy contextual, 240 names": "Does General make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does general make people sleepy?",
+    "Pharmacy standard, 240 names": "Does generalmate pickleslephine",
+    "Pharmacy contextual, 240 names": "Does Janprumate fix Polslephine"
+   }
+  },
+  {
+   "said": "Could you check whether my Rubricet is ready",
+   "list": [
+    "Styleril",
+    "Dexmilin",
+    "Brilestat",
+    "Garricet",
+    "Bexbitrix",
+    "Rubricet",
+    "Pulbaxin",
+    "Peltomar"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my rubber suit is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Rubraset is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Rubricet is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my rubber suit is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Rubraset is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Rubraset is ready"
+   }
+  },
+  {
+   "said": "Could you check whether my Primopam is ready",
+   "list": [
+    "Bexphilin",
+    "Tamlitide",
+    "Ossuvax",
+    "Cordopam",
+    "Peltrezol",
+    "Mirphinol",
+    "Primopam",
+    "Lorsumab"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Bexphilin is ready.",
+    "Pharmacy standard, 240 names": "Could you check whether my Brevopam is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Brevopam is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my brief form is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Brevopam is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Brevopam is ready"
+   }
+  },
+  {
+   "said": "I think I took too much Fulnodine last night",
+   "list": [
+    "Lorvizol",
+    "Zellemab",
+    "Venbasone",
+    "Fulnodine",
+    "Dronomab",
+    "Haldosone",
+    "Fentocet",
+    "Fuldolin"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Lorvizol last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Fulnatin last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Fulnodine last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much food in last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Fumodine last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Fulnatin last night"
+   }
+  },
+  {
+   "said": "I was told to stop Mexanil and start Sorbane",
+   "list": [
+    "Nexamil",
+    "Pelzitide",
+    "Quenbinol",
+    "Tamphizol",
+    "Pulbizol",
+    "Zorvane",
+    "Mexanil",
+    "Quenmozol",
+    "Tamphidol",
+    "Sorbane"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Nexamil and start Sorbane.",
+    "Pharmacy standard, 240 names": "I was told to stop Mexnilpham",
+    "Pharmacy contextual, 240 names": "I was told to stop Mexanil and start Sorbane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop making milk and start serving.",
+    "Pharmacy standard, 240 names": "I was told to stop Mextamil because I was sort of in",
+    "Pharmacy contextual, 240 names": "I was told to stop Mixnol because I have sore veins"
+   }
+  },
+  {
+   "said": "Could you check whether my Deviral is ready",
+   "list": [
+    "Teviral",
+    "Fentovex",
+    "Selphitrix",
+    "Fendostat",
+    "Drotopra",
+    "Zeltreril",
+    "Pulbanol"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Teviral is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Derviral is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Derviral is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my devil is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Dabril is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Dabril is ready"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mirtrezol",
+   "list": [
+    "Mirrasone",
+    "Torzitide",
+    "Stybilin",
+    "Bexbitrix",
+    "Zellinol",
+    "Pribipra",
+    "Mirtrenol"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital scent of prescriptions for Mirtrenol.",
+    "Pharmacy standard, 240 names": "The hospital sent me this prescription for Mirtrazol",
+    "Pharmacy contextual, 240 names": "The hospital sent me a prescription for Mirtrezol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for methadone.",
+    "Pharmacy standard, 240 names": "The hospital sent me a prescription for Mirtrezol",
+    "Pharmacy contextual, 240 names": "The hospital sent me a prescription for Mirtrezol"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Mirtrenol",
+    "Stymopra",
+    "Rubphivax",
+    "Janlestat",
+    "Dronomab",
+    "Drogazol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Lorsumab",
+    "Venphixin",
+    "Quenbinol",
+    "Asbatrix",
+    "Vexzicet",
+    "Styxazol"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Rubphivax",
+    "Lorsumab",
+    "Fendostat",
+    "Tortrenol",
+    "Melsustat",
+    "Gartresone"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there a particular shop?",
+    "Pharmacy standard, 240 names": "Is there a particular mirror that I should",
+    "Pharmacy contextual, 240 names": "Is there a part feele in your shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there a part near the shop?",
+    "Pharmacy standard, 240 names": "Is there a part specifically for the shop",
+    "Pharmacy contextual, 240 names": "Is there a part specifically for the shop"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Mirrasone",
+    "Bexfraril",
+    "Calphistat",
+    "Brilestat",
+    "Primotrix",
+    "Pulbaxin"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Janrapra",
+    "Mirphinol",
+    "Vexzicet",
+    "Melsustat",
+    "Halphipra",
+    "Tortrestat"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Zorvane",
+   "list": [
+    "Pelsutide",
+    "Calphistat",
+    "Pulvistat",
+    "Sorbane",
+    "Tamzitrix",
+    "Asbatrix",
+    "Tamrilin",
+    "Zorvane"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Zorvane.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Zorvane",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Zorvane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for zovirin.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Zovane",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Zovine"
+   }
+  },
+  {
+   "said": "I was told to stop Corvexa and start Zorvane",
+   "list": [
+    "Brivitrix",
+    "Styvitrix",
+    "Asbatrix",
+    "Orvexa",
+    "Halgasone",
+    "Mirbadol",
+    "Sorbane",
+    "Zorvane",
+    "Corvexa",
+    "Vexvisone"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Corvexa and start Zorvane.",
+    "Pharmacy standard, 240 names": "I was told to stop Corvexra and start Zorvane",
+    "Pharmacy contextual, 240 names": "I was told to stop Corvexa and start Zorvane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Corvexa and start Zorven.",
+    "Pharmacy standard, 240 names": "I was told to stop Corvexor and start Zorbine",
+    "Pharmacy contextual, 240 names": "I was told to stop Corvexra and start Zorbine"
+   }
+  },
+  {
+   "said": "I was told to stop Lycorin and start Teviral",
+   "list": [
+    "Teviral",
+    "Pelsupam",
+    "Venbasone",
+    "Asdoril",
+    "Lycorin",
+    "Stybilin",
+    "Glycoren",
+    "Mirphivax",
+    "Norbastat",
+    "Deviral"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to star Lycorin and star Teviral.",
+    "Pharmacy standard, 240 names": "I was told to start Lyecorin instead of Tiviral",
+    "Pharmacy contextual, 240 names": "I was told to stop Lycorin and start Pelsupam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to star Lee Corin and star T. V. I. R. L.",
+    "Pharmacy standard, 240 names": "I was told to start Lyecorin instead of Saviril",
+    "Pharmacy contextual, 240 names": "I was told to stop Leicorin and stop Taviril"
+   }
+  },
+  {
+   "said": "Does Vexfracet make people sleepy",
+   "list": [
+    "Rubtopam",
+    "Vexzicet",
+    "Fenzitrix",
+    "Glycoren",
+    "Bextolin",
+    "Melsustat",
+    "Tamlitide"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Vexzicet make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Vexfrisat make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Vexzricet make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Vicks fursuit make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Vexfrusat make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Vexfrifat make people sleepy"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Brilestat",
+   "list": [
+    "Calbipra",
+    "Tamvavex",
+    "Quenphicet",
+    "Melmovex",
+    "Fullestat",
+    "Selphitrix",
+    "Brilestat",
+    "Vexdopam"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital center prescription for Brillestat.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Brilestat",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Brilestat"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Briluxat.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Brilestat",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Brilstat"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Tamzitrix",
+    "Corvexa",
+    "Selrazol",
+    "Mirrasone",
+    "Corvapam",
+    "Vexfracet"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "Could you check whether my Zorvane is ready",
+   "list": [
+    "Bextrecet",
+    "Venphixin",
+    "Bribalin",
+    "Sorbane",
+    "Ossuvax",
+    "Briravex",
+    "Pelsupam"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether myzor vein is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether Myzorven is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether Mizorven is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my zorn vein is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether Mizovane is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether Mizovene is ready"
+   }
+  },
+  {
+   "said": "I think I took too much Zorvane last night",
+   "list": [
+    "Norfrazol",
+    "Rubtredol",
+    "Asvadol",
+    "Britrevax",
+    "Melsustat",
+    "Selzidol",
+    "Zorvane",
+    "Sorbane"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zorvane last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Zorvane last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Zorvane last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much zolpan last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Zorven last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Zorven last night"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Deviral",
+   "list": [
+    "Teviral",
+    "Drotopra",
+    "Zelsuzol",
+    "Ostotide",
+    "Rubdotrix",
+    "Vexzicet",
+    "Mirtrezol"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Teviral.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Deviral",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Deviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for derival.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Deviril",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Duviril"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Janlestat",
+    "Mirbadol",
+    "Calsuvex",
+    "Corvidine",
+    "Bexfraril",
+    "Janrapra"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Stymopra",
+    "Alvadol",
+    "Bexvastat",
+    "Rubphivax",
+    "Vengazol",
+    "Calbipra"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Pharmacy standard, 240 names": "Please send it to my home instead",
+    "Pharmacy contextual, 240 names": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Pulbaxin",
+    "Fentovex",
+    "Melsustat",
+    "Lormidine",
+    "Zelzixin",
+    "Zelsuzol"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "I was told to stop Lycorin and start Teviral",
+   "list": [
+    "Teviral",
+    "Deviral",
+    "Garphipra",
+    "Glycoren",
+    "Rubtretrix",
+    "Lycorin",
+    "Quenmozol",
+    "Quenxatrix",
+    "Norvadol",
+    "Fuldolin"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop liquorin and stop Teviral.",
+    "Pharmacy standard, 240 names": "I was told to stop Lycorin and start Teviral",
+    "Pharmacy contextual, 240 names": "I was told to stop Liquerin and stop Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop liquorin and stop tiboril.",
+    "Pharmacy standard, 240 names": "I was told to stop Lycerin and start Tiviril",
+    "Pharmacy contextual, 240 names": "I was told to stop Liquerin and stop Tiviril"
+   }
+  },
+  {
+   "said": "Does Ambrelo make people sleepy",
+   "list": [
+    "Peltomar",
+    "Umbrello",
+    "Ambrelo",
+    "Caltopam",
+    "Corvexa",
+    "Torvivex",
+    "Mirbadol",
+    "Calbipra"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Angrillo make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Angrilam make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Angrilam make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Angelo make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Angrilam make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Angrillo make people sleepy"
+   }
+  },
+  {
+   "said": "Could you check whether my Umbrello is ready",
+   "list": [
+    "Pelxanol",
+    "Fensuril",
+    "Tamledine",
+    "Tamrilin",
+    "Umbrello",
+    "Ambrelo",
+    "Pelbavax"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Umbrillo is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Umbrelo is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Umbrilol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Umbrelo is ready"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Umbrello",
+    "Vexdopam",
+    "Tamledine",
+    "Bexvastat",
+    "Corbizol",
+    "Melmovex"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Pharmacy standard, 240 names": "Is there parking near the shop",
+    "Pharmacy contextual, 240 names": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Rubraxin",
+   "list": [
+    "Prigatide",
+    "Mirsutide",
+    "Quenxatrix",
+    "Stygalin",
+    "Rubraxin",
+    "Bexrizol",
+    "Pulbaxin",
+    "Tortrestat"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Rubraxin.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Rubraxin",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Rubrixin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Roberson.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Rubricin",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Rubrixin"
+   }
+  },
+  {
+   "said": "I think I took too much Corvexa last night",
+   "list": [
+    "Vexdopam",
+    "Quenbivex",
+    "Deviral",
+    "Orvexa",
+    "Nortrenol",
+    "Corvexa",
+    "Torratide",
+    "Hallesone"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Corvexa last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Corvexar last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Corvexa last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much convexus last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Corvexor last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Corvexra last night"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Lormistat",
+    "Rubtredol",
+    "Halmiril",
+    "Bexfraril",
+    "Melsustat",
+    "Corvapam"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find the box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Pharmacy standard, 240 names": "Hold on let me find a box",
+    "Pharmacy contextual, 240 names": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "My order had Lormidine but I asked for Venphixin",
+   "list": [
+    "Calsuvex",
+    "Corvidine",
+    "Lormidine",
+    "Zorvane",
+    "Tormodol",
+    "Venrixin",
+    "Torvastat",
+    "Alxatrix",
+    "Venphixin",
+    "Tormosone"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Lormidine, but I asked for Venphixin.",
+    "Pharmacy standard, 240 names": "My order had Lormidine but I asked for Venphixin",
+    "Pharmacy contextual, 240 names": "My order had Lormidine but I asked for Venphixin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had lomadin, but I asked for venfixin.",
+    "Pharmacy standard, 240 names": "My order had Lormidine but I asked for Venfixin",
+    "Pharmacy contextual, 240 names": "My order had Lormidine but I asked for Venfixin"
+   }
+  },
+  {
+   "said": "Does Selzidol make people sleepy",
+   "list": [
+    "Brixadol",
+    "Briravex",
+    "Tordodine",
+    "Zellinol",
+    "Fentocet",
+    "Torvivex",
+    "Zorvane"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Zellinol make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Selsadol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Selsadol make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does cells it all make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Selzadol make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Selzadol make people sleepy"
+   }
+  },
+  {
+   "said": "Does Ambrelo make people sleepy",
+   "list": [
+    "Umbrello",
+    "Selgapam",
+    "Ambrelo",
+    "Bexrizol",
+    "Briravex",
+    "Zorvane",
+    "Tamvavex",
+    "Pelfratide"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Umbrello make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Ambrillo make people sleety",
+    "Pharmacy contextual, 240 names": "Does Ambrelo make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Ambrelo make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Ambrillo make people fleedy",
+    "Pharmacy contextual, 240 names": "Does Ambrelo make people fleshty"
+   }
+  },
+  {
+   "said": "Could you check whether my Corvexa is ready",
+   "list": [
+    "Pelbavax",
+    "Norbastat",
+    "Vexdopam",
+    "Fentocet",
+    "Orvexa",
+    "Briravex",
+    "Rubphivax"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Corvex is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Coravax is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Corvex is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Corvex is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Corvex is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Corvex is ready"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Fendostat",
+    "Briravex",
+    "Bexfraril",
+    "Deviral",
+    "Bexvastat",
+    "Tornotrix"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "My order had Tamledine but I asked for Selnocet",
+   "list": [
+    "Calsuvex",
+    "Tamledine",
+    "Selnocet",
+    "Melvivex",
+    "Jantreril",
+    "Quenxatrix",
+    "Fentocet",
+    "Zorvane",
+    "Tamrilin",
+    "Brilestat"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Tamladine, but I asked for Selnocet.",
+    "Pharmacy standard, 240 names": "My order had Tamledine but I asked for Selnocet",
+    "Pharmacy contextual, 240 names": "My order had Tamledine but I asked for Selnocet"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had tamladin, but I asked for selmasut.",
+    "Pharmacy standard, 240 names": "My order had Tamledine but I asked for Selnasat",
+    "Pharmacy contextual, 240 names": "My order had Tamledine but I asked for Selnesat"
+   }
+  },
+  {
+   "said": "Could you check whether my Rubdotrix is ready",
+   "list": [
+    "Rubxatide",
+    "Mexanil",
+    "Rubtretrix",
+    "Rubdotrix",
+    "Zelzixin",
+    "Glycoren",
+    "Melvivex",
+    "Venrivax"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Rubdotrix is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Rubdotrix is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Rubdotrix is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my rub dough twix is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Rubdortrix is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Rubdortrix is ready"
+   }
+  },
+  {
+   "said": "Does Almivex make people sleepy",
+   "list": [
+    "Primivax",
+    "Drogazol",
+    "Venrivax",
+    "Tammivax",
+    "Pelfratide",
+    "Almivex",
+    "Zelzixin",
+    "Melradol"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Zelzixin makes people sleepy.",
+    "Pharmacy standard, 240 names": "Does Almivex make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Almivex make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does my ex make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Elmivex make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Elmivex make people sleepy"
+   }
+  },
+  {
+   "said": "I think I took too much Orvexa last night",
+   "list": [
+    "Torgapam",
+    "Tamledine",
+    "Brisumab",
+    "Corbizol",
+    "Tamrilin",
+    "Orvexa",
+    "Corvexa",
+    "Pribipra"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I said, if I took too much Orvexa last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Orvexol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Orvexa last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much orexol last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Orvexol last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Orvexol last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Tamtrestat is ready",
+   "list": [
+    "Ventrezol",
+    "Rubgalin",
+    "Quenbinol",
+    "Tortrestat",
+    "Fenledine",
+    "Haldosone",
+    "Tamrilin"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Tamrisol is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Tambrastat is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Tamrestat is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my tamper stud is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Tamvrestat is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Tamvrestat is ready"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Brigamar",
+    "Ostotide",
+    "Selrazol",
+    "Vexfracet",
+    "Alfranol",
+    "Gartresone"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Pelradine",
+    "Norbastat",
+    "Mirphivax",
+    "Primopam",
+    "Fulbipam",
+    "Asgavex"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Pharmacy standard, 240 names": "Yes I would like that",
+    "Pharmacy contextual, 240 names": "Yes I would like that"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Teviral",
+   "list": [
+    "Primopam",
+    "Fulnodine",
+    "Pelxanol",
+    "Alsustat",
+    "Asletide",
+    "Deviral",
+    "Teviral",
+    "Zeldovex"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for teviral.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Teviral",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for teveril.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Tiviril",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Teveril"
+   }
+  },
+  {
+   "said": "I think I took too much Quenphicet last night",
+   "list": [
+    "Quenphicet",
+    "Corvapam",
+    "Bexrizol",
+    "Torvastat",
+    "Dronoxin",
+    "Lorfrapra",
+    "Mirphinol",
+    "Quenbivex"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Quenphicet last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Quenphicet last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Quenphicet last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Gwen to bed last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Quenphosat last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Grevphosat last night"
+   }
+  },
+  {
+   "said": "I was told to stop Vexvistat and start Garfrapam",
+   "list": [
+    "Fennotrix",
+    "Garfrapam",
+    "Fenzistat",
+    "Zelsuzol",
+    "Selrazol",
+    "Vexvistat",
+    "Ostotide",
+    "Corvapam",
+    "Asbatrix",
+    "Rubtretrix"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Vexvistat and start Garfrapam.",
+    "Pharmacy standard, 240 names": "I was told to stop Vexvistat and start Garfrapam",
+    "Pharmacy contextual, 240 names": "I was told to stop Vexvistat and start Garfrapam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop vex with that and start gurrapam.",
+    "Pharmacy standard, 240 names": "I was told to stop Vexvistat and start Garfrapam",
+    "Pharmacy contextual, 240 names": "I was told to stop Vexvistat and start Gurfrapam"
+   }
+  },
+  {
+   "said": "Does Fendostat make people sleepy",
+   "list": [
+    "Drotopra",
+    "Torvastat",
+    "Rubraxin",
+    "Drominol",
+    "Fengastat",
+    "Rublexin",
+    "Fendostat",
+    "Pelzitide"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Fendostat make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Fendostat make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Fendostat make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Fendo start make people sleepy?",
+    "Pharmacy standard, 240 names": "Does Fendostat make people sleepy",
+    "Pharmacy contextual, 240 names": "Does Fendostat make people sleepy"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Vexfracet",
+    "Mirsutide",
+    "Rubgatide",
+    "Nordopra",
+    "Stymopra",
+    "Jantreril"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Pharmacy standard, 240 names": "Are you open on the weekend",
+    "Pharmacy contextual, 240 names": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "I think I took too much Deviral last night",
+   "list": [
+    "Deviral",
+    "Dexsudine",
+    "Teviral",
+    "Bexfraril",
+    "Gartresone",
+    "Styvitrix",
+    "Bexvastat",
+    "Fullestat"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Deviral last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Deviral last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Deviral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much devil last night.",
+    "Pharmacy standard, 240 names": "I think I took too much Dreviril last night",
+    "Pharmacy contextual, 240 names": "I think I took too much Drevil last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Mirtrenol is ready",
+   "list": [
+    "Mirtrezol",
+    "Almivex",
+    "Venfravex",
+    "Mirtrenol",
+    "Mirrasone",
+    "Primivax",
+    "Tormodol",
+    "Haldosone"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Mirtrenol is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Mirtrenol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Mirtrenol is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my mertrinal is ready?",
+    "Pharmacy standard, 240 names": "Could you check whether my Mirtrenol is ready",
+    "Pharmacy contextual, 240 names": "Could you check whether my Mirtrenol is ready"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Tamtrestat",
+   "list": [
+    "Tortrestat",
+    "Mirtrezol",
+    "Fenmopra",
+    "Seltreril",
+    "Fenzistat",
+    "Norfrazol",
+    "Calphistat"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for tamtrastat.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Tamdrestat",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Tamtrastat"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for tamtrasted.",
+    "Pharmacy standard, 240 names": "The hospital sent a prescription for Tamdrestat",
+    "Pharmacy contextual, 240 names": "The hospital sent a prescription for Tamdistat"
+   }
+  }
+ ]
+}

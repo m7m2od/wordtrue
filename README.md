@@ -1,13 +1,22 @@
 # Wordtrue
 
+[![Tests](https://github.com/m7m2od/wordtrue/actions/workflows/test.yml/badge.svg)](https://github.com/m7m2od/wordtrue/actions/workflows/test.yml)
+
 Turn an open speech model into your own voice API: collect calls, benchmark, train, deploy, repeat.
+It runs on your own computer, and your audio stays there unless you add an outside service.
+
+![Benchmark screen: three models compared, with the range of each change](wordtrue/static/shots/benchmark.jpg)
+
 It was called Rawi before; old data and old keys still work.
 Wordtrue is an original project. It was inspired by the workflow and published research of [Blynt](https://blynt.ai), and is not connected to them.
 
 ## Start
 
-1. Get the two open models (1.6 GB and 9 MB):
+You need [uv](https://docs.astral.sh/uv/). Training and the numbers below were tested on a Mac with Apple silicon.
 
+1. Get the code and the two open models (1.6 GB and 9 MB):
+
+       git clone https://github.com/m7m2od/wordtrue && cd wordtrue
        uv sync
        uv run hf download Qwen/Qwen3-ASR-0.6B-hf --local-dir models/base
        uv run hf download pipecat-ai/smart-turn-v3 smart-turn-v3.2-cpu.onnx --local-dir models/turn
@@ -57,19 +66,37 @@ Backup: `uv run python -m wordtrue.backup save wordtrue-backup.zip`. To restore,
 - Clips are at most 60 seconds, and one upload is at most 25 MB.
 - The demo uses the voices in macOS. Read Apple's terms before you use that audio, or a model trained on it, in a product.
 
-## What we measured
+## Benchmark
 
-160 test calls with other voices and sentences than training, and some names never used in training. All models got the same term list.
+Each run has 480 training calls and 160 test calls. The test calls use other voices and sentences than training, and some names never used in training.
+All models got the same term list. Lower is better. The two runs have different test sentences.
 
 | Model | Words wrong | Listed terms wrong | Clips with an invented term |
 |---|---|---|---|
+| **Run 1**, 25 December 2026 | | | |
 | Qwen3-ASR 0.6B | 9.1% | 23.2% | 15.6% |
-| Standard training | 9.8% | 24.8% | 5.0% |
-| Contextual training | 8.0% | 19.2% | 4.4% |
+| Standard training | 9.8% | 24.8% | 5.0% * |
+| Contextual training | 8.0% | 19.2% | 4.4% * |
+| **Run 2**, 28 December 2026 | | | |
+| Qwen3-ASR 0.6B | 8.5% | 21.3% | 11.2% |
+| Standard training | 9.7% | 43.5% * | 3.1% * |
+| Contextual training | 6.4% * | 23.1% | 6.9% |
 
-Only the drop in invented terms, for both trained models, is larger than chance (paired bootstrap, 95%).
-The two trained models were not tested against each other. The speech is computer-made, so expect other numbers on real calls.
-A first round with 28 training names made listed terms worse (17.9% to 38.5%): use a long, varied term list.
+\* The change from Qwen3-ASR is larger than chance (paired bootstrap, 95%).
+
+What this shows:
+
+- Both ways of training gave fewer invented terms in both runs. For contextual training, the drop in run 2 can still be chance.
+- Standard training made listed terms much worse in run 2. Contextual training did not.
+- Results change from run to run. The two trained models were not tested against each other.
+- The speech is computer-made and the test is small, so expect other numbers on real calls.
+- An earlier round with only 28 training names made listed terms worse (17.9% to 38.5%): use a long, varied term list.
+
+Every test sentence, term list and model answer is in [`benchmarks/results`](benchmarks/results). To run it yourself (macOS, about 7 minutes on an M5 Max):
+
+    uv run python benchmarks/run.py my-results.json
+
+Small differences are normal. The scores are defined in [`wordtrue/metrics.py`](wordtrue/metrics.py): "listed terms wrong" is B-WER from [Le et al. 2021](https://arxiv.org/abs/2104.02194), with one change that the file explains.
 
 ## Many calls at once
 
@@ -104,4 +131,10 @@ You get `session.ready`, `turn.started`, `turn.partial`, `turn.final` and `error
 
 ## Open parts used
 
-Qwen3-ASR 0.6B (Apache 2.0), Smart Turn v3.2 (BSD-2), Transformers, PEFT, PyTorch, FastAPI. The papers are on the "How it works" page.
+Qwen3-ASR 0.6B (Apache 2.0), Smart Turn v3.2 (BSD-2), Transformers, PEFT, PyTorch, FastAPI, and the fonts Hanken Grotesk and Readex Pro (OFL 1.1). The papers are on the "How it works" page.
+
+## Help and licence
+
+Bug reports and pull requests are welcome. Run `uv run pytest` first. For a change to training or scoring, add a results file from `benchmarks/run.py`.
+
+[Apache 2.0](LICENSE). The two models are separate downloads with their own licences.

@@ -1,6 +1,9 @@
 [project]
 name = "wordtrue"
 version = "0.1.0"
+description = "Turn an open speech model into your own voice API"
+readme = "README.md"
+license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
     "accelerate>=1.16.0",

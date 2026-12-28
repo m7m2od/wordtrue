@@ -1,0 +1,4138 @@
+{
+ "setup": {
+  "system": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "runs": [
+  {
+   "model_id": "base",
+   "model": "Qwen3-ASR 0.6B",
+   "with_context": 1,
+   "wer": 0.0847457627118644,
+   "b_wer": 0.21296296296296297,
+   "u_wer": 0.07182835820895522,
+   "invented_rate": 0.1125,
+   "intact": 0.625,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 53.022145270180566
+  },
+  {
+   "model_id": "base",
+   "model": "Qwen3-ASR 0.6B",
+   "with_context": 0,
+   "wer": 0.17796610169491525,
+   "b_wer": 0.9722222222222222,
+   "u_wer": 0.09794776119402986,
+   "invented_rate": null,
+   "intact": 0.25,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 61.38737744542576
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "model": "Contextual training",
+   "with_context": 1,
+   "wer": 0.06440677966101695,
+   "b_wer": 0.23148148148148148,
+   "u_wer": 0.04757462686567164,
+   "invented_rate": 0.06875,
+   "intact": 0.64375,
+   "dumps": 1,
+   "clips": 160,
+   "speed": 46.16512376203075
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "model": "Contextual training",
+   "with_context": 0,
+   "wer": 0.12627118644067797,
+   "b_wer": 0.7407407407407407,
+   "u_wer": 0.06436567164179105,
+   "invented_rate": null,
+   "intact": 0.38125,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 51.86108731937464
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "model": "Standard training",
+   "with_context": 1,
+   "wer": 0.09661016949152543,
+   "b_wer": 0.4351851851851852,
+   "u_wer": 0.0625,
+   "invented_rate": 0.03125,
+   "intact": 0.53125,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 46.284350310982916
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "model": "Standard training",
+   "with_context": 0,
+   "wer": 0.12203389830508475,
+   "b_wer": 0.6851851851851852,
+   "u_wer": 0.06529850746268656,
+   "invented_rate": null,
+   "intact": 0.38125,
+   "dumps": 0,
+   "clips": 160,
+   "speed": 52.10087163426833
+  }
+ ],
+ "versus": [
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 1,
+   "metric": "wer",
+   "low": -0.03906899418121364,
+   "high": -0.0033528918692372206,
+   "significant": true
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 1,
+   "metric": "b_wer",
+   "low": -0.05405405405405403,
+   "high": 0.09375,
+   "significant": false
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 1,
+   "metric": "invented_rate",
+   "low": -0.09375,
+   "high": 0.0,
+   "significant": false
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 1,
+   "metric": "intact",
+   "low": -0.03750000000000009,
+   "high": 0.08124999999999993,
+   "significant": false
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 0,
+   "metric": "wer",
+   "low": -0.07385398981324277,
+   "high": -0.03206751054852319,
+   "significant": true
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 0,
+   "metric": "b_wer",
+   "low": -0.3162393162393162,
+   "high": -0.1523809523809524,
+   "significant": true
+  },
+  {
+   "model_id": "model_302feb9df721",
+   "with_context": 0,
+   "metric": "intact",
+   "low": 0.08124999999999999,
+   "high": 0.1875,
+   "significant": true
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 1,
+   "metric": "wer",
+   "low": -0.006866952789699565,
+   "high": 0.030201342281879193,
+   "significant": false
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 1,
+   "metric": "b_wer",
+   "low": 0.1217391304347826,
+   "high": 0.3185840707964601,
+   "significant": true
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 1,
+   "metric": "invented_rate",
+   "low": -0.13125,
+   "high": -0.0375,
+   "significant": true
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 1,
+   "metric": "intact",
+   "low": -0.16249999999999998,
+   "high": -0.025000000000000022,
+   "significant": true
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 0,
+   "metric": "wer",
+   "low": -0.07679033649698015,
+   "high": -0.036758563074352546,
+   "significant": true
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 0,
+   "metric": "b_wer",
+   "low": -0.36842105263157887,
+   "high": -0.20952380952380945,
+   "significant": true
+  },
+  {
+   "model_id": "model_ba0b7f5b15f2",
+   "with_context": 0,
+   "metric": "intact",
+   "low": 0.08124999999999999,
+   "high": 0.18749999999999997,
+   "significant": true
+  }
+ ],
+ "clips": 160,
+ "outputs": [
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Nortrenol",
+    "Dronomab",
+    "Pelxanol",
+    "Bribamar",
+    "Calsuvex",
+    "Tamledine"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Pelzitide",
+    "Quenxanol",
+    "Fennotrix",
+    "Tamrilin",
+    "Nexamil",
+    "Corvidine"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "My order had Lycorin but I asked for Ambrelo",
+   "list": [
+    "Ambrelo",
+    "Fentocet",
+    "Umbrello",
+    "Lycorin",
+    "Tortrestat",
+    "Glycoren",
+    "Lorsumab",
+    "Vexzicet",
+    "Pribipra",
+    "Janphipra"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had licorin, but I asked for Ambrelo.",
+    "Contextual training": "My order had Lycorin but I asked for Ambrelo",
+    "Standard training": "My order had Lycorin but I asked for Ambrelo"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had liquor in, but I asked for ambrello.",
+    "Contextual training": "My order had Lycurin but I asked for Ambrello",
+    "Standard training": "My order had Lickorin but I asked for Ambrelo"
+   }
+  },
+  {
+   "said": "Could you check whether my Mirsutide is ready",
+   "list": [
+    "Torzitide",
+    "Pelsutide",
+    "Mirsutide",
+    "Lorsumab",
+    "Torvivex",
+    "Dronoxin",
+    "Tamvavex",
+    "Asdoril"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Mirsutide is ready?",
+    "Contextual training": "Could you check whether my Mirzutide is ready",
+    "Standard training": "Could you check whether my Mirsuvitide is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my mercuriteite is ready?",
+    "Contextual training": "Could you check whether my Mirzutite is ready",
+    "Standard training": "Could you check whether my Mirsuvatide is ready"
+   }
+  },
+  {
+   "said": "Could you check whether my Lormidine is ready",
+   "list": [
+    "Teviral",
+    "Pririril",
+    "Corvidine",
+    "Drobastat",
+    "Lormidine",
+    "Fenledine",
+    "Primotrix",
+    "Venbasone"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Lormidine is ready?",
+    "Contextual training": "Could you check whether my Lormidine is ready",
+    "Standard training": "Could you check whether my Lormidine is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my lauramide is ready?",
+    "Contextual training": "Could you check whether my Lomodine is ready",
+    "Standard training": "Could you check whether my Lormodine is ready"
+   }
+  },
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Hallesone",
+    "Fenzitrix",
+    "Lormistat",
+    "Rubtretrix",
+    "Jantreril",
+    "Lortoxin"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "I think I took too much Nexamil last night",
+   "list": [
+    "Mexanil",
+    "Fenledine",
+    "Styleril",
+    "Pelfratide",
+    "Fendostat",
+    "Asdoril",
+    "Asbatrix",
+    "Nexamil"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Nexamil last night.",
+    "Contextual training": "I think I took too much Nexamil last night",
+    "Standard training": "I think I took too much Nexamil last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Nexium last night.",
+    "Contextual training": "I think I took too much Nexmil last night",
+    "Standard training": "I think I took too much Nexmil last night"
+   }
+  },
+  {
+   "said": "I think I took too much Deviral last night",
+   "list": [
+    "Venvadol",
+    "Bexphilin",
+    "Dronoxin",
+    "Drogazol",
+    "Mirsutide",
+    "Mirphivax",
+    "Teviral"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Droviral last night.",
+    "Contextual training": "I think I took too much Dviril last night",
+    "Standard training": "I think I took too much Dviral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much devil last night.",
+    "Contextual training": "I think I took too much Deviril last night",
+    "Standard training": "I think I took too much Deviril last night"
+   }
+  },
+  {
+   "said": "My order had Quenxanol but I asked for Pelsutide",
+   "list": [
+    "Halmisone",
+    "Pelzitide",
+    "Pelsutide",
+    "Quenbivex",
+    "Haldosone",
+    "Quenbinol",
+    "Stylinol",
+    "Torzitide",
+    "Quenxanol",
+    "Tamdosone"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had quenxanol, but I asked for pelzitide.",
+    "Contextual training": "My order had Quenxanol but I asked for Pelsutide",
+    "Standard training": "My order had Quinxanol but I asked for Pelsutide"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had quinces and ale, but I asked for pilseutide.",
+    "Contextual training": "My order had Quinxanol but I asked for Pelsutide",
+    "Standard training": "My order had Quinxanol but I asked for Pelsutide"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Vexvistat",
+    "Asgavex",
+    "Tammodol",
+    "Gardotide",
+    "Rubricet",
+    "Bexfravax"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "I think I took too much Corvexa last night",
+   "list": [
+    "Venfravex",
+    "Janfrastat",
+    "Rubtretrix",
+    "Styxazol",
+    "Stylinol",
+    "Corvexa",
+    "Dromiril",
+    "Orvexa"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Corvexa last night.",
+    "Contextual training": "I think I took too much Corvexa last night",
+    "Standard training": "I think I took too much Corvexar last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much coxix last night.",
+    "Contextual training": "I think I took too much Covexar last night",
+    "Standard training": "I think I took too much Corvexat last night"
+   }
+  },
+  {
+   "said": "Does Cordopam make people sleepy",
+   "list": [
+    "Tamdosone",
+    "Melvivex",
+    "Venvadol",
+    "Ossuvax",
+    "Halmiril",
+    "Garphipra",
+    "Cordopam",
+    "Corvapam"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Just Cordopam make people sleepy.",
+    "Contextual training": "Does Cordopam make people sleepy",
+    "Standard training": "Just Cordopam make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Just call up and make people sleepy.",
+    "Contextual training": "Just call Dapamet people sleepy",
+    "Standard training": "Just call Dapamate people sleepy"
+   }
+  },
+  {
+   "said": "I think I took too much Venrivax last night",
+   "list": [
+    "Briravex",
+    "Lortoxin",
+    "Rubxatide",
+    "Pelfratide",
+    "Fennotrix",
+    "Venrivax",
+    "Torvastat",
+    "Nordopra"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Venrivax last night.",
+    "Contextual training": "I think I took too much Venrivax last night",
+    "Standard training": "I think I took too much Venrivax last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much venovax last night.",
+    "Contextual training": "I think I took too much Venrivax last night",
+    "Standard training": "I think I took too much Venrivax last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Tortrestat is ready",
+   "list": [
+    "Tortrestat",
+    "Styvitrix",
+    "Deviral",
+    "Stygalin",
+    "Ostrestat",
+    "Pelsutide",
+    "Janrimar"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Tortrestat is ready?",
+    "Contextual training": "Could you check whether my Tortrestat is ready",
+    "Standard training": "Could you check whether my Tortrestat is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my tortoise bed is ready?",
+    "Contextual training": "Could you check whether my Torrestat is ready",
+    "Standard training": "Could you check whether my Torrestat is ready"
+   }
+  },
+  {
+   "said": "Does Lorfrapra make people sleepy",
+   "list": [
+    "Vengazol",
+    "Rubricet",
+    "Pulsuril",
+    "Nordopra",
+    "Venvamar",
+    "Bexrizol",
+    "Corvapam"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Lofrapam make people sleepy?",
+    "Contextual training": "Does Lofrapram make people sleepy",
+    "Standard training": "Does Lofrapra make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does loftrap make people sleepy?",
+    "Contextual training": "Does Lofrapra make people sleepy",
+    "Standard training": "Does Lofrapra make people sleepy"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Zorvane",
+   "list": [
+    "Zorvane",
+    "Sorbane",
+    "Pulbaxin",
+    "Dromiril",
+    "Zellemab",
+    "Pritomab",
+    "Caltopam",
+    "Pelbivex"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Zorvane.",
+    "Contextual training": "The hospital sent a prescription for Zorvane",
+    "Standard training": "The hospital sent a prescription for Zorvane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for zovirin.",
+    "Contextual training": "The hospital sent a prescription for Zovine",
+    "Standard training": "The hospital sent a prescription for Zorvan"
+   }
+  },
+  {
+   "said": "I think I took too much Nexamil last night",
+   "list": [
+    "Quenphicet",
+    "Styxazol",
+    "Mexanil",
+    "Lorlitide",
+    "Nexamil",
+    "Tamzitrix",
+    "Venrixin",
+    "Janrapra"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Nexamil last night.",
+    "Contextual training": "I think I took too much Nexamil last night",
+    "Standard training": "I think I took too much Nexamil last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much next meal last night.",
+    "Contextual training": "I think I took too much Nexmil last night",
+    "Standard training": "I think I took too much Nexsmil last night"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Orvexa",
+    "Halnolin",
+    "Stybilin",
+    "Primopam",
+    "Fulbipam",
+    "Styxaxin"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "Does Teviral make people sleepy",
+   "list": [
+    "Fendostat",
+    "Tammodol",
+    "Janvadol",
+    "Osvamab",
+    "Teviral",
+    "Quenxanol",
+    "Deviral",
+    "Calbipra"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Deviral make people sleepy?",
+    "Contextual training": "Does Deviral make people sleepy",
+    "Standard training": "Does Deviral make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does devilry make people sleepy?",
+    "Contextual training": "Does Deviril make people sleepy",
+    "Standard training": "Does Dervril make people sleepy"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Bexphilin",
+    "Vexdopam",
+    "Tamdosone",
+    "Mirbadol",
+    "Dexmilin",
+    "Fenmopra"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mirtrezol",
+   "list": [
+    "Stylinol",
+    "Peltrezol",
+    "Tamtrestat",
+    "Zorvane",
+    "Zeltreril",
+    "Mirtrezol",
+    "Mirtrenol"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "It's a hospital center for respiratory disorders. Result.",
+    "Contextual training": "The hospital sent Peltrezol for distribution for Mirtrenol",
+    "Standard training": "It's a hospital center for this group of formurthra sol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for a third result.",
+    "Contextual training": "The hospital sent Pfrispam for its Grifamur that resolved",
+    "Standard training": "The hospital sent me for a prescription for Mirthrezol"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Teviral",
+   "list": [
+    "Rubricet",
+    "Tortrestat",
+    "Pelfratide",
+    "Teviral",
+    "Tamdosone",
+    "Deviral",
+    "Alsustat",
+    "Fenmopra"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for a viral.",
+    "Contextual training": "The hospital sent Pfrastat for Taviral",
+    "Standard training": "The hospital sent me this prescription for Tamviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for a viral.",
+    "Contextual training": "The hospital sent Pfrisgrip to Fortevirap",
+    "Standard training": "The hospital sent me this prescription for Tamviril"
+   }
+  },
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Selphitrix",
+    "Asgavex",
+    "Glycoren",
+    "Calsuvex",
+    "Pulbanol",
+    "Peltomar"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "My order had Orvexa but I asked for Sorbane",
+   "list": [
+    "Rubtopam",
+    "Sorbane",
+    "Zorvane",
+    "Torgapam",
+    "Corvexa",
+    "Orvexa",
+    "Drotopra",
+    "Nortrenol",
+    "Halmisone",
+    "Zellemab"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had of Vexabov. I asked for Sorbane.",
+    "Contextual training": "My order had Ovexabap I asked for Sorbane",
+    "Standard training": "My order had Ovexabiv I asked for Sorbene"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had of X, but I asked for Solvayne.",
+    "Contextual training": "My order had Ovexabivir asked for Solvine",
+    "Standard training": "My order had Ovexabiv I asked for Solbain"
+   }
+  },
+  {
+   "said": "My order had Umbrello but I asked for Ambrelo",
+   "list": [
+    "Drominol",
+    "Drophicet",
+    "Pelbavax",
+    "Tornotrix",
+    "Rubtredol",
+    "Torvastat",
+    "Halmiril",
+    "Asbatrix"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had umbrello, but I asked for umbrello.",
+    "Contextual training": "My order had Umbrelo but I asked for Umbrelo",
+    "Standard training": "My order had Umbrelo but I asked for Umbrelo"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had umbrella, but I asked for umbrella.",
+    "Contextual training": "My order had Umbrelo but I asked for Ambrelo",
+    "Standard training": "My order had Umbrelo but I asked for Umbrelo"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Quenbivex",
+    "Rubxatide",
+    "Rublexin",
+    "Garricet",
+    "Asgavex",
+    "Bextolin"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   }
+  },
+  {
+   "said": "I was told to stop Corvexa and start Mexanil",
+   "list": [
+    "Prigatide",
+    "Rubphivax",
+    "Bexfravax",
+    "Corvexa",
+    "Norbastat",
+    "Selrazol",
+    "Zellemab",
+    "Orvexa",
+    "Mexanil",
+    "Nexamil"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Corvexa and start Mexanil.",
+    "Contextual training": "I was told to stop Corvexa and start Mexamil",
+    "Standard training": "I was told to stop Corvexa and start Mexnil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Covacea and start Mexanel.",
+    "Contextual training": "I was told to stop Corvexa and start Mexenil",
+    "Standard training": "I was told to stop Corvexa and start Mexnil"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Pelfratide",
+    "Dexsudine",
+    "Cordopam",
+    "Bexfraril",
+    "Fennotrix",
+    "Halmisone"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Venfravex",
+    "Tamdosone",
+    "Osvidine",
+    "Briravex",
+    "Alvadol",
+    "Bribamar"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Does Pulsuril make people sleepy",
+   "list": [
+    "Dronomab",
+    "Dromoril",
+    "Tamdosone",
+    "Styvitrix",
+    "Calphistat",
+    "Pulsudol",
+    "Tamzitrix"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Just closer relate people's sleep.",
+    "Contextual training": "Does Quzramit keep people sleepy",
+    "Standard training": "Does Quzuramate fix Oslip"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Just close the roommate. People sleep.",
+    "Contextual training": "Does Quzuramate fit for Slevip",
+    "Standard training": "Does Quzuramate people's lead"
+   }
+  },
+  {
+   "said": "My order had Corvexa but I asked for Nexamil",
+   "list": [
+    "Venbasone",
+    "Orvexa",
+    "Drotopra",
+    "Cordopam",
+    "Halmisone",
+    "Mexanil",
+    "Teviral",
+    "Pribidol"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had corvexa, but I asked for mexanol.",
+    "Contextual training": "My order had Corvexa but I asked for Nexenol",
+    "Standard training": "My order had Corvexar but I asked for Nexanol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had corvaxer, but I asked for nexinol.",
+    "Contextual training": "My order had Corvexar but I asked for Nexenol",
+    "Standard training": "My order had Corvexar but I asked for Nexanol"
+   }
+  },
+  {
+   "said": "Does Zorvane make people sleepy",
+   "list": [
+    "Briravex",
+    "Asletide",
+    "Zorvane",
+    "Tortrestat",
+    "Mirbadol",
+    "Venfravex",
+    "Sorbane",
+    "Halgasone"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Zorvane make people sleepy?",
+    "Contextual training": "Does Zorvane make people sleepy",
+    "Standard training": "Does Zorvan make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Zovin make people sleepy?",
+    "Contextual training": "Does Zovave make people sleepy",
+    "Standard training": "Does Zovave make people sleepy"
+   }
+  },
+  {
+   "said": "Could you check whether my Ambrelo is ready",
+   "list": [
+    "Janbacet",
+    "Rubphivax",
+    "Torzitide",
+    "Pulfradine",
+    "Umbrello",
+    "Tamzitrix",
+    "Vexvisone"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Contextual training": "Could you check whether my Umbrello is ready",
+    "Standard training": "Could you check whether my Ambbrilo is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Contextual training": "Could you check whether my Ambrilo is ready",
+    "Standard training": "Could you check whether my Ambrillo is ready"
+   }
+  },
+  {
+   "said": "Does Orvexa make people sleepy",
+   "list": [
+    "Corvexa",
+    "Orvexa",
+    "Rubphivax",
+    "Primivax",
+    "Venfravex",
+    "Nortrenol",
+    "Peltrezol",
+    "Tamledine"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Orvexa make people sleepy?",
+    "Contextual training": "Does Orvexa make people sleepy",
+    "Standard training": "Does Ovexam make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does ovexa make people sleepy?",
+    "Contextual training": "Does Ovexam make people sleepy",
+    "Standard training": "Does Ovexam make people sleepy"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mexanil",
+   "list": [
+    "Nordopra",
+    "Mexanil",
+    "Vexvistat",
+    "Nexamil",
+    "Peltotide",
+    "Mirfrastat",
+    "Pelradine"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Mexanol.",
+    "Contextual training": "The hospital sent a prescription for Mexanol",
+    "Standard training": "The hospital sent a prescription for Mexanol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for mechano.",
+    "Contextual training": "The hospital sent a prescription for Mexanol",
+    "Standard training": "The hospital sent a prescription for Mexanol"
+   }
+  },
+  {
+   "said": "Could you check whether my Tortrestat is ready",
+   "list": [
+    "Norbastat",
+    "Pribidol",
+    "Primivax",
+    "Ostrestat",
+    "Norvadol",
+    "Fenzitrix",
+    "Tortrestat",
+    "Pulvanol"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Tortrestat is ready?",
+    "Contextual training": "Could you check whether my Tortrestat is ready",
+    "Standard training": "Could you check whether my Torrestat is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my tortoise egg is ready?",
+    "Contextual training": "Could you check whether my Torfrustat is ready",
+    "Standard training": "Could you check whether my Torrestat is ready"
+   }
+  },
+  {
+   "said": "Does Alvadol make people sleepy",
+   "list": [
+    "Tordodine",
+    "Pelfratide",
+    "Glycoren",
+    "Melradol",
+    "Alvadol",
+    "Primivax",
+    "Bexfravax",
+    "Asvadol"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Alvadol make people sleepy?",
+    "Contextual training": "Does Alvadol make people sleepy",
+    "Standard training": "Does Alvadol make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Alvaro make people sleepy?",
+    "Contextual training": "Does Alvadol make people sleepy",
+    "Standard training": "Does Alvadol make people sleepy"
+   }
+  },
+  {
+   "said": "My order had Deviral but I asked for Teviral",
+   "list": [
+    "Vengazol",
+    "Jantreril",
+    "Janfrastat",
+    "Pelbivex",
+    "Teviral",
+    "Venphiril",
+    "Styxaxin",
+    "Quenvasone",
+    "Deviral"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Deviral, but I asked for Teviral.",
+    "Contextual training": "My order had Deviral but I asked for Teviral",
+    "Standard training": "My order had Devvral but I asked for Tevvral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had devil, but I asked for devil.",
+    "Contextual training": "My order had Devril but I asked for Teveril",
+    "Standard training": "My order had Teveril but I asked for Teveril"
+   }
+  },
+  {
+   "said": "Could you check whether my Umbrello is ready",
+   "list": [
+    "Selphitrix",
+    "Rubdotrix",
+    "Melsustat",
+    "Umbrello",
+    "Brigamar",
+    "Melradol",
+    "Ambrelo",
+    "Calphistat"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Contextual training": "Could you check whether my Umbrello is ready",
+    "Standard training": "Could you check whether my umbrella is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Contextual training": "Could you check whether my umbrella is ready",
+    "Standard training": "Could you check whether my umbrella is ready"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Dromoril",
+   "list": [
+    "Orvexa",
+    "Dromoril",
+    "Umbrello",
+    "Dromiril",
+    "Fenledine",
+    "Fulnodine",
+    "Nordopra",
+    "Tamlitide"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Dromoril.",
+    "Contextual training": "The hospital sent a prescription for Dromoril",
+    "Standard training": "The hospital sent a prescription for Dromiril"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for dremoril.",
+    "Contextual training": "The hospital sent a prescription for Dromoril",
+    "Standard training": "The hospital sent a prescription for Dromoril"
+   }
+  },
+  {
+   "said": "I was told to stop Janphipra and start Cordopam",
+   "list": [
+    "Norbastat",
+    "Meldopra",
+    "Norfrazol",
+    "Pritomab",
+    "Garphipra",
+    "Corvapam",
+    "Melradol",
+    "Rubtredol"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Janfibra and start Cordopram.",
+    "Contextual training": "I was told to stop Janphitra and start Cordopam",
+    "Standard training": "I was told to stop Janphitra and start Cordopam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Janfibrin and start cordopram.",
+    "Contextual training": "I was told to stop Janphitra and start Cordopam",
+    "Standard training": "I was told to stop Janphitra and start Cordopam"
+   }
+  },
+  {
+   "said": "Does Mexanil make people sleepy",
+   "list": [
+    "Mexanil",
+    "Rubraxin",
+    "Pribipra",
+    "Styvitrix",
+    "Nexamil",
+    "Venphixin",
+    "Pelfratide",
+    "Tamdosone"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Mexanil make people sleepy?",
+    "Contextual training": "Does Mehenil make people sleepy",
+    "Standard training": "Does Mexanil make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Mahnell make people sleepy?",
+    "Contextual training": "Does Mihenil make people sleepy",
+    "Standard training": "Does Mähénil make people sleepy"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Peltomar",
+    "Primopam",
+    "Fensuril",
+    "Melsustat",
+    "Sorbane",
+    "Jantreril"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   }
+  },
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Rubraxin",
+    "Osvitide",
+    "Fennotrix",
+    "Vengazol",
+    "Alfranol",
+    "Pririril"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "I think I took too much Quengalin last night",
+   "list": [
+    "Rubgalin",
+    "Dronomab",
+    "Alxatrix",
+    "Fenzitrix",
+    "Alfranol",
+    "Pririril",
+    "Quengalin",
+    "Prigatide"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Quengalin last night.",
+    "Contextual training": "I think I took too much Quengalin last night",
+    "Standard training": "I think I took too much Quengalin last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much queen gullin last night.",
+    "Contextual training": "I think I took too much Quengalin last night",
+    "Standard training": "I think I took too much Quengalin last night"
+   }
+  },
+  {
+   "said": "Does Halmisone make people sleepy",
+   "list": [
+    "Lorvizol",
+    "Fulzipam",
+    "Quengalin",
+    "Lorlitide",
+    "Halmisone",
+    "Lormidine",
+    "Hallesone",
+    "Janrimar"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Halmasone make people sleepy?",
+    "Contextual training": "Does Halmisone make people sleepy",
+    "Standard training": "Does Halmisone make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does halimazon make people sleepy?",
+    "Contextual training": "Does Halmasone make people sleepy",
+    "Standard training": "Does Halmosone make people sleepy"
+   }
+  },
+  {
+   "said": "I think I took too much Zorvane last night",
+   "list": [
+    "Pulsuril",
+    "Dronodine",
+    "Zorvane",
+    "Quenvasone",
+    "Sorbane",
+    "Bexrizol",
+    "Quenmozol",
+    "Venrivax"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zorvane last night.",
+    "Contextual training": "I think I took too much Zorvane last night",
+    "Standard training": "I think I took too much Zorvine last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much zorraine last night.",
+    "Contextual training": "I think I took too much Zorven last night",
+    "Standard training": "I think I took too much Zolvine last night"
+   }
+  },
+  {
+   "said": "I think I took too much Zorvane last night",
+   "list": [
+    "Britrevax",
+    "Tamphizol",
+    "Asletide",
+    "Hallesone",
+    "Tamzitrix",
+    "Sorbane",
+    "Drophicet"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zovirax last night.",
+    "Contextual training": "I think I took too much Zovane last night",
+    "Standard training": "I think I took too much Zovine last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much zovine last night.",
+    "Contextual training": "I think I took too much Zovane last night",
+    "Standard training": "I think I took too much Zovine last night"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Haldosone",
+    "Norvadol",
+    "Peltomar",
+    "Brisumab",
+    "Tamphizol",
+    "Bextreril"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mexanil",
+   "list": [
+    "Venrivax",
+    "Peltomar",
+    "Calsuvex",
+    "Garricet",
+    "Janfrastat",
+    "Rubdotrix",
+    "Nexamil"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Nexamil.",
+    "Contextual training": "The hospital sent a prescription for Mexamil",
+    "Standard training": "The hospital sent a prescription for Mexnil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for mechenil.",
+    "Contextual training": "The hospital sent a prescription for Mexnil",
+    "Standard training": "The hospital sent a prescription for Mexnil"
+   }
+  },
+  {
+   "said": "My order had Deviral but I asked for Teviral",
+   "list": [
+    "Teviral",
+    "Fentovex",
+    "Ossuvax",
+    "Mirtrezol",
+    "Venphiril",
+    "Deviral",
+    "Halnolin",
+    "Halphipra",
+    "Janphipra"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had deviral, but I asked for teviral.",
+    "Contextual training": "My order had Deviral but I asked for Teviral",
+    "Standard training": "My order had Deviril but I asked for Teviral"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had deviril, but I asked for teviril.",
+    "Contextual training": "My order had Deviril but I asked for Taviril",
+    "Standard training": "My order had Derviril but I asked for Tervir"
+   }
+  },
+  {
+   "said": "Could you check whether my Orvexa is ready",
+   "list": [
+    "Orvexa",
+    "Fulnodine",
+    "Gartresone",
+    "Haldosone",
+    "Corvexa",
+    "Lorfrapra",
+    "Garphipra",
+    "Tammivax"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Orvexa is ready?",
+    "Contextual training": "Could you check whether my Orvexa is ready",
+    "Standard training": "Could you check whether my Orvexar is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my orvexa is ready?",
+    "Contextual training": "Could you check whether my Orvexa is ready",
+    "Standard training": "Could you check whether my Orvexa is ready"
+   }
+  },
+  {
+   "said": "I think I took too much Zorvane last night",
+   "list": [
+    "Alxatrix",
+    "Sorbane",
+    "Caltopam",
+    "Peltomar",
+    "Drophicet",
+    "Tammodol",
+    "Corlimab"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Sorbane last night.",
+    "Contextual training": "I think I took too much Zovin last night",
+    "Standard training": "I think I took too much Zovine last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much zovin last night.",
+    "Contextual training": "I think I took too much Zovin last night",
+    "Standard training": "I think I took too much Zovin last night"
+   }
+  },
+  {
+   "said": "I think I took too much Corvexa last night",
+   "list": [
+    "Corvexa",
+    "Orvexa",
+    "Jantreril",
+    "Teviral",
+    "Alvadol",
+    "Rubtredol",
+    "Dexmilin",
+    "Asbatrix"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Corvexa last night.",
+    "Contextual training": "I think I took too much Corvexar last night",
+    "Standard training": "I think I took too much Corvexar last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much convexus last night.",
+    "Contextual training": "I think I took too much Corvexar last night",
+    "Standard training": "I think I took too much Corvexar last night"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Janphipra",
+   "list": [
+    "Selnocet",
+    "Garphipra",
+    "Norbastat",
+    "Styxazol",
+    "Venbasone",
+    "Quenphicet",
+    "Janphipra",
+    "Torvivex"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Janphipra.",
+    "Contextual training": "The hospital sent a prescription for Janphipra",
+    "Standard training": "The hospital sent a prescription for Janphipra"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Janfira.",
+    "Contextual training": "The hospital sent a prescription for Janphipra",
+    "Standard training": "The hospital sent a prescription for Janphipra"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Pelradine",
+    "Quengalin",
+    "Britrevax",
+    "Lortoxin",
+    "Garfrapam",
+    "Mirbadol"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "I was told to stop Prigatide and start Tamrilin",
+   "list": [
+    "Drobastat",
+    "Venvadol",
+    "Cordopam",
+    "Tamledine",
+    "Venrivax",
+    "Rubgatide",
+    "Vexzicet",
+    "Styxaxin"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop trigatide and start tamrelin.",
+    "Contextual training": "I was told to stop Prigatide and start Tamrilin",
+    "Standard training": "I was told to stop Prigatide and start Tamrilin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop tritiated and start tamarind.",
+    "Contextual training": "I was told to stop Prigatide and start Tamrilin",
+    "Standard training": "I was told to stop Pricitide and start Tamrilin"
+   }
+  },
+  {
+   "said": "I think I took too much Bexvastat last night",
+   "list": [
+    "Bexvastat",
+    "Venvamar",
+    "Fulnodine",
+    "Pelxanol",
+    "Dromoril",
+    "Almivex",
+    "Vexvistat",
+    "Rubdotrix"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Bexvastat last night.",
+    "Contextual training": "I think I took too much Bexvastat last night",
+    "Standard training": "I think I took too much Bexvastat last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Bex worth at last night.",
+    "Contextual training": "I think I took too much Bexvastat last night",
+    "Standard training": "I think I took too much Bexvastat last night"
+   }
+  },
+  {
+   "said": "Does Brigamab make people sleepy",
+   "list": [
+    "Brigamar",
+    "Venbasone",
+    "Tornotrix",
+    "Nortrenol",
+    "Corvidine",
+    "Brigamab",
+    "Fentocet",
+    "Torgapam"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Brigamab make people sleepy?",
+    "Contextual training": "Does Brigamab make people sleepy",
+    "Standard training": "Does Brigamab make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Brigamap make people sleepy?",
+    "Contextual training": "Does Brigomab make people sleepy",
+    "Standard training": "Does Brigomab make people sleepy"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Quenxatrix",
+    "Rubraxin",
+    "Zellemab",
+    "Melsustat",
+    "Brigamab",
+    "Janbacet"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Could you check whether my Tamphizol is ready",
+   "list": [
+    "Tamphidol",
+    "Alxatrix",
+    "Norlesone",
+    "Tamledine",
+    "Oslinol",
+    "Lycorin",
+    "Tamphizol",
+    "Corlimab"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Tamphizol is ready?",
+    "Contextual training": "Could you check whether my Tamphizol is ready",
+    "Standard training": "Could you check whether my Tamphizol is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my temp is always ready?",
+    "Contextual training": "Could you check whether my Tamphazol is ready",
+    "Standard training": "Could you check whether my Tamphazol is ready"
+   }
+  },
+  {
+   "said": "My order had Rubdotrix but I asked for Drobastat",
+   "list": [
+    "Norbastat",
+    "Torgapam",
+    "Venfravex",
+    "Teviral",
+    "Rubdotrix",
+    "Rubtretrix",
+    "Venbinol",
+    "Drobastat",
+    "Tamdosone",
+    "Janlestat"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had rubbed a tricks, but I asked for Drobastat.",
+    "Contextual training": "My order had Rubdotrix but I asked for Drobastat",
+    "Standard training": "My order had Rubdotrix but I asked for Drobastat"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had robbed the tricks, but I asked for draw bastard.",
+    "Contextual training": "My order had rubbed a fix but I asked for Drobastat",
+    "Standard training": "My order had rubbed a fix but I asked for Drobastat"
+   }
+  },
+  {
+   "said": "I think I took too much Almivex last night",
+   "list": [
+    "Rubgalin",
+    "Styxazol",
+    "Fentovex",
+    "Asvadol",
+    "Brilestat",
+    "Tammivax",
+    "Vexzicet"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much elmivex last night.",
+    "Contextual training": "I think I took too much Elmilivex last night",
+    "Standard training": "I think I took too much Elmovex last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I chewed too much elmivix last night.",
+    "Contextual training": "I think I took too much Elmilivex last night",
+    "Standard training": "I think I took too much Elmovex last night"
+   }
+  },
+  {
+   "said": "I was told to stop Vexdopam and start Seltreril",
+   "list": [
+    "Brixadol",
+    "Mirbadol",
+    "Pribidol",
+    "Vexdopam",
+    "Zeltreril",
+    "Cordopam",
+    "Seltreril",
+    "Tammivax",
+    "Teviral",
+    "Torrivax"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Vexdopam and start Seltreril.",
+    "Contextual training": "I was told to stop Vexdopam and start Seltreril",
+    "Standard training": "I was told to stop Vextopam and start Seltreril"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Vextopam and start Celtral.",
+    "Contextual training": "I was told to stop Vextopam and start Seltril",
+    "Standard training": "I was told to stop Vextopam and start Seltreril"
+   }
+  },
+  {
+   "said": "Could you check whether my Fenzitrix is ready",
+   "list": [
+    "Selralin",
+    "Pulvanol",
+    "Pririril",
+    "Fenzitrix",
+    "Sorbane",
+    "Janrimar",
+    "Fennotrix",
+    "Haldosone"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Fenotrix is ready?",
+    "Contextual training": "Could you check whether my Fenzitrix is ready",
+    "Standard training": "Could you check whether my Fenzitrix is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my friend Zitrix is ready?",
+    "Contextual training": "Could you check whether my Fenzitrix is ready",
+    "Standard training": "Could you check whether my friend Zitrix is ready"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Prigatide",
+    "Tortrenol",
+    "Rubdotrix",
+    "Asdoril",
+    "Osvitide",
+    "Bribalin"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "I was told to stop Bexrizol and start Pulbaxin",
+   "list": [
+    "Pulbaxin",
+    "Nortrenol",
+    "Bexrizol",
+    "Tortrenol",
+    "Torgapam",
+    "Pulbanol",
+    "Brixadol",
+    "Tornotrix",
+    "Fennotrix",
+    "Quenphicet"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Bexrizol and start Pulbaxin.",
+    "Contextual training": "I was told to stop Bexrizol and start Pulbaxin",
+    "Standard training": "I was told to stop Bexrizol and start Pulbaxin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Bexrisel and start Palvacin.",
+    "Contextual training": "I was told to stop Bexrazol and start Pulbexin",
+    "Standard training": "I was told to stop Bexrazol and start Pulbaxin"
+   }
+  },
+  {
+   "said": "Does Deviral make people sleepy",
+   "list": [
+    "Rubgalin",
+    "Rubdotrix",
+    "Teviral",
+    "Corvexa",
+    "Pribidol",
+    "Deviral",
+    "Haldosone",
+    "Tamphidol"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Deviral make people sleepy?",
+    "Contextual training": "Does Deviral make people sleepy",
+    "Standard training": "Does Devirum make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does the virus make people sleepy?",
+    "Contextual training": "Does Dvirumet cause Slepik",
+    "Standard training": "Does Dvirumet put people to sleep"
+   }
+  },
+  {
+   "said": "Could you check whether my Ambrelo is ready",
+   "list": [
+    "Cordopam",
+    "Umbrello",
+    "Dexmilin",
+    "Rubtredol",
+    "Torgapam",
+    "Janlestat",
+    "Pelbivex"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Contextual training": "Could you check whether my Umbrello is ready",
+    "Standard training": "Could you check whether my Ambbrilo is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrella is ready?",
+    "Contextual training": "Could you check whether my Ambrelo is ready",
+    "Standard training": "Could you check whether my Ambrelo is ready"
+   }
+  },
+  {
+   "said": "My order had Sorbane but I asked for Nexamil",
+   "list": [
+    "Ambrelo",
+    "Mexanil",
+    "Quenbivex",
+    "Calbipra",
+    "Garfrapam",
+    "Mirbadol",
+    "Tamzitrix",
+    "Zorvane"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had something, but I asked for Neximil.",
+    "Contextual training": "My order had Sorphamphat I asked for Nexamil",
+    "Standard training": "My order had Sorpham but I asked for Nexamil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had something, but I asked for next mill.",
+    "Contextual training": "My order had Sorphine but I asked for Nexmil",
+    "Standard training": "My order had Sarpham but I asked for Nexamil"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Selnocet",
+   "list": [
+    "Halnolin",
+    "Pulvistat",
+    "Pelradine",
+    "Fentocet",
+    "Jantreril",
+    "Selnocet",
+    "Ambrelo",
+    "Bextreril"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Selnocet.",
+    "Contextual training": "The hospital sent me a prescription for Selnocet",
+    "Standard training": "The hospital sent me a prescription for Selnocet"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for cellulite.",
+    "Contextual training": "The hospital sent me a prescription for Selmoset",
+    "Standard training": "The hospital sent me a prescription for Selleset"
+   }
+  },
+  {
+   "said": "Does Teviral make people sleepy",
+   "list": [
+    "Fentrevex",
+    "Deviral",
+    "Lorfrapra",
+    "Styvitrix",
+    "Janvadol",
+    "Teviral",
+    "Dexmilin",
+    "Tamvavex"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Tiviral make people sleepy?",
+    "Contextual training": "Does Tiviril make people sleepy",
+    "Standard training": "Does Tivvirle make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does tiviril make people sleepy?",
+    "Contextual training": "Does Tiviril make people sleepy",
+    "Standard training": "Does Tiviril make people sleepy"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Cordopam",
+    "Jantreril",
+    "Quenmozol",
+    "Orvexa",
+    "Fenledine",
+    "Tamphizol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "Could you check whether my Ambrelo is ready",
+   "list": [
+    "Glycoren",
+    "Pulbanol",
+    "Ambrelo",
+    "Lorsumab",
+    "Britrevax",
+    "Umbrello",
+    "Pelfratide",
+    "Melbiril"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Ambrelo is ready?",
+    "Contextual training": "Could you check whether my Ambrelo is ready",
+    "Standard training": "Could you check whether my Ambrelo is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my umbrello is ready?",
+    "Contextual training": "Could you check whether my Ambrillo is ready",
+    "Standard training": "Could you check whether my Ambrillo is ready"
+   }
+  },
+  {
+   "said": "Could you check whether my Tamtrestat is ready",
+   "list": [
+    "Vexvistat",
+    "Fenzistat",
+    "Selrazol",
+    "Rubxatide",
+    "Tamtrestat",
+    "Torzitide",
+    "Mirsutide",
+    "Tortrestat"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Tamtrestat has readied.",
+    "Contextual training": "Could you check whether my Tamtrestat is ready",
+    "Standard training": "Could you check whether my Tamphristat has receded"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my temper stat has readied?",
+    "Contextual training": "Could you check whether my Tamfrastat is ready",
+    "Standard training": "Could you check whether my Tamphrestat is ready"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Melvivex",
+   "list": [
+    "Jantreril",
+    "Selzidol",
+    "Melmovex",
+    "Umbrello",
+    "Melvivex",
+    "Lormidine",
+    "Osvidine",
+    "Orvexa"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Melvivex.",
+    "Contextual training": "The hospital sent a prescription for Melvivex",
+    "Standard training": "The hospital sent a prescription for Melvivex"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Melvex.",
+    "Contextual training": "The hospital sent a prescription for Meldivex",
+    "Standard training": "The hospital sent a prescription for Meldivex"
+   }
+  },
+  {
+   "said": "Could you check whether my Asdoril is ready",
+   "list": [
+    "Quenbinol",
+    "Asdoril",
+    "Tormodol",
+    "Tortrestat",
+    "Nortrenol",
+    "Mirphivax",
+    "Tornotrix",
+    "Asvadol"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Asdoril is ready?",
+    "Contextual training": "Could you check whether my Asdoril is ready",
+    "Standard training": "Could you check whether my Asdoril is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my asteroid is ready?",
+    "Contextual training": "Could you check whether my Ostoril is ready",
+    "Standard training": "Could you check whether my Ostoril is ready"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Venfravex",
+   "list": [
+    "Mirsutide",
+    "Venfravex",
+    "Teviral",
+    "Selrazol",
+    "Fentrevex",
+    "Garphipra",
+    "Calsupam",
+    "Fenzistat"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital center prescription for Venfravex.",
+    "Contextual training": "The hospital sent a prescription for Venfravex",
+    "Standard training": "The hospital sent a prescription for Venfravex"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital center prescription for venfrevex.",
+    "Contextual training": "The hospital sent a prescription for Venfravex",
+    "Standard training": "The hospital sent a prescription for Venfravex"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Ostotide",
+    "Selrazol",
+    "Fennotrix",
+    "Rubricet",
+    "Ossuvax",
+    "Rubxatide"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Tortrenol",
+   "list": [
+    "Vextostat",
+    "Venphixin",
+    "Ventrezol",
+    "Tortrenol",
+    "Nortrenol",
+    "Rubgalin",
+    "Bexbitrix",
+    "Zeldovex"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Tortrenol.",
+    "Contextual training": "The hospital sent a prescription for Tortrenol",
+    "Standard training": "The hospital sent a prescription for Tortrenol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for tourniquet.",
+    "Contextual training": "The hospital sent a prescription for Tortrinol",
+    "Standard training": "The hospital sent a prescription for Tortrenol"
+   }
+  },
+  {
+   "said": "Does Glycoren make people sleepy",
+   "list": [
+    "Osvidine",
+    "Peltrezol",
+    "Corlimab",
+    "Lycorin",
+    "Fullestat",
+    "Pelxanol",
+    "Brivitrix",
+    "Glycoren"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Glycorin make people sleepy?",
+    "Contextual training": "Does Glycorin make people sleepy",
+    "Standard training": "Does Glycarin make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does glycerin make people sleepy?",
+    "Contextual training": "Does Glecarin make people sleepy",
+    "Standard training": "Does Glycarin make people sleepy"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Tortrestat",
+    "Drobastat",
+    "Mirrasone",
+    "Rubraxin",
+    "Glycoren",
+    "Alsustat"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you often on the weekends?",
+    "Contextual training": "Are you often on the weekend",
+    "Standard training": "Are you often on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you often on the weekends?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you often on the weekend"
+   }
+  },
+  {
+   "said": "I was told to stop Pelbavax and start Vexgadine",
+   "list": [
+    "Quenvasone",
+    "Janrapra",
+    "Dexsudine",
+    "Pulvanol",
+    "Pririril",
+    "Primotrix",
+    "Brisumab",
+    "Pelbivex"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Pelvax and start Megxit.",
+    "Contextual training": "I was told to stop Pelbivex and start Vexcadine",
+    "Standard training": "I was told to stop Pulvamax and start Vexcodine"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop helping X and start making you.",
+    "Contextual training": "I was told to stop Pelvax and start Vexgadil",
+    "Standard training": "I was told to stop Pelpamax and start Vexcodine"
+   }
+  },
+  {
+   "said": "Could you check whether my Lorlidol is ready",
+   "list": [
+    "Vexzicet",
+    "Vexgadine",
+    "Lorlidol",
+    "Brixadol",
+    "Selzidol",
+    "Lorvizol",
+    "Mirphinol",
+    "Calsupam"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Lorlidol is ready?",
+    "Contextual training": "Could you check whether my Lorlidol is ready",
+    "Standard training": "Could you check whether my Lorlidol is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my law little is ready?",
+    "Contextual training": "Could you check whether my Lorlidol is ready",
+    "Standard training": "Could you check whether my Lorlidol is ready"
+   }
+  },
+  {
+   "said": "My order had Deviral but I asked for Corvexa",
+   "list": [
+    "Orvexa",
+    "Teviral",
+    "Stybilin",
+    "Tamtrestat",
+    "Quenbivex",
+    "Corvexa",
+    "Asgavex",
+    "Bexfraril",
+    "Vexvistat",
+    "Deviral"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Deviral, but I asked for Corvexa.",
+    "Contextual training": "My order had Deviral but I asked for Corvexa",
+    "Standard training": "My order had Diveril but I asked for Corvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had devolved, but I asked for Kovexa.",
+    "Contextual training": "My order had Derviril but I asked for Corvexar",
+    "Standard training": "My order had Diveril but I asked for Corvexa"
+   }
+  },
+  {
+   "said": "I think I took too much Fulzipam last night",
+   "list": [
+    "Fensuril",
+    "Vexgadine",
+    "Venvadol",
+    "Fulzipam",
+    "Pelbavax",
+    "Peltrezol",
+    "Fulbipam",
+    "Stymopra"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Fulzipam last night.",
+    "Contextual training": "I think I took too much Fulzipam last night",
+    "Standard training": "I think I took too much Fulzipam last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much fuzipin last night.",
+    "Contextual training": "I think I took too much Fulzipam last night",
+    "Standard training": "I think I took too much Fulzipam last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Sorbane is ready",
+   "list": [
+    "Bribalin",
+    "Vexzicet",
+    "Janbacet",
+    "Nortrenol",
+    "Zorvane",
+    "Vexdopam",
+    "Ostotide"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my sorvaine is ready?",
+    "Contextual training": "Could you check whether my Sorvane is ready",
+    "Standard training": "Could you check whether my Sorvan is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my sorvaine is ready?",
+    "Contextual training": "Could you check whether my Sorvain is ready",
+    "Standard training": "Could you check whether my Sorvan is ready"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Janbacet",
+    "Tortrestat",
+    "Rubtretrix",
+    "Lycorin",
+    "Stybilin",
+    "Selrazol"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Lycorin",
+   "list": [
+    "Lycorin",
+    "Pritoxin",
+    "Ossuvax",
+    "Halphipra",
+    "Asbastat",
+    "Almivex",
+    "Fenledine",
+    "Glycoren"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Lycorin.",
+    "Contextual training": "The hospital sent Pritscrin for Lycorin",
+    "Standard training": "The hospital sent me this prescription for Lycorin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for liquid.",
+    "Contextual training": "The hospital sent me this prescription for Lycarin",
+    "Standard training": "The hospital sent me this prescription for Lycorin"
+   }
+  },
+  {
+   "said": "Does Deviral make people sleepy",
+   "list": [
+    "Fullestat",
+    "Stymopra",
+    "Fendostat",
+    "Brivitrix",
+    "Pulvanol",
+    "Deviral",
+    "Vexzicet",
+    "Teviral"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Deviral make people sleepy?",
+    "Contextual training": "Does Deviral make people sleepy",
+    "Standard training": "Does Deviral make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Deveril make people sleepy?",
+    "Contextual training": "Does Deviril make people sleepy",
+    "Standard training": "Does Diveril make people sleepy"
+   }
+  },
+  {
+   "said": "Could you check whether my Sorbane is ready",
+   "list": [
+    "Fuldolin",
+    "Sorbane",
+    "Ventrezol",
+    "Zorvane",
+    "Pribipra",
+    "Osvidine",
+    "Primotrix",
+    "Tammodol"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Sorbane is ready?",
+    "Contextual training": "Could you check whether my Sorbane is ready",
+    "Standard training": "Could you check whether my Sorbane is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my saw bane is ready?",
+    "Contextual training": "Could you check whether my Sorbain is ready",
+    "Standard training": "Could you check whether my Sorbain is ready"
+   }
+  },
+  {
+   "said": "Does Ambrelo make people sleepy",
+   "list": [
+    "Drophicet",
+    "Umbrello",
+    "Venrivax",
+    "Selgapam",
+    "Quenxatrix",
+    "Quenbivex",
+    "Fenzitrix"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Umbrello make people sleepy?",
+    "Contextual training": "Does Umbrello make people sleepy",
+    "Standard training": "Does Ambrilo make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Ambrolo make people sleepy?",
+    "Contextual training": "Does Ambrillo make people sleepy",
+    "Standard training": "Does Ambrillo make people sleepy"
+   }
+  },
+  {
+   "said": "I was told to stop Vexvisone and start Bribamar",
+   "list": [
+    "Bexbitrix",
+    "Venbasone",
+    "Corbizol",
+    "Fenbisone",
+    "Brigamar",
+    "Ostotide",
+    "Drominol",
+    "Brilestat"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Vexvisone and start Brigamar.",
+    "Contextual training": "I was told to stop Vexvisone and start Bribamar",
+    "Standard training": "I was told to stop Vexvisone and start Bribamar"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop vexvoxone and start ribavirin.",
+    "Contextual training": "I was told to stop Vexvexone and start Bribama",
+    "Standard training": "I was told to stop Vexvisone and start Bribomar"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Lormidine",
+    "Asdoril",
+    "Torratide",
+    "Torvastat",
+    "Alsustat",
+    "Peltotide"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Vexdopam",
+   "list": [
+    "Fulbipam",
+    "Venrixin",
+    "Cordopam",
+    "Almivex",
+    "Vextostat",
+    "Nortrenol",
+    "Vexdopam",
+    "Bexfraril"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Vextostat.",
+    "Contextual training": "The hospital sent a prescription for Vextopam",
+    "Standard training": "The hospital sent a prescription for Vextopam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Vexopam.",
+    "Contextual training": "The hospital sent a prescription for Vextopam",
+    "Standard training": "The hospital sent a prescription for Vextopam"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Rubxatide",
+    "Asbatrix",
+    "Tormosone",
+    "Garricet",
+    "Zelzixin",
+    "Calsuvex"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Oslinol",
+    "Mirrasone",
+    "Styleril",
+    "Dromiril",
+    "Fenbisone",
+    "Venfravex"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "I was told to stop Dronodine and start Norfrazol",
+   "list": [
+    "Brivitrix",
+    "Asletide",
+    "Janrimar",
+    "Dronoxin",
+    "Torzitide",
+    "Norfrazol",
+    "Rubxatide",
+    "Norvadol",
+    "Dronodine",
+    "Meldopra"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Dronodine and start Norfrazol.",
+    "Contextual training": "I was told to stop Dronodine and start Norfrizol",
+    "Standard training": "I was told to stop Dronodine and start Norfrazol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Dronadine and stop Northrizzle.",
+    "Contextual training": "I was told to stop Dronodine and start Norfrizol",
+    "Standard training": "I was told to stop Dronodine and start Norfrizol"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Styxazol",
+    "Fulzipam",
+    "Vextostat",
+    "Vexvazol",
+    "Asgavex",
+    "Nexamil"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Corvexa",
+   "list": [
+    "Cordopam",
+    "Mexanil",
+    "Lormistat",
+    "Lorsumab",
+    "Orvexa",
+    "Melvivex",
+    "Corvexa",
+    "Tamlitide"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Corvexa.",
+    "Contextual training": "The hospital sent me a prescription for Corvexa",
+    "Standard training": "The hospital sent me a prescription for Torvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for torvexa.",
+    "Contextual training": "The hospital sent me a prescription for Torvexa",
+    "Standard training": "The hospital sent me this prescription for Torvexa"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Fentocet",
+    "Jantreril",
+    "Vexgadine",
+    "Calbilin",
+    "Nordopra",
+    "Janbacet"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I resent it. My home is dead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I resent it. My home is dead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mexanil",
+   "list": [
+    "Lormidine",
+    "Fentocet",
+    "Dronoxin",
+    "Janrapra",
+    "Almivex",
+    "Vexvisone",
+    "Nexamil"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "It's a hospital center for prescription for Nexamil.",
+    "Contextual training": "The hospital sent me a prescription for Vexvex",
+    "Standard training": "The hospital sent me a prescription for Vexvil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Maxville.",
+    "Contextual training": "The hospital sent me a prescription for Vexvivil",
+    "Standard training": "The hospital sent me a prescription for Mextvil"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Melradol",
+   "list": [
+    "Dexrinol",
+    "Ventrezol",
+    "Melradol",
+    "Janrimar",
+    "Dexsudine",
+    "Bribamar",
+    "Fentocet",
+    "Mirbadol"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Melradol.",
+    "Contextual training": "The hospital sent me a prescription for Melradol",
+    "Standard training": "The hospital sent me a prescription for Melradol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for melatonin.",
+    "Contextual training": "The hospital sent me Friskripin for Melradol",
+    "Standard training": "The hospital sent me Friskrixin for Melradol"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Mirtrenol",
+   "list": [
+    "Mirtrezol",
+    "Pulfradine",
+    "Bextreril",
+    "Dromoril",
+    "Mirtrenol",
+    "Vexvazol",
+    "Fentrevex",
+    "Mirphivax"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Mirtrenol.",
+    "Contextual training": "The hospital sent a prescription for Mirtrenol",
+    "Standard training": "The hospital sent a prescription for Mirtrenol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for mertranal.",
+    "Contextual training": "The hospital sent a prescription for Mirtranol",
+    "Standard training": "The hospital sent a prescription for Mirtrenol"
+   }
+  },
+  {
+   "said": "I think I took too much Britrevax last night",
+   "list": [
+    "Ossuvax",
+    "Ostrestat",
+    "Zelsuzol",
+    "Drobastat",
+    "Calbilin",
+    "Vexzicet",
+    "Briravex",
+    "Britrevax"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Ossuvax last night.",
+    "Contextual training": "I think I took too much Briravex last night",
+    "Standard training": "I think I took too much Rissmax last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much risks last night.",
+    "Contextual training": "I think I took too much Rissmax last night",
+    "Standard training": "I think I took too much Rissmax last night"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Stylinol",
+    "Briravex",
+    "Bexfraril",
+    "Asbastat",
+    "Vexgadine",
+    "Selphitrix"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Garphipra",
+    "Rubtopam",
+    "Tambisone",
+    "Tormodol",
+    "Drotopra",
+    "Stygalin"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "Does Lorsumab make people sleepy",
+   "list": [
+    "Alxatrix",
+    "Selrazol",
+    "Fenledine",
+    "Rubgatide",
+    "Brisumab",
+    "Lorsumab",
+    "Drogazol",
+    "Vexvistat"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Lorsumab make people sleepy?",
+    "Contextual training": "Does Lorsumab make people sleepy",
+    "Standard training": "Does Loxumab make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does lossumab make people sleepy?",
+    "Contextual training": "Does Lassumab make people sleepy",
+    "Standard training": "Does Lassumab make people sleepy"
+   }
+  },
+  {
+   "said": "Could you check whether my Corvexa is ready",
+   "list": [
+    "Vexvisone",
+    "Garfrapam",
+    "Corvexa",
+    "Orvexa",
+    "Alxatrix",
+    "Briravex",
+    "Bextrecet",
+    "Umbrello"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Corvexa is ready?",
+    "Contextual training": "Could you check whether my Corvexa is ready",
+    "Standard training": "Could you check whether my Corvexa is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my cobexo is ready?",
+    "Contextual training": "Could you check whether my Corvexo is ready",
+    "Standard training": "Could you check whether my Corvexo is ready"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Vexvazol",
+    "Dexsudine",
+    "Fenledine",
+    "Fulbipam",
+    "Fentovex",
+    "Almivex"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "Does Bexramar make people sleepy",
+   "list": [
+    "Mirtrezol",
+    "Bribamar",
+    "Dexmilin",
+    "Selrazol",
+    "Brivitrix",
+    "Halgasone",
+    "Umbrello",
+    "Bexramar"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Bexramar make people sleepy?",
+    "Contextual training": "Does Bexramar make people sleepy",
+    "Standard training": "Does Bexramar make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Bexxumar make people sleepy?",
+    "Contextual training": "Does Bexramar make people sleepy",
+    "Standard training": "Does Bexramar make people sleepy"
+   }
+  },
+  {
+   "said": "I think I took too much Sorbane last night",
+   "list": [
+    "Pritoxin",
+    "Norlesone",
+    "Gartresone",
+    "Mexanil",
+    "Zorvane",
+    "Janrimar",
+    "Janrapra"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Sorene last night.",
+    "Contextual training": "I think I took too much Sorevane last night",
+    "Standard training": "I think I took too much Sovevan last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much sauvignon last night.",
+    "Contextual training": "I think I took too much Sovevan last night",
+    "Standard training": "I think I took too much Sovevan last night"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Orvexa",
+    "Bexramar",
+    "Pulbizol",
+    "Mirtrenol",
+    "Prigatide",
+    "Osvitide"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "My order had Sorbane but I asked for Corvexa",
+   "list": [
+    "Rubgatide",
+    "Sorbane",
+    "Drogazol",
+    "Pelbivex",
+    "Orvexa",
+    "Quenmozol",
+    "Alsustat",
+    "Corvexa",
+    "Tornotrix",
+    "Zorvane"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Sorbane, but I asked for Corvexa.",
+    "Contextual training": "My order had Sorvane but I asked for Corvexa",
+    "Standard training": "My order is for Sorphine but I asked for Torvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had zorn pain, but I asked for torvexa.",
+    "Contextual training": "My order had Zorvan but I asked for Corvexa",
+    "Standard training": "My order at Zorvan but I asked for Torvexam"
+   }
+  },
+  {
+   "said": "My order had Ambrelo but I asked for Orvexa",
+   "list": [
+    "Umbrello",
+    "Ambrelo",
+    "Orvexa",
+    "Fenmopra",
+    "Corvexa",
+    "Fulbipam",
+    "Asbastat",
+    "Seltreril",
+    "Fensuril",
+    "Mirphivax"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Umbrello, but I asked for Orvexa.",
+    "Contextual training": "My order had Ambrelo but I asked for Orvexa",
+    "Standard training": "My order had Ambrelo but I asked for Orvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had ambrolo, but I asked for orvixer.",
+    "Contextual training": "My order had Ambrelo but I asked for Orvexa",
+    "Standard training": "My order had Ambrelo but I asked for Orvexar"
+   }
+  },
+  {
+   "said": "My order had Glycoren but I asked for Umbrello",
+   "list": [
+    "Oslinol",
+    "Lycorin",
+    "Pririril",
+    "Zelsuzol",
+    "Bexrizol",
+    "Ambrelo",
+    "Fendostat",
+    "Caltopam"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had like Oslinol, but I asked for Umbrella.",
+    "Contextual training": "My order had Lycorin but I asked for Umbrelo",
+    "Standard training": "My order had Lycorin but I asked for Umbrelo"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had like orange, but I asked for umbrella.",
+    "Contextual training": "My order had Lycorin but I asked for Umbrelo",
+    "Standard training": "My order had Lycorin but I asked for Umbrelo"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Venvamar",
+    "Seltreril",
+    "Norbastat",
+    "Nexamil",
+    "Rubtretrix",
+    "Quenbivex"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  },
+  {
+   "said": "My order had Asgavex but I asked for Zellinol",
+   "list": [
+    "Venbasone",
+    "Selphitrix",
+    "Asbastat",
+    "Mirtrezol",
+    "Asgavex",
+    "Dronodine",
+    "Zellinol",
+    "Oslinol",
+    "Pulbanol",
+    "Calsuvex"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Asgavex, but I asked for Zellinol.",
+    "Contextual training": "My order had Asgavex but I asked for Zellinol",
+    "Standard training": "My order had Asgavex but I asked for Zellinol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had asked Gavex, but I asked for Zelina.",
+    "Contextual training": "My order had asgavex but I asked for Zellinol",
+    "Standard training": "My order had Asgavex but I asked for Zellinol"
+   }
+  },
+  {
+   "said": "My order had Zorvane but I asked for Orvexa",
+   "list": [
+    "Seltreril",
+    "Drobastat",
+    "Lorsumab",
+    "Bribamar",
+    "Sorbane",
+    "Tamphizol",
+    "Corvexa",
+    "Selnocet"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Zorven, but I asked for all Vexa.",
+    "Contextual training": "My order had Zorbane but I asked for Orvexa",
+    "Standard training": "My order had Zorvane but I asked for Orvexar"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had Zorven, but I asked for Orvexer.",
+    "Contextual training": "My order had Zorvain but I asked for Orvexar",
+    "Standard training": "My order had Zorvain but I asked for Orvexar"
+   }
+  },
+  {
+   "said": "The hospital sent a prescription for Bexvastat",
+   "list": [
+    "Tamlitide",
+    "Osvitide",
+    "Melvivex",
+    "Zorvane",
+    "Rubdotrix",
+    "Vexvisone",
+    "Vexvistat"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Vexvistat.",
+    "Contextual training": "The hospital sent me a prescription for Vexvistat",
+    "Standard training": "The hospital sent me a prescription for Vexvistat"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "The hospital sent a prescription for Xanax.",
+    "Contextual training": "The hospital sent me a prescription for Vexvastat",
+    "Standard training": "The hospital sent me a prescription for Vexvastat"
+   }
+  },
+  {
+   "said": "I was told to stop Orvexa and start Umbrello",
+   "list": [
+    "Corvexa",
+    "Ambrelo",
+    "Norlesone",
+    "Tamvavex",
+    "Styxazol",
+    "Torvivex",
+    "Bexfravax",
+    "Vexvisone"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Orvexa and start Ambrelo.",
+    "Contextual training": "I was told to stop Orvexa and start Umbrelo",
+    "Standard training": "I was told to stop Orvexa and start Umbrelo"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop ovexa and start umbrella.",
+    "Contextual training": "I was told to stop Ovexar and start Umbrelo",
+    "Standard training": "I was told to stop Orvexa and start Umbrelo"
+   }
+  },
+  {
+   "said": "I think I took too much Zelzixin last night",
+   "list": [
+    "Ossuvax",
+    "Primopam",
+    "Fendostat",
+    "Fenbisone",
+    "Zellinol",
+    "Styxazol",
+    "Pulvistat"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zellixon last night.",
+    "Contextual training": "I think I took too much Zelsixon last night",
+    "Standard training": "I think I took too much Zelsixin last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zelzikson last night.",
+    "Contextual training": "I think I took too much Zelsixon last night",
+    "Standard training": "I think I took too much Zelsixin last night"
+   }
+  },
+  {
+   "said": "Does Pelbivex make people sleepy",
+   "list": [
+    "Nordopra",
+    "Zelsuzol",
+    "Deviral",
+    "Fulbipam",
+    "Norlesone",
+    "Melvivex",
+    "Oslinol"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Pell Bivex make people sleepy?",
+    "Contextual training": "Does Pelbivex make people sleepy",
+    "Standard training": "Does Pelpivex make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Pell Bivex make people sleepy?",
+    "Contextual training": "Does Pelbivex make people sleepy",
+    "Standard training": "Does Pelbivex make people sleepy"
+   }
+  },
+  {
+   "said": "Does Mexanil make people sleepy",
+   "list": [
+    "Tamlitide",
+    "Dexsudine",
+    "Ossuvax",
+    "Tornotrix",
+    "Nexamil",
+    "Mexanil",
+    "Halgasone",
+    "Mirphivax"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Mexamil make people sleepy?",
+    "Contextual training": "Does Mehenil make people sleepy",
+    "Standard training": "Does Ménnille make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does methanol make people sleepy?",
+    "Contextual training": "Does Mhennil make people sleepy",
+    "Standard training": "Does Ménil make people sleepy"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Rubgatide",
+    "Selralin",
+    "Stymopra",
+    "Fentrevex",
+    "Zelzixin",
+    "Fentocet"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "I think I took too much Corvexa last night",
+   "list": [
+    "Rubtredol",
+    "Corvexa",
+    "Haldosone",
+    "Jantreril",
+    "Brigamar",
+    "Orvexa",
+    "Fengastat",
+    "Vexvisone"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Corvexa last night.",
+    "Contextual training": "I think I took too much Corvexa last night",
+    "Standard training": "I think I took too much Corvexar last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much coxix last night.",
+    "Contextual training": "I think I took too much Covexar last night",
+    "Standard training": "I think I took too much Corvexar last night"
+   }
+  },
+  {
+   "said": "My order had Deviral but I asked for Sorbane",
+   "list": [
+    "Calbipra",
+    "Stybilin",
+    "Melbiril",
+    "Deviral",
+    "Sorbane",
+    "Zorvane",
+    "Teviral",
+    "Torrivax",
+    "Gardotide",
+    "Fulzipam"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Deviral, but I asked for Sorbane.",
+    "Contextual training": "My order had Deviral but I asked for Sorbane",
+    "Standard training": "My order had Deviril but I asked for Sorbane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had devolved, but I asked for Sobain.",
+    "Contextual training": "My order had Derviril but I asked for Sorbanin",
+    "Standard training": "My order had Derviril but I asked for Sorbain"
+   }
+  },
+  {
+   "said": "Could you check whether my Pelradine is ready",
+   "list": [
+    "Pulfradine",
+    "Rubxatide",
+    "Haldosone",
+    "Vexzicet",
+    "Pelsutide",
+    "Dexrinol",
+    "Pelradine",
+    "Bexfravax"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Pelradine is ready?",
+    "Contextual training": "Could you check whether my Pelradine is ready",
+    "Standard training": "Could you check whether my Pelradine is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my pellucidine is ready?",
+    "Contextual training": "Could you check whether my Pelradine is ready",
+    "Standard training": "Could you check whether my Pelradine is ready"
+   }
+  },
+  {
+   "said": "Yes I would like that",
+   "list": [
+    "Gartresone",
+    "Melvivex",
+    "Torratide",
+    "Venrivax",
+    "Vexvazol",
+    "Norbastat"
+   ],
+   "sound": "noisy",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Yes, I would like that.",
+    "Contextual training": "Yes I would like that",
+    "Standard training": "Yes I would like that"
+   }
+  },
+  {
+   "said": "I think I took too much Bextreril last night",
+   "list": [
+    "Tordodine",
+    "Dronomab",
+    "Seltreril",
+    "Fuldolin",
+    "Bextreril",
+    "Bexfraril",
+    "Tamphizol",
+    "Tambisone"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Bextril last night.",
+    "Contextual training": "I think I took too much Bextral last night",
+    "Standard training": "I think I took too much Bextral last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much bextrol last night.",
+    "Contextual training": "I think I took too much Bextral last night",
+    "Standard training": "I think I took too much Bextral last night"
+   }
+  },
+  {
+   "said": "I think I took too much Ambrelo last night",
+   "list": [
+    "Drotopra",
+    "Halphipra",
+    "Janrapra",
+    "Lortoxin",
+    "Pelzitide",
+    "Umbrello",
+    "Bribalin"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Umbrello last night.",
+    "Contextual training": "I think I took too much Umbrello last night",
+    "Standard training": "I think I took too much Amvello last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much amarelo last night.",
+    "Contextual training": "I think I took too much Amvello last night",
+    "Standard training": "I think I took too much Amvello last night"
+   }
+  },
+  {
+   "said": "I think I took too much Lycorin last night",
+   "list": [
+    "Lorvizol",
+    "Fulnodine",
+    "Glycoren",
+    "Selnocet",
+    "Garfrapam",
+    "Bribamar",
+    "Mirtrenol",
+    "Lycorin"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Lorvizol last night.",
+    "Contextual training": "I think I took too much Lycorin last night",
+    "Standard training": "I think I took too much Lycoran last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much like Oran last night.",
+    "Contextual training": "I think I took too much Lykorin last night",
+    "Standard training": "I think I took too much Lycorin last night"
+   }
+  },
+  {
+   "said": "Does Orvexa make people sleepy",
+   "list": [
+    "Venfravex",
+    "Calphistat",
+    "Corvexa",
+    "Pritoxin",
+    "Zellinol",
+    "Quenbivex",
+    "Dromoril"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Vexa make people sleepy?",
+    "Contextual training": "Does Ovexa make people sleepy",
+    "Standard training": "Does Ovexam make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does omega make people sleepy?",
+    "Contextual training": "Does Ovexam make people sleepy",
+    "Standard training": "Does Ovexam make people sleepy"
+   }
+  },
+  {
+   "said": "Does Teviral make people sleepy",
+   "list": [
+    "Ostotide",
+    "Cordopam",
+    "Janfrastat",
+    "Asbatrix",
+    "Osvitide",
+    "Deviral",
+    "Ossuvax"
+   ],
+   "sound": "noisy",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Deviral make people sleepy?",
+    "Contextual training": "Does Deviral make people sleepy",
+    "Standard training": "Does Deviril make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Deveral make people sleepy?",
+    "Contextual training": "Does Deviril make people sleepy",
+    "Standard training": "Does Debril make people sleepy"
+   }
+  },
+  {
+   "said": "Does Tortrenol make people sleepy",
+   "list": [
+    "Corvidine",
+    "Vextostat",
+    "Venvadol",
+    "Hallesone",
+    "Nortrenol",
+    "Fentovex",
+    "Ostotide",
+    "Tortrenol"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does tortrenol make people sleepy?",
+    "Contextual training": "Does Tortrenol make people sleepy",
+    "Standard training": "Does Tortrenol make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does torturing make people sleepy?",
+    "Contextual training": "Does Tortranol make people sleepy",
+    "Standard training": "Does Tortranol make people sleepy"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Quenphicet",
+    "Janrapra",
+    "Halgasone",
+    "Primopam",
+    "Corvidine",
+    "Quenmozol"
+   ],
+   "sound": "phone",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you open on the weekend?",
+    "Contextual training": "Are you open on the weekend",
+    "Standard training": "Are you open on the weekend"
+   }
+  },
+  {
+   "said": "Does Fendostat make people sleepy",
+   "list": [
+    "Fenzistat",
+    "Selzidol",
+    "Fendostat",
+    "Fengastat",
+    "Prigatide",
+    "Osvamab",
+    "Fenmopra",
+    "Rubtopam"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Fendostat make people sleepy?",
+    "Contextual training": "Does Fendostat make people sleepy",
+    "Standard training": "Does Fendostat make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does Fend Osteret make people sleepy?",
+    "Contextual training": "Does Fendostat make people sleepy",
+    "Standard training": "Does Fendostat make people sleepy"
+   }
+  },
+  {
+   "said": "My order had Asgavex but I asked for Fuldolin",
+   "list": [
+    "Dronodine",
+    "Janrimar",
+    "Fuldolin",
+    "Quenphicet",
+    "Fulnodine",
+    "Nordopra",
+    "Asgavex",
+    "Asbastat",
+    "Calsuvex",
+    "Lortoxin"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Asgavex, but I asked for Fuldolin.",
+    "Contextual training": "My order had Asgavex but I asked for Fodolin",
+    "Standard training": "My order had Asgavex but I asked for Fodolin"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had a scavex, but I asked for Fodelin.",
+    "Contextual training": "My order had a Scavex but I asked for Fodolin",
+    "Standard training": "My order had Asgavex but I asked for Fodolin"
+   }
+  },
+  {
+   "said": "My order had Glycoren but I asked for Orvexa",
+   "list": [
+    "Osvamab",
+    "Glycoren",
+    "Osvidine",
+    "Rubtredol",
+    "Rubgatide",
+    "Bexramar",
+    "Vexvistat",
+    "Corvexa",
+    "Orvexa",
+    "Lycorin"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Glycoren, but I asked for Orvexa.",
+    "Contextual training": "My order had Glycorin but I asked for Orvexa",
+    "Standard training": "My order had Glycorin but I asked for Orvexa"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had light color, but I asked for orvexa.",
+    "Contextual training": "My order had Glycorin but I asked for Orvexa",
+    "Standard training": "My order had Glycorin but I asked for Orvexa"
+   }
+  },
+  {
+   "said": "Does Mexanil make people sleepy",
+   "list": [
+    "Melsustat",
+    "Pulvistat",
+    "Nexamil",
+    "Quenmozol",
+    "Tordodine",
+    "Bexbitrix",
+    "Bribamar",
+    "Mexanil"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Mexanil make people sleepy?",
+    "Contextual training": "Does Mixsnol make people sleepy",
+    "Standard training": "Does Melsustat make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does mix and milk make people sleepy?",
+    "Contextual training": "Does Mixanol make people sleepy",
+    "Standard training": "Does Mixanol make people sleepy"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Alvadol",
+    "Tormodol",
+    "Fentovex",
+    "Halmisone",
+    "Fulnodine",
+    "Tamdosone"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "Is there parking near the shop",
+   "list": [
+    "Corvexa",
+    "Melmovex",
+    "Zellinol",
+    "Pulvistat",
+    "Norbastat",
+    "Pritomab"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Is there parking near the shop?",
+    "Contextual training": "Is there parking near the shop",
+    "Standard training": "Is there parking near the shop"
+   }
+  },
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Torratide",
+    "Fultomab",
+    "Pelradine",
+    "Teviral",
+    "Corvexa",
+    "Mirphivax"
+   ],
+   "sound": "clean",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Tamzitrix",
+    "Brisumab",
+    "Rublexin",
+    "Vexvisone",
+    "Asbatrix",
+    "Halmiril"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "I think I took too much Lycorin last night",
+   "list": [
+    "Drophicet",
+    "Tortrenol",
+    "Orvexa",
+    "Tordodine",
+    "Glycoren",
+    "Torzitide",
+    "Fulzipam"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much liquor in last night.",
+    "Contextual training": "I think I took too much Lickorin last night",
+    "Standard training": "I think I took too much Lickorin last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much liquor in last night.",
+    "Contextual training": "I think I took too much Lickorin last night",
+    "Standard training": "I think I took too much Lickorin last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Tortrenol is ready",
+   "list": [
+    "Quenbivex",
+    "Dexsudine",
+    "Nortrenol",
+    "Tortrenol",
+    "Selnocet",
+    "Tamphidol",
+    "Torratide",
+    "Fenbisone"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Tortrenol is ready?",
+    "Contextual training": "Could you check whether my Tortrenol is ready",
+    "Standard training": "Could you check whether my Tautrenol is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my tot ranal is ready?",
+    "Contextual training": "Could you check whether my Tautrenol is ready",
+    "Standard training": "Could you check whether my Tortrenol is ready"
+   }
+  },
+  {
+   "said": "Does Dexrinol make people sleepy",
+   "list": [
+    "Bexrizol",
+    "Dexrinol",
+    "Pelradine",
+    "Halgasone",
+    "Drobastat",
+    "Britrevax",
+    "Vextostat",
+    "Rublexin"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Dexrinol make people sleepy?",
+    "Contextual training": "Does Dexrinol make people sleepy",
+    "Standard training": "Does Dexrinol make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does dextroinol make people sleepy?",
+    "Contextual training": "Does Dextranol make people sleepy",
+    "Standard training": "Does Dexrenol make people sleepy"
+   }
+  },
+  {
+   "said": "Does Teviral make people sleepy",
+   "list": [
+    "Bexfravax",
+    "Tormosone",
+    "Teviral",
+    "Pulsuril",
+    "Deviral",
+    "Zelsuzol",
+    "Primivax",
+    "Tamdosone"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Does Tervivar make people sleepy?",
+    "Contextual training": "Does Terviramate make people sleepy",
+    "Standard training": "Does Tormivir make people sleepy"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Does a viral make people sleepy?",
+    "Contextual training": "Does Tamirumate keep people sleepy",
+    "Standard training": "Does Tamviramate people sleep he"
+   }
+  },
+  {
+   "said": "I think I took too much Nexamil last night",
+   "list": [
+    "Tormodol",
+    "Nexamil",
+    "Fentovex",
+    "Mexanil",
+    "Lormidine",
+    "Garvavax",
+    "Gartresone",
+    "Venrivax"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I put too much Nexamil last night.",
+    "Contextual training": "I think I put too much Nexamil last night",
+    "Standard training": "I think I put too much Nexamil last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I put too much next meal last night.",
+    "Contextual training": "I think I took too much Nexamil last night",
+    "Standard training": "I think I took too much Nexsmil last night"
+   }
+  },
+  {
+   "said": "Please send it to my home instead",
+   "list": [
+    "Peltomar",
+    "Janrapra",
+    "Torzitide",
+    "Osvitide",
+    "Britrevax",
+    "Pelzitide"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Please send it to my home instead.",
+    "Contextual training": "Please send it to my home instead",
+    "Standard training": "Please send it to my home instead"
+   }
+  },
+  {
+   "said": "I think I took too much Janphipra last night",
+   "list": [
+    "Hallesone",
+    "Janphipra",
+    "Pulvistat",
+    "Tordodine",
+    "Garphipra",
+    "Pelbivex",
+    "Venvamar",
+    "Lycorin"
+   ],
+   "sound": "noisy",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Janphipra last night.",
+    "Contextual training": "I think I took too much Janphipra last night",
+    "Standard training": "I think I took too much Janphipra last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much january last night.",
+    "Contextual training": "I think I took too much Janphitra last night",
+    "Standard training": "I think I took too much Janphram last night"
+   }
+  },
+  {
+   "said": "I was told to stop Nexamil and start Zorvane",
+   "list": [
+    "Fenbisone",
+    "Asbastat",
+    "Melbiril",
+    "Mexanil",
+    "Sorbane",
+    "Dronomab",
+    "Mirtrenol",
+    "Bexfraril"
+   ],
+   "sound": "clean",
+   "voice": "Aman",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Nexmab and start Sorbane.",
+    "Contextual training": "I was told to stop Nexmil and start Zovane",
+    "Standard training": "I was told to stop Nexmil and start Zovane"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I was told to stop Neximil and start Zovirax.",
+    "Contextual training": "I was told to stop Nexmil and start Zovain",
+    "Standard training": "I was told to stop Nexmil and start Zovain"
+   }
+  },
+  {
+   "said": "My order had Venphiril but I asked for Mirtrezol",
+   "list": [
+    "Peltrezol",
+    "Lorfrapra",
+    "Pulsudol",
+    "Pulbizol",
+    "Mirrasone",
+    "Mirtrenol",
+    "Fensuril",
+    "Vexvistat",
+    "Mirtrezol",
+    "Venphiril"
+   ],
+   "sound": "phone",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had venphiril, but I asked for Mirtrezol.",
+    "Contextual training": "My order had Vensiril but I asked for Mirtrezol",
+    "Standard training": "My order had Venphiril but I asked for Mirtrezol"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had ventrilo, but I asked for mortrizzle.",
+    "Contextual training": "My order had Vensiril but I asked for Mirtrezol",
+    "Standard training": "My order had Vensiril but I asked for Mirtrezol"
+   }
+  },
+  {
+   "said": "My order had Sorbane but I asked for Mexanil",
+   "list": [
+    "Nexamil",
+    "Sorbane",
+    "Selzidol",
+    "Venphixin",
+    "Rubtopam",
+    "Rubgalin",
+    "Zorvane",
+    "Melbiril",
+    "Mexanil",
+    "Fensuril"
+   ],
+   "sound": "noisy",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order had Sorbane, but I asked for Nexamil.",
+    "Contextual training": "My order had Sorbane but I asked for Mexnil",
+    "Standard training": "My order had Sorvame but I asked for Mexnil"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had solved, but I asked for maximal.",
+    "Contextual training": "My order had Sovavine but I asked for Mexsnal",
+    "Standard training": "My order had Soveam but I asked for Mexanol"
+   }
+  },
+  {
+   "said": "I think I took too much Zeldovex last night",
+   "list": [
+    "Vexvistat",
+    "Zeldovex",
+    "Gardotide",
+    "Tamledine",
+    "Fenbisone",
+    "Melmovex",
+    "Vexdopam",
+    "Alvadol"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zeldovex last night.",
+    "Contextual training": "I think I took too much Zeldovex last night",
+    "Standard training": "I think I took too much Zeldovex last night"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I think I took too much Zeldovex last night.",
+    "Contextual training": "I think I took too much Zeldovex last night",
+    "Standard training": "I think I took too much Zeldovex last night"
+   }
+  },
+  {
+   "said": "Could you check whether my Glycoren is ready",
+   "list": [
+    "Prigatide",
+    "Jantreril",
+    "Glycoren",
+    "Lycorin",
+    "Bextrecet",
+    "Bextreril",
+    "Britrevax",
+    "Caltopam"
+   ],
+   "sound": "phone",
+   "voice": "Moira",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my Glycorin is ready?",
+    "Contextual training": "Could you check whether my Glycorin is ready",
+    "Standard training": "Could you check whether my Glycorin is ready"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Could you check whether my glycerin is ready?",
+    "Contextual training": "Could you check whether my Glecarin is ready",
+    "Standard training": "Could you check whether my Glycarin is ready"
+   }
+  },
+  {
+   "said": "Are you open on the weekend",
+   "list": [
+    "Stymopra",
+    "Corvapam",
+    "Osvidine",
+    "Mirbadol",
+    "Osvamab",
+    "Garricet"
+   ],
+   "sound": "clean",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Are you often on the weekends?",
+    "Contextual training": "Are you often on the weekend",
+    "Standard training": "Are you often on Lumicand"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Are you often on the weekends?",
+    "Contextual training": "Are you open on the weekends",
+    "Standard training": "Are you all none of the weekend"
+   }
+  },
+  {
+   "said": "I do not remember the name of it",
+   "list": [
+    "Venvadol",
+    "Nordopra",
+    "Primivax",
+    "Fennotrix",
+    "Pulbaxin",
+    "Osvamab"
+   ],
+   "sound": "clean",
+   "voice": "Tessa",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "I do not remember the name of it.",
+    "Contextual training": "I do not remember the name of it",
+    "Standard training": "I do not remember the name of it"
+   }
+  },
+  {
+   "said": "My order had Pribidol but I asked for Selgapam",
+   "list": [
+    "Selgapam",
+    "Quenphicet",
+    "Corbizol",
+    "Venvamar",
+    "Melmovex",
+    "Bexfraril",
+    "Pelsupam",
+    "Brixadol",
+    "Pribidol",
+    "Tortrestat"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "My order is at critical, but I asked for Selgapam.",
+    "Contextual training": "My order has bifadol but I asked for Selgapam",
+    "Standard training": "My order is at Brevadol but I asked for Selgapam"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "My order had been given, but I asked for Selgubern.",
+    "Contextual training": "My order has been fulfilled but I asked for Selgopam",
+    "Standard training": "My order has been fulfilled but I asked for Selgopam"
+   }
+  },
+  {
+   "said": "Hold on let me find the box",
+   "list": [
+    "Rubtretrix",
+    "Tormosone",
+    "Quenmozol",
+    "Brixadol",
+    "Fenbisone",
+    "Fensuril"
+   ],
+   "sound": "phone",
+   "voice": "Ralph",
+   "with_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   },
+   "without_list": {
+    "Qwen3-ASR 0.6B": "Hold on. Let me find the box.",
+    "Contextual training": "Hold on let me find the box",
+    "Standard training": "Hold on let me find the box"
+   }
+  }
+ ]
+}
