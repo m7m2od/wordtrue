@@ -373,3 +373,28 @@ def test_backup(client, tmp_path, monkeypatch):
         backup.restore(saved)  # there is data here
     monkeypatch.setattr(db, "DATA", tmp_path / "new")
     assert backup.restore(saved) == "1 clips and 1 models"
+
+
+def test_backup_before_first_wordtrue_start(tmp_path, monkeypatch):
+    from wordtrue import backup
+    monkeypatch.setattr(db, "DATA", tmp_path / "data")
+    db.init()
+    db.insert("datasets", id="ds_1", name="calls", language="English", created=1)
+    (db.DATA / "wordtrue.db").rename(db.DATA / "rawi.db")
+
+    saved = backup.save(tmp_path / "before.zip")
+    assert not (db.DATA / "wordtrue.db").exists()
+    db.init()  # The first start must still pick up the old database.
+    assert db.one("SELECT name FROM datasets WHERE id='ds_1'") == {"name": "calls"}
+
+    monkeypatch.setattr(db, "DATA", tmp_path / "restored")
+    backup.restore(saved)
+    assert db.one("SELECT name FROM datasets WHERE id='ds_1'") == {"name": "calls"}
+
+
+def test_backup_without_database(tmp_path, monkeypatch):
+    from wordtrue import backup
+    monkeypatch.setattr(db, "DATA", tmp_path)
+    with pytest.raises(SystemExit):
+        backup.save(tmp_path / "empty.zip")
+    assert not list(tmp_path.iterdir())

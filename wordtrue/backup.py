@@ -15,9 +15,15 @@ from . import db
 
 def save(target):
     target = Path(target)
+    # Before the first Wordtrue start, creating wordtrue.db would hide the old database from migration.
+    database = db.DATA / "wordtrue.db"
+    if not database.exists():
+        database = db.DATA / "rawi.db"
+    if not database.is_file():
+        raise SystemExit(f"No Wordtrue or Rawi database found in {db.DATA}. Nothing was saved.")
     with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(target, "x", zipfile.ZIP_DEFLATED) as z:
         # SQLite's own backup gives a whole copy even while Wordtrue is writing.
-        with contextlib.closing(sqlite3.connect(db.DATA / "wordtrue.db")) as source, \
+        with contextlib.closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as source, \
                 contextlib.closing(sqlite3.connect(Path(tmp) / "wordtrue.db")) as copy:
             source.backup(copy)
         z.write(Path(tmp) / "wordtrue.db", "wordtrue.db")
